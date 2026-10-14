@@ -1,0 +1,4020 @@
+// CONSOLE
+
+#Source
+
+type = Basic
+category = REQUEST
+parameters = {'color':null,'objectTracker':false,'parameterMarkers':[]}
+Microsoft.AspNetCore.Http.HttpRequest : Microsoft.AspNetCore.Http.QueryString get_QueryString()
+
+type = Basic
+category = REQUEST
+parameters = {'color':null,'objectTracker':false,'parameterMarkers':[]}
+Microsoft.AspNetCore.Http.HttpRequest : Microsoft.AspNetCore.Http.IQueryCollection get_Query()
+
+type = Basic
+category = REQUEST
+parameters = {'color':null,'objectTracker':false,'parameterMarkers':[]}
+Microsoft.AspNetCore.Http.IFormFile : System.String get_FileName()
+
+type = Basic
+category = REQUEST
+parameters = {'color':null,'objectTracker':false,'parameterMarkers':[0]}
+Microsoft.AspNetCore.Http.IQueryCollection : Microsoft.Extensions.Primitives.StringValues get_Item(System.String)
+
+#Sink
+
+type = Basic
+category = SECURITY
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+Android.Content.Pm.Signature : void <init>(java.lang.String)
+
+type = Basic
+category = OAUTH
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1,2]}
+System.Security.Claims.Claim : void .ctor(System.String, System.String, System.String)
+
+type = Basic
+category = OAUTH
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+System.Security.Claims.PrincipalExtensions : System.String FindFirstValue(System.Security.Claims.ClaimsPrincipal, System.String)
+
+type = Basic
+category = HTTP
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Net.WebRequest : System.Net.WebRequest Create(System.String)
+
+type = Basic
+category = IP
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Net.IPAddress : System.Net.IPAddress Parse(System.String)
+
+type = Basic
+category = HTTP
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+System.Net.Http.HttpRequestMessage : void .ctor(System.Net.Http.HttpMethod, System.String)
+
+type = Basic
+category = HTTP
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Net.Http.HttpRequestMessage : void set_Content(System.Net.Http.HttpContent)
+
+type = Basic
+category = HTTP
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1,2]}
+System.Net.Http.MultipartFormDataContent : void Add(System.Net.Http.HttpContent, System.String, System.String)
+
+type = Basic
+category = HTTP
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Net.Http.StreamContent : void .ctor(System.IO.Stream)
+
+type = Basic
+category = HTTP
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1,2]}
+System.Net.Http.StringContent : void .ctor(System.String, System.Text.Encoding, System.String)
+
+type = Basic
+category = HTTP
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+System.Net.Http.StringContent : void .ctor(System.String, System.Text.Encoding)
+
+type = Basic
+category = URI
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Net.Http.HttpClient : void set_BaseAddress(System.Uri)
+
+type = Basic
+category = HEADER
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Net.Http.Headers.ContentDispositionHeaderValue : void .ctor(System.String)
+
+type = Basic
+category = HEADER
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Net.Http.Headers.ContentDispositionHeaderValue : void set_Name(System.String)
+
+type = Basic
+category = HEADER
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Net.Http.Headers.ContentDispositionHeaderValue : void set_FileName(System.String)
+
+type = Basic
+category = HEADER
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Net.Http.Headers.HttpContentHeaders : void set_ContentType(System.Net.Http.Headers.MediaTypeHeaderValue)
+
+type = Basic
+category = HEADER
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Net.Http.Headers.HttpContentHeaders : void set_ContentDisposition(System.Net.Http.Headers.ContentDispositionHeaderValue)
+
+type = Basic
+category = HEADER
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+System.Net.Http.Headers.HttpHeaders : void Add(System.String, System.String)
+
+type = Basic
+category = HEADER
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Net.Http.Headers.HttpHeaders : bool Remove(System.String)
+
+type = Basic
+category = HEADER
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Net.Http.Headers.MediaTypeHeaderValue : System.Net.Http.Headers.MediaTypeHeaderValue Parse(System.String)
+
+type = Basic
+category = LOG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[1,2]}
+Microsoft.Extensions.Logging.LoggerExtensions : void LogWarning(Microsoft.Extensions.Logging.ILogger, System.String, System.Object[])
+
+type = Basic
+category = LOG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[1,2]}
+Microsoft.Extensions.Logging.LoggerExtensions : void LogError(Microsoft.Extensions.Logging.ILogger, System.String, System.Object[])
+
+type = Basic
+category = LOG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[1,2]}
+Microsoft.Extensions.Logging.LoggerExtensions : void LogInformation(Microsoft.Extensions.Logging.ILogger, System.String, System.Object[])
+
+type = Basic
+category = LOG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[1,2,3]}
+Microsoft.Extensions.Logging.LoggerExtensions : void LogError(Microsoft.Extensions.Logging.ILogger, System.Exception, System.String, System.Object[])
+
+type = Basic
+category = URL
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[1]}
+Microsoft.AspNetCore.SignalR.Client.HubConnectionBuilderHttpExtensions : Microsoft.AspNetCore.SignalR.Client.IHubConnectionBuilder WithUrl(Microsoft.AspNetCore.SignalR.Client.IHubConnectionBuilder, System.String)
+
+type = Basic
+category = URL
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+Microsoft.AspNetCore.Mvc.ControllerBase : Microsoft.AspNetCore.Mvc.RedirectResult Redirect(System.String)
+
+type = Basic
+category = AUTH
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+Microsoft.AspNetCore.Identity.UserManager`1 : System.Threading.Tasks.Task`1<#!0> FindByIdAsync(System.String)
+
+type = Basic
+category = HTML
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[1,2]}
+Microsoft.AspNetCore.Mvc.Rendering.SelectList : void .ctor(System.Collections.IEnumerable, System.String, System.String)
+
+type = Basic
+category = HTML
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+Microsoft.AspNetCore.Mvc.Rendering.SelectListItem : void set_Text(System.String)
+
+type = Basic
+category = HTML
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+Microsoft.AspNetCore.Mvc.Rendering.SelectListItem : void set_Value(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+Microsoft.AspNetCore.Http.PathString : Microsoft.AspNetCore.Http.PathString op_Implicit(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+Microsoft.AspNetCore.Http.PathString : System.String op_Addition(Microsoft.AspNetCore.Http.PathString, Microsoft.AspNetCore.Http.QueryString)
+
+type = Basic
+category = HEADER
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+Microsoft.AspNetCore.Http.IHeaderDictionary : Microsoft.Extensions.Primitives.StringValues get_Item(System.String)
+
+type = Basic
+category = HEADER
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+Microsoft.AspNetCore.Http.IHeaderDictionary : void set_Item(System.String, Microsoft.Extensions.Primitives.StringValues)
+
+type = Basic
+category = HTTP
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+Microsoft.AspNetCore.Http.HttpResponse : void set_Body(System.IO.Stream)
+
+type = Basic
+category = FILE
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+Microsoft.AspNetCore.Http.IFormFile : void CopyTo(System.IO.Stream)
+
+type = Basic
+category = IP
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+Microsoft.AspNetCore.Http.Features.IHttpConnectionFeature : System.Net.IPAddress get_RemoteIpAddress()
+
+type = Basic
+category = IP
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+Microsoft.AspNetCore.Http.ConnectionInfo : System.Net.IPAddress get_RemoteIpAddress()
+
+type = Basic
+category = IP
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+Microsoft.AspNetCore.Http.ConnectionInfo : void set_RemoteIpAddress(System.Net.IPAddress)
+
+type = Basic
+category = CRYPTO
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1,2,3,4]}
+Microsoft.AspNetCore.Cryptography.KeyDerivation.KeyDerivation : uint8[] Pbkdf2(System.String, uint8[], Microsoft.AspNetCore.Cryptography.KeyDerivation.KeyDerivationPrf, int32, int32)
+
+type = Basic
+category = CORS
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+Microsoft.AspNetCore.Cors.Infrastructure.CorsPolicyBuilder : Microsoft.AspNetCore.Cors.Infrastructure.CorsPolicyBuilder WithOrigins(System.String[])
+
+type = Basic
+category = AUTH
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+Microsoft.AspNetCore.Authentication.JwtBearer.MessageReceivedContext : void set_Token(System.String)
+
+type = Basic
+category = HTTP
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+RestSharp.RestRequest : void .ctor(System.String, RestSharp.Method)
+
+type = Basic
+category = HTTP
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[1,2]}
+RestSharp.RestRequestExtensions : RestSharp.RestRequest AddHeader(RestSharp.RestRequest, System.String, System.String)
+
+type = Basic
+category = HTTP
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[1,2,3]}
+RestSharp.RestRequestExtensions : RestSharp.RestRequest AddParameter(RestSharp.RestRequest, System.String, System.Object, RestSharp.ParameterType, bool)
+
+type = Basic
+category = CLOUD
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+OBS.Model.DeleteObjectRequest : void set_ObjectKey(System.String)
+
+type = Basic
+category = CLOUD
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+OBS.Model.GetObjectMetadataRequest : void set_ObjectKey(System.String)
+
+type = Basic
+category = CLOUD
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+OBS.Model.HeadObjectRequest : void set_ObjectKey(System.String)
+
+type = Basic
+category = CLOUD
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+OBS.Model.PutObjectBasicRequest : void set_ObjectKey(System.String)
+
+type = Basic
+category = CLOUD
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+OBS.Model.PutObjectRequest : void set_InputStream(System.IO.Stream)
+
+type = Basic
+category = CLOUD
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+OBS.ObsBucketWebServiceRequest : void set_BucketName(System.String)
+
+type = Basic
+category = CLOUD
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1,2]}
+OBS.ObsClient : void .ctor(System.String, System.String, System.String)
+
+type = Basic
+category = LOG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+Payment.SDK.Core.Log.ILogger : void Info(System.String)
+
+type = Basic
+category = LOG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+Payment.SDK.Core.Log.ILogger : void Error(System.String)
+
+type = Basic
+category = HTML
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+HtmlAgilityPack.HtmlDocument : void LoadHtml(System.String)
+
+type = Basic
+category = OAUTH
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+IdentityModel.Client.Parameters : void Add(System.String, System.String, IdentityModel.Client.ParameterReplaceBehavior)
+
+type = Basic
+category = OAUTH
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+IdentityModel.Client.PasswordTokenRequest : void set_UserName(System.String)
+
+type = Basic
+category = OAUTH
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+IdentityModel.Client.PasswordTokenRequest : void set_Password(System.String)
+
+type = Basic
+category = OAUTH
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+IdentityModel.Client.PasswordTokenRequest : void set_Scope(System.String)
+
+type = Basic
+category = OAUTH
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+IdentityModel.Client.ProtocolRequest : void set_Address(System.String)
+
+type = Basic
+category = OAUTH
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+IdentityModel.Client.ProtocolRequest : void set_ClientId(System.String)
+
+type = Basic
+category = OAUTH
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+IdentityModel.Client.ProtocolRequest : void set_ClientSecret(System.String)
+
+type = Basic
+category = OAUTH
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+IdentityModel.Client.ProtocolResponse : System.String TryGet(System.String)
+
+type = Basic
+category = OAUTH
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+IdentityModel.Client.TokenRevocationRequest : void set_TokenTypeHint(System.String)
+
+type = Basic
+category = OAUTH
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+IdentityModel.Client.TokenRevocationRequest : void set_Token(System.String)
+
+type = Basic
+category = ALERT
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+Jiguang.JPush.Model.Android : void set_Alert(System.String)
+
+type = Basic
+category = ALERT
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+Jiguang.JPush.Model.Android : void set_Title(System.String)
+
+type = Basic
+category = ALERT
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+Jiguang.JPush.Model.IOS : void set_Alert(System.Object)
+
+type = Basic
+category = ALERT
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+Jiguang.JPush.Model.IOS : void set_Badge(System.String)
+
+type = Basic
+category = ALERT
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+Jiguang.JPush.Model.Notification : void set_Android(Jiguang.JPush.Model.Android)
+
+type = Basic
+category = ALERT
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+Jiguang.JPush.Model.Notification : void set_IOS(Jiguang.JPush.Model.IOS)
+
+type = Basic
+category = ALERT
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+Jiguang.JPush.Model.PushPayload : void set_Notification(Jiguang.JPush.Model.Notification)
+
+type = Basic
+category = ALERT
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+Jiguang.JPush.Model.PushPayload : void set_Audience(System.Object)
+
+type = Basic
+category = ALERT
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+Jiguang.JPush.JPushClient : void .ctor(System.String, System.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+MailKit.MailService : void set_ServerCertificateValidationCallback(System.Net.Security.RemoteCertificateValidationCallback)
+
+type = Basic
+category = MAIL
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1,2,3]}
+MailKit.MailService : void Connect(System.String, int32, MailKit.Security.SecureSocketOptions, System.Threading.CancellationToken)
+
+type = Basic
+category = MAIL
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1,2]}
+MailKit.MailService : void Authenticate(System.String, System.String, System.Threading.CancellationToken)
+
+type = Basic
+category = MAIL
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+MailKit.MailService : void Disconnect(bool, System.Threading.CancellationToken)
+
+type = Basic
+category = MAIL
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1,2]}
+MailKit.MailService : System.Threading.Tasks.Task AuthenticateAsync(System.String, System.String, System.Threading.CancellationToken)
+
+type = Basic
+category = MAIL
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+MailKit.MailService : System.Threading.Tasks.Task DisconnectAsync(bool, System.Threading.CancellationToken)
+
+type = Basic
+category = MAIL
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1,2,3]}
+MailKit.MailService : System.Threading.Tasks.Task ConnectAsync(System.String, int32, bool, System.Threading.CancellationToken)
+
+type = Basic
+category = MAIL
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1,2]}
+MailKit.MailTransport : System.Threading.Tasks.Task`1<System.String> SendAsync(MimeKit.MimeMessage, System.Threading.CancellationToken, MailKit.ITransferProgress)
+
+type = Basic
+category = MAIL
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+MimeKit.BodyBuilder : void set_HtmlBody(System.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+MimeKit.BodyBuilder : MimeKit.MimeEntity ToMessageBody()
+
+type = Basic
+category = MAIL
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+MimeKit.InternetAddressList : void Add(MimeKit.InternetAddress)
+
+type = Basic
+category = MAIL
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+MimeKit.MailboxAddress : void .ctor(System.String, System.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+MimeKit.MimeMessage : void set_Subject(System.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+MimeKit.MimeMessage : void set_Body(MimeKit.MimeEntity)
+
+type = Basic
+category = MAIL
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+MimeKit.TextPart : void .ctor(MimeKit.Text.TextFormat)
+
+type = Basic
+category = MAIL
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+MimeKit.TextPart : void set_Text(System.String)
+
+type = Basic
+category = IP
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+MaxMind.GeoIP2.DatabaseReader : void .ctor(System.String, MaxMind.Db.FileAccessMode)
+
+type = Basic
+category = IP
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+MaxMind.GeoIP2.DatabaseReader : MaxMind.GeoIP2.Responses.CityResponse City(System.String)
+
+type = Basic
+category = SQL
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+Dapper.SqlMapper : int32 Execute(System.Data.IDbConnection, System.String, System.Object, System.Data.IDbTransaction, System.Nullable`1<int32>, System.Nullable`1<System.Data.CommandType>)
+
+type = Basic
+category = CONSOLE
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+System.Console : void Write(System.String, System.Object)
+
+type = Basic
+category = CONSOLE
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1,2]}
+System.Console : void Write(System.String, System.Object, System.Object)
+
+type = Basic
+category = CONSOLE
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1,2,3]}
+System.Console : void Write(System.String, System.Object, System.Object, System.Object)
+
+type = Basic
+category = CONSOLE
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Console : void Write(System.String)
+
+type = Basic
+category = CONSOLE
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+System.Console : void Write(System.String, System.Object[])
+
+type = Basic
+category = CONSOLE
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Console : void Write(System.Object)
+
+type = Basic
+category = CONSOLE
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Console : void Write(int32)
+
+type = Basic
+category = CONSOLE
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Console : void Write(uint32)
+
+type = Basic
+category = CONSOLE
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Console : void Write(int64)
+
+type = Basic
+category = CONSOLE
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Console : void Write(uint64)
+
+type = Basic
+category = CONSOLE
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Console : void Write(char)
+
+type = Basic
+category = CONSOLE
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Console : void Write(char[])
+
+type = Basic
+category = CONSOLE
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Console : void Write(char[], int32, int32)
+
+type = Basic
+category = CONSOLE
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Console : void Write(float32)
+
+type = Basic
+category = CONSOLE
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Console : void Write(float64)
+
+type = Basic
+category = CONSOLE
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Console : void Write(bool)
+
+type = Basic
+category = CONSOLE
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Console : void Write(System.Decimal)
+
+type = Basic
+category = CONSOLE
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Console : void WriteLine(System.String)
+
+type = Basic
+category = CONSOLE
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+System.Console : void WriteLine(System.String, System.Object)
+
+type = Basic
+category = CONSOLE
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1,2]}
+System.Console : void WriteLine(System.String, System.Object, System.Object)
+
+type = Basic
+category = CONSOLE
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1,2,3]}
+System.Console : void WriteLine(System.String, System.Object, System.Object, System.Object)
+
+type = Basic
+category = CONSOLE
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+System.Console : void WriteLine(System.String, System.Object[])
+
+type = Basic
+category = CONSOLE
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Console : void WriteLine(System.Object)
+
+type = Basic
+category = CONSOLE
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Console : void WriteLine(int32)
+
+type = Basic
+category = CONSOLE
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Console : void WriteLine(uint32)
+
+type = Basic
+category = CONSOLE
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Console : void WriteLine(int64)
+
+type = Basic
+category = CONSOLE
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Console : void WriteLine(uint64)
+
+type = Basic
+category = CONSOLE
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Console : void WriteLine(char)
+
+type = Basic
+category = CONSOLE
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Console : void WriteLine(char[])
+
+type = Basic
+category = CONSOLE
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Console : void WriteLine(char[], int32, int32)
+
+type = Basic
+category = CONSOLE
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Console : void WriteLine(float32)
+
+type = Basic
+category = CONSOLE
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Console : void WriteLine(float64)
+
+type = Basic
+category = CONSOLE
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Console : void WriteLine(bool)
+
+type = Basic
+category = CONSOLE
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Console : void WriteLine(System.Decimal)
+
+#Source
+
+type = Basic
+category = INPUT
+parameters = {'color':null,'objectMarker':false,'parameterMarkers':[]}
+System.Console : int32 Read()
+
+type = Basic
+category = INPUT
+parameters = {'color':null,'objectMarker':false,'parameterMarkers':[]}
+System.Console : System.String ReadLine()
+
+// CRYPTO
+
+// AES
+
+#Sink
+
+type = Basic
+category = CRYPTO
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.Aes : System.Security.Cryptography.Aes Create()
+
+type = Basic
+category = CRYPTO
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[0]}
+System.Security.Cryptography.Aes : System.Security.Cryptography.Aes Create(System.String)
+
+type = Basic
+category = CRYPTO
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.AesManaged : void .ctor()
+
+type = Basic
+category = CRYPTO
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.AesCryptoServiceProvider : void .ctor()
+
+// DES
+
+#Sink
+
+type = Basic
+category = CRYPTO
+parameters = {'color':-1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.DES : System.Security.Cryptography.DES Create()
+
+type = Basic
+category = CRYPTO
+parameters = {'color':-1,'objectTracker':false,'parameterTrackers':[0]}
+System.Security.Cryptography.DES : System.Security.Cryptography.DES Create(System.String)
+
+type = Basic
+category = CRYPTO
+parameters = {'color':-1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.DESCryptoServiceProvider : void .ctor()
+
+// DSA
+
+#Sink
+
+type = Basic
+category = CRYPTO
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.DSA : System.Security.Cryptography.DSA Create()
+
+type = Basic
+category = CRYPTO
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[0]}
+System.Security.Cryptography.DSA : System.Security.Cryptography.DSA Create(System.String)
+
+type = Basic
+category = CRYPTO
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.DSACryptoServiceProvider : void .ctor()
+
+// RC2
+
+#Sink
+
+type = Basic
+category = CRYPTO
+parameters = {'color':-1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.RC2 : System.Security.Cryptography.RC2 Create()
+
+type = Basic
+category = CRYPTO
+parameters = {'color':-1,'objectTracker':false,'parameterTrackers':[0]}
+System.Security.Cryptography.RC2 : System.Security.Cryptography.RC2 Create(System.String)
+
+type = Basic
+category = CRYPTO
+parameters = {'color':-1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.RC2CryptoServiceProvider : void .ctor()
+
+// RSA
+
+#Sink
+
+type = Basic
+category = CRYPTO
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.RSA : System.Security.Cryptography.RSA Create()
+
+type = Basic
+category = CRYPTO
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[0]}
+System.Security.Cryptography.RSA : System.Security.Cryptography.RSA Create(System.String)
+
+type = Basic
+category = CRYPTO
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.RSACryptoServiceProvider : void .ctor()
+
+// Rijndael
+
+#Sink
+
+type = Basic
+category = CRYPTO
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.Rijndael : System.Security.Cryptography.Rijndael Create()
+
+type = Basic
+category = CRYPTO
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[0]}
+System.Security.Cryptography.Rijndael : System.Security.Cryptography.Rijndael Create(System.String)
+
+type = Basic
+category = CRYPTO
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.RijndaelManaged : void .ctor()
+
+// TripleDES
+
+#Sink
+
+type = Basic
+category = CRYPTO
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.TripleDES : void Create()
+
+type = Basic
+category = CRYPTO
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.TripleDES : void Create(System.String)
+
+type = Basic
+category = CRYPTO
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.TripleDESCryptoServiceProvider : void .ctor()
+
+// SymmetricAlgorithm
+
+#Sink
+
+type = Basic
+category = CRYPTO
+parameters = {'color':0,'objectTracker':false,'parameterTrackers':[0]}
+System.Security.Cryptography.SymmetricAlgorithm : void set_IV(uint8[])
+
+type = Basic
+category = CRYPTO
+parameters = {'color':0,'objectTracker':false,'parameterTrackers':[0]}
+System.Security.Cryptography.SymmetricAlgorithm : void set_Key(uint8[])
+
+type = Basic
+category = CRYPTO
+parameters = {'color':0,'objectTracker':false,'parameterTrackers':[0]}
+System.Security.Cryptography.SymmetricAlgorithm : void set_Mode(System.Security.Cryptography.CipherMode)
+
+type = Basic
+category = CRYPTO
+parameters = {'color':0,'objectTracker':false,'parameterTrackers':[0]}
+System.Security.Cryptography.SymmetricAlgorithm : void set_Padding(System.Security.Cryptography.PaddingMode)
+
+// DEBUG
+
+#Sink
+
+type = Basic
+category = DEBUG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Diagnostics.Debug : void Print(System.String)
+
+type = Basic
+category = DEBUG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+System.Diagnostics.Debug : void Print(System.String, System.Object[])
+
+type = Basic
+category = DEBUG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Diagnostics.Debug : void Write(System.String)
+
+type = Basic
+category = DEBUG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Diagnostics.Debug : void Write(System.Object)
+
+type = Basic
+category = DEBUG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+System.Diagnostics.Debug : void Write(System.String, System.String)
+
+type = Basic
+category = DEBUG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+System.Diagnostics.Debug : void Write(System.Object, System.String)
+
+type = Basic
+category = DEBUG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[1]}
+System.Diagnostics.Debug : void WriteIf(bool, System.String)
+
+type = Basic
+category = DEBUG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[1]}
+System.Diagnostics.Debug : void WriteIf(bool, System.Object)
+
+type = Basic
+category = DEBUG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[1,2]}
+System.Diagnostics.Debug : void WriteIf(bool, System.String, System.String)
+
+type = Basic
+category = DEBUG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[1,2]}
+System.Diagnostics.Debug : void WriteIf(bool, System.Object, System.String)
+
+type = Basic
+category = DEBUG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Diagnostics.Debug : void WriteLine(System.String)
+
+type = Basic
+category = DEBUG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Diagnostics.Debug : void WriteLine(System.Object)
+
+type = Basic
+category = DEBUG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+System.Diagnostics.Debug : void WriteLine(System.String, System.String)
+
+type = Basic
+category = DEBUG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+System.Diagnostics.Debug : void WriteLine(System.Object, System.String)
+
+type = Basic
+category = DEBUG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+System.Diagnostics.Debug : void WriteLine(System.String, System.Object[])
+
+type = Basic
+category = DEBUG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[1]}
+System.Diagnostics.Debug : void WriteLineIf(bool, System.String)
+
+type = Basic
+category = DEBUG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[1]}
+System.Diagnostics.Debug : void WriteLineIf(bool, System.Object)
+
+type = Basic
+category = DEBUG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[1,2]}
+System.Diagnostics.Debug : void WriteLineIf(bool, System.String, System.String)
+
+type = Basic
+category = DEBUG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[1,2]}
+System.Diagnostics.Debug : void WriteLineIf(bool, System.Object, System.String)
+
+// FILE
+
+// Directory
+
+#Sink
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : System.IO.DirectoryInfo CreateDirectory(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : void Delete(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : void Delete(System.String, bool)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : System.Collections.Generic.IEnumerable`1<System.String> EnumerateDirectories(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : System.Collections.Generic.IEnumerable`1<System.String> EnumerateDirectories(System.String, System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : System.Collections.Generic.IEnumerable`1<System.String> EnumerateDirectories(System.String, System.String, System.IO.EnumerationOptions)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : System.Collections.Generic.IEnumerable`1<System.String> EnumerateDirectories(System.String, System.String, System.IO.SearchOption)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : System.Collections.Generic.IEnumerable`1<System.String> EnumerateFiles(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : System.Collections.Generic.IEnumerable`1<System.String> EnumerateFiles(System.String, System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : System.Collections.Generic.IEnumerable`1<System.String> EnumerateFiles(System.String, System.String, System.IO.EnumerationOptions)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : System.Collections.Generic.IEnumerable`1<System.String> EnumerateFiles(System.String, System.String, System.IO.SearchOption)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : System.Collections.Generic.IEnumerable`1<System.String> EnumerateFileSystemEntries(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : System.Collections.Generic.IEnumerable`1<System.String> EnumerateFileSystemEntries(System.String, System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : System.Collections.Generic.IEnumerable`1<System.String> EnumerateFileSystemEntries(System.String, System.String, System.IO.EnumerationOptions)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : System.Collections.Generic.IEnumerable`1<System.String> EnumerateFileSystemEntries(System.String, System.String, System.IO.SearchOption)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : bool Exists(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : System.DateTime GetCreationTime(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : System.DateTime GetCreationTimeUtc(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : System.String[] GetDirectories(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : System.String[] GetDirectories(System.String, System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : System.String[] GetDirectories(System.String, System.String, System.IO.EnumerationOptions)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : System.String[] GetDirectories(System.String, System.String, System.IO.SearchOption)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : System.String GetDirectoryRoot(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : System.String[] GetFiles(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : System.String[] GetFiles(System.String, System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : System.String[] GetFiles(System.String, System.String, System.IO.EnumerationOptions)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : System.String[] GetFiles(System.String, System.String, System.IO.SearchOption)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : System.String[] GetFileSystemEntries(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : System.String[] GetFileSystemEntries(System.String, System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : System.String[] GetFileSystemEntries(System.String, System.String, System.IO.EnumerationOptions)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : System.String[] GetFileSystemEntries(System.String, System.String, System.IO.SearchOption)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : System.DateTime GetLastAccessTime(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : System.DateTime GetLastAccessTimeUtc(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : System.DateTime GetLastWriteTime(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : System.DateTime GetLastWriteTimeUtc(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : System.IO.DirectoryInfo GetParent(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0,1]}
+System.IO.Directory : void Move(System.String, System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : void SetCreationTime(System.String, System.DateTime)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : void SetCreationTimeUtc(System.String, System.DateTime)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : void SetCurrentDirectory(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : void SetLastAccessTime(System.String, System.DateTime)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : void SetLastAccessTimeUtc(System.String, System.DateTime)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : void SetLastWriteTime(System.String, System.DateTime)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : void SetLastWriteTimeUtc(System.String, System.DateTime)
+
+// DirectoryInfo
+
+#Sink
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.DirectoryInfo : void .ctor(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.DirectoryInfo : System.IO.DirectoryInfo CreateSubdirectory(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.DirectoryInfo : void MoveTo(System.String)
+
+// File
+
+#Sink
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : void AppendAllLines(System.String, System.Collections.Generic.IEnumerable`1<System.String>)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : void AppendAllLines(System.String, System.Collections.Generic.IEnumerable`1<System.String>, System.Text.Encoding)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.Threading.Tasks.Task AppendAllLinesAsync(System.String, System.Collections.Generic.IEnumerable`1<System.String>, System.Threading.CancellationToken)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.Threading.Tasks.Task AppendAllLinesAsync(System.String, System.Collections.Generic.IEnumerable`1<System.String>, System.Text.Encoding, System.Threading.CancellationToken)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : void AppendAllText(System.String, System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : void AppendAllText(System.String, System.String, System.Text.Encoding)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.Threading.Tasks.Task AppendAllTextAsync(System.String, System.String, System.Threading.CancellationToken)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.Threading.Tasks.Task AppendAllTextAsync(System.String, System.String, System.Text.Encoding, System.Threading.CancellationToken)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.IO.StreamWriter AppendText(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0,1]}
+System.IO.File : void Copy(System.String, System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0,1]}
+System.IO.File : void Copy(System.String, System.String, bool)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.IO.FileStream Create(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.IO.FileStream Create(System.String, int32)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.IO.FileStream Create(System.String, int32, System.IO.FileOptions)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.IO.StreamWriter CreateText(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : void Decrypt(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : void Delete(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : void Encrypt(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : bool Exists(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.IO.FileAttributes GetAttributes(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.DateTime GetCreationTime(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.DateTime GetCreationTimeUtc(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.DateTime GetLastAccessTime(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.DateTime GetLastAccessTimeUtc(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.DateTime GetLastWriteTime(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.DateTime GetLastWriteTimeUtc(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0,1]}
+System.IO.File : void Move(System.String, System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0,1]}
+System.IO.File : void Move(System.String, System.String, bool)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.IO.FileStream Open(System.String, System.IO.FileMode)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.IO.FileStream Open(System.String, System.IO.FileMode, System.IO.FileAccess)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.IO.FileStream Open(System.String, System.IO.FileMode, System.IO.FileAccess, System.IO.FileShare)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.IO.FileStream OpenRead(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.IO.StreamReader OpenText(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.IO.FileStream OpenWrite(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : uint8[] ReadAllBytes(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.Threading.Tasks.Task`1<uint8[]> ReadAllBytesAsync(System.String, System.Threading.CancellationToken)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.String[] ReadAllLines(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.String[] ReadAllLines(System.String, System.Text.Encoding)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.Threading.Tasks.Task`1<System.String[]> ReadAllLinesAsync(System.String, System.Threading.CancellationToken)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.Threading.Tasks.Task`1<System.String[]> ReadAllLinesAsync(System.String, System.Text.Encoding, System.Threading.CancellationToken)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.String ReadAllText(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.String ReadAllText(System.String, System.Text.Encoding)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.Threading.Tasks.Task`1<System.String> ReadAllTextAsync(System.String, System.Threading.CancellationToken)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.Threading.Tasks.Task`1<System.String> ReadAllTextAsync(System.String, System.Text.Encoding, System.Threading.CancellationToken)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.Collections.Generic.IEnumerable`1<System.String> ReadLines(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.Collections.Generic.IEnumerable`1<System.String> ReadLines(System.String, System.Text.Encoding)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0,1,2]}
+System.IO.File : void Replace(System.String, System.String, System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0,1,2]}
+System.IO.File : void Replace(System.String, System.String, System.String, bool)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : void SetAttributes(System.String, System.IO.FileAttributes)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : void SetCreationTime(System.String, System.DateTime)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : void SetCreationTimeUtc(System.String, System.DateTime)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : void SetLastAccessTime(System.String, System.DateTime)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : void SetLastAccessTimeUtc(System.String, System.DateTime)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : void SetLastWriteTime(System.String, System.DateTime)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : void SetLastWriteTimeUtc(System.String, System.DateTime)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : void WriteAllBytes(System.String, uint8[])
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.Threading.Tasks.Task WriteAllBytesAsync(System.String, uint8[], System.Threading.CancellationToken)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : void WriteAllLines(System.String, System.Collections.Generic.IEnumerable`1<System.String>)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : void WriteAllLines(System.String, System.Collections.Generic.IEnumerable`1<System.String>, System.Text.Encoding)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : void WriteAllLines(System.String, System.String[])
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : void WriteAllLines(System.String, System.String[], System.Text.Encoding)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.Threading.Tasks.Task WriteAllLinesAsync(System.String, System.Collections.Generic.IEnumerable`1<System.String>, System.Threading.CancellationToken)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.Threading.Tasks.Task WriteAllLinesAsync(System.String, System.Collections.Generic.IEnumerable`1<System.String>, System.Text.Encoding, System.Threading.CancellationToken)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : void WriteAllText(System.String, System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : void WriteAllText(System.String, System.String, System.Text.Encoding)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.Threading.Tasks.Task WriteAllTextAsync(System.String, System.String, System.Threading.CancellationToken)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.Threading.Tasks.Task WriteAllTextAsync(System.String, System.String, System.Text.Encoding, System.Threading.CancellationToken)
+
+// FileInfo
+
+#Sink
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.FileInfo : void .ctor(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.FileInfo : System.IO.FileInfo CopyTo(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.FileInfo : System.IO.FileInfo CopyTo(System.String, bool)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.FileInfo : void MoveTo(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.FileInfo : void MoveTo(System.String, bool)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0,1]}
+System.IO.FileInfo : void Replace(System.String, System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0,1]}
+System.IO.FileInfo : void Replace(System.String, System.String, bool)
+
+// FileStream
+
+#Sink
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.FileStream : void .ctor(System.String, System.IO.FileMode)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.FileStream : void .ctor(System.String, System.IO.FileMode, System.IO.FileAccess)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.FileStream : void .ctor(System.String, System.IO.FileMode, System.IO.FileAccess, System.IO.FileShare)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.FileStream : void .ctor(System.String, System.IO.FileMode, System.IO.FileAccess, System.IO.FileShare, int32)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.FileStream : void .ctor(System.String, System.IO.FileMode, System.IO.FileAccess, System.IO.FileShare, int32, bool)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.FileStream : void .ctor(System.String, System.IO.FileMode, System.IO.FileAccess, System.IO.FileShare, int32, System.IO.FileOptions)
+
+// StreamReader
+
+#Sink
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.StreamReader : void .ctor(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.StreamReader : void .ctor(System.String, bool)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.StreamReader : void .ctor(System.String, System.Text.Encoding)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.StreamReader : void .ctor(System.String, System.Text.Encoding, bool)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.StreamReader : void .ctor(System.String, System.Text.Encoding, bool, int32)
+
+// StreamWriter
+
+#Sink
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.StreamWriter : void .ctor(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.StreamWriter : void .ctor(System.String, bool)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.StreamWriter : void .ctor(System.String, bool, System.Text.Encoding)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.StreamWriter : void .ctor(System.String, bool, System.Text.Encoding, int32)
+
+// HttpPostedFile
+
+#Sink
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Web.HttpPostedFile : void SaveAs(System.String)
+
+// FileUpload
+
+#Sink
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Web.UI.WebControls.FileUpload : void SaveAs(System.String)
+
+// GUID
+
+#Sink
+
+type = Basic
+category = GUID
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[]}
+System.Guid : System.Guid NewGuid()
+
+// HASH
+
+// HashAlgorithm
+
+#Sink
+
+type = Basic
+category = HASH
+parameters = {'color':0,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.HashAlgorithm : System.Security.Cryptography.HashAlgorithm Create()
+
+type = Basic
+category = HASH
+parameters = {'color':0,'objectTracker':false,'parameterTrackers':[0]}
+System.Security.Cryptography.HashAlgorithm : System.Security.Cryptography.HashAlgorithm Create(System.String)
+
+type = Basic
+category = HASH
+parameters = {'color':0,'objectTracker':false,'parameterTrackers':[0]}
+System.Security.Cryptography.HashAlgorithm : uint8[] ComputeHash(uint8[])
+
+// KeyedHashAlgorithm
+
+#Sink
+
+type = Basic
+category = HASH
+parameters = {'color':0,'objectTracker':false,'parameterTrackers':[0]}
+System.Security.Cryptography.KeyedHashAlgorithm : void set_Key(uint8[])
+
+// HMAC
+
+#Sink
+
+type = Basic
+category = HASH
+parameters = {'color':0,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.HMAC : System.Security.Cryptography.HMAC Create()
+
+type = Basic
+category = HASH
+parameters = {'color':0,'objectTracker':false,'parameterTrackers':[0]}
+System.Security.Cryptography.HMAC : System.Security.Cryptography.HMAC Create(System.String)
+
+// MD5
+
+#Sink
+
+type = Basic
+category = HASH
+parameters = {'color':-1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.MD5 : System.Security.Cryptography.MD5 Create()
+
+type = Basic
+category = HASH
+parameters = {'color':-1,'objectTracker':false,'parameterTrackers':[0]}
+System.Security.Cryptography.MD5 : System.Security.Cryptography.MD5 Create(System.String)
+
+type = Basic
+category = HASH
+parameters = {'color':-1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.MD5CryptoServiceProvider : void .ctor()
+
+// HMACMD5
+
+#Sink
+
+type = Basic
+category = HASH
+parameters = {'color':-1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.HMACMD5 : void .ctor()
+
+type = Basic
+category = HASH
+parameters = {'color':-1,'objectTracker':false,'parameterTrackers':[0]}
+System.Security.Cryptography.HMACMD5 : void .ctor(uint8[])
+
+// RIPEMD160
+
+#Sink
+
+type = Basic
+category = HASH
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.RIPEMD160 : System.Security.Cryptography.RIPEMD160 Create()
+
+type = Basic
+category = HASH
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[0]}
+System.Security.Cryptography.RIPEMD160 : System.Security.Cryptography.RIPEMD160 Create(System.String)
+
+type = Basic
+category = HASH
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.RIPEMD160Managed : void .ctor()
+
+type = Basic
+category = HASH
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.RIPEMD160CryptoServiceProvider : void .ctor()
+
+// HMACRIPEMD160
+
+#Sink
+
+type = Basic
+category = HASH
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.HMACRIPEMD160 : void .ctor()
+
+type = Basic
+category = HASH
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[0]}
+System.Security.Cryptography.HMACRIPEMD160 : void .ctor(uint8[])
+
+// SHA1
+
+#Sink
+
+type = Basic
+category = HASH
+parameters = {'color':-1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.SHA1 : System.Security.Cryptography.SHA1 Create()
+
+type = Basic
+category = HASH
+parameters = {'color':-1,'objectTracker':false,'parameterTrackers':[0]}
+System.Security.Cryptography.SHA1 : System.Security.Cryptography.SHA1 Create(System.String)
+
+type = Basic
+category = HASH
+parameters = {'color':-1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.SHA1Managed : void .ctor()
+
+type = Basic
+category = HASH
+parameters = {'color':-1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.SHA1CryptoServiceProvider : void .ctor()
+
+// HMACSHA1
+
+#Sink
+
+type = Basic
+category = HASH
+parameters = {'color':-1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.HMACSHA1 : void .ctor()
+
+type = Basic
+category = HASH
+parameters = {'color':-1,'objectTracker':false,'parameterTrackers':[0]}
+System.Security.Cryptography.HMACSHA1 : void .ctor(uint8[])
+
+type = Basic
+category = HASH
+parameters = {'color':-1,'objectTracker':false,'parameterTrackers':[0]}
+System.Security.Cryptography.HMACSHA1 : void .ctor(uint8[], bool)
+
+// SHA256
+
+#Sink
+
+type = Basic
+category = HASH
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.SHA256 : System.Security.Cryptography.SHA256 Create()
+
+type = Basic
+category = HASH
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[0]}
+System.Security.Cryptography.SHA256 : System.Security.Cryptography.SHA256 Create(System.String)
+
+type = Basic
+category = HASH
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.SHA256Managed : void .ctor()
+
+type = Basic
+category = HASH
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.SHA256CryptoServiceProvider : void .ctor()
+
+// HMACSHA256
+
+#Sink
+
+type = Basic
+category = HASH
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.HMACSHA256 : void .ctor()
+
+type = Basic
+category = HASH
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[0]}
+System.Security.Cryptography.HMACSHA256 : void .ctor(uint8[])
+
+// SHA384
+
+#Sink
+
+type = Basic
+category = HASH
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.SHA384 : System.Security.Cryptography.SHA384 Create()
+
+type = Basic
+category = HASH
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[0]}
+System.Security.Cryptography.SHA384 : System.Security.Cryptography.SHA384 Create(System.String)
+
+type = Basic
+category = HASH
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.SHA384Managed : void .ctor()
+
+type = Basic
+category = HASH
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.SHA384CryptoServiceProvider : void .ctor()
+
+// HMACSHA384
+
+#Sink
+
+type = Basic
+category = HASH
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.HMACSHA384 : void .ctor()
+
+type = Basic
+category = HASH
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[0]}
+System.Security.Cryptography.HMACSHA384 : void .ctor(uint8[])
+
+// SHA512
+
+#Sink
+
+type = Basic
+category = HASH
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.SHA512 : System.Security.Cryptography.SHA512 Create()
+
+type = Basic
+category = HASH
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[0]}
+System.Security.Cryptography.SHA512 : System.Security.Cryptography.SHA512 Create(System.String)
+
+type = Basic
+category = HASH
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.SHA512Managed : void .ctor()
+
+type = Basic
+category = HASH
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.SHA512CryptoServiceProvider : void .ctor()
+
+// HMACSHA512
+
+#Sink
+
+type = Basic
+category = HASH
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.HMACSHA512 : void .ctor()
+
+type = Basic
+category = HASH
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[0]}
+System.Security.Cryptography.HMACSHA512 : void .ctor(uint8[])
+
+// LINQ
+
+#Sink
+
+type = Basic
+category = LINQ
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[1]}
+System.Linq.Expressions.Expression : System.Linq.Expressions.ParameterExpression Parameter(System.Type, System.String)
+
+// LOG
+
+// EventLog
+
+#Sink
+
+type = Basic
+category = LOG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Diagnostics.EventLog : void .ctor(System.String)
+
+type = Basic
+category = LOG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+System.Diagnostics.EventLog : void .ctor(System.String, System.String)
+
+type = Basic
+category = LOG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1,2]}
+System.Diagnostics.EventLog : void .ctor(System.String, System.String, System.String)
+
+type = Basic
+category = LOG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Diagnostics.EventLog : void set_Log(System.String)
+
+type = Basic
+category = LOG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Diagnostics.EventLog : void set_MachineName(System.String)
+
+type = Basic
+category = LOG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Diagnostics.EventLog : void set_Source(System.String)
+
+type = Basic
+category = LOG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Diagnostics.EventLog : void WriteEntry(System.String)
+
+type = Basic
+category = LOG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Diagnostics.EventLog : void WriteEntry(System.String, System.Diagnostics.EventLogEntryType)
+
+type = Basic
+category = LOG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Diagnostics.EventLog : void WriteEntry(System.String, System.Diagnostics.EventLogEntryType, int32)
+
+type = Basic
+category = LOG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Diagnostics.EventLog : void WriteEntry(System.String, System.Diagnostics.EventLogEntryType, int32, int16)
+
+type = Basic
+category = LOG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,4]}
+System.Diagnostics.EventLog : void WriteEntry(System.String, System.Diagnostics.EventLogEntryType, int32, int16, uint8[])
+
+type = Basic
+category = LOG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+System.Diagnostics.EventLog : void WriteEntry(System.String, System.String)
+
+type = Basic
+category = LOG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+System.Diagnostics.EventLog : void WriteEntry(System.String, System.String, System.Diagnostics.EventLogEntryType)
+
+type = Basic
+category = LOG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+System.Diagnostics.EventLog : void WriteEntry(System.String, System.String, System.Diagnostics.EventLogEntryType, int32)
+
+type = Basic
+category = LOG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+System.Diagnostics.EventLog : void WriteEntry(System.String, System.String, System.Diagnostics.EventLogEntryType, int32, int16)
+
+type = Basic
+category = LOG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1,5]}
+System.Diagnostics.EventLog : void WriteEntry(System.String, System.String, System.Diagnostics.EventLogEntryType, int32, int16, uint8[])
+
+// LogEntry
+
+#Sink
+
+type = Basic
+category = LOG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1,5,6]}
+Microsoft.Practices.EnterpriseLibrary.Logging.LogEntry : void .ctor(System.Object, System.String, int32, int32, System.Diagnostics.TraceEventType, System.String, System.Collections.Generic.IDictionary`2<System.String, System.Object>)
+
+type = Basic
+category = LOG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1,5,6]}
+Microsoft.Practices.EnterpriseLibrary.Logging.LogEntry : void .ctor(System.Object, System.Collections.Generic.ICollection`1<System.String>, int32, int32, System.Diagnostics.TraceEventType, System.String, System.Collections.Generic.IDictionary`2<System.String, System.Object>)
+
+type = Basic
+category = LOG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+Microsoft.Practices.EnterpriseLibrary.Logging.LogEntry : void set_Categories(System.Collections.Generic.ICollection`1<System.String>)
+
+type = Basic
+category = LOG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+Microsoft.Practices.EnterpriseLibrary.Logging.LogEntry : void set_Message(System.String)
+
+type = Basic
+category = LOG
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+Microsoft.Practices.EnterpriseLibrary.Logging.LogEntry : void set_Title(System.String)
+
+// MAIL
+
+#Sink
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Net.Mail.Attachment : void .ctor(System.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0,1]}
+System.Net.Mail.Attachment : void .ctor(System.String, System.Net.Mime.ContentType)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0,1]}
+System.Net.Mail.Attachment : void .ctor(System.String, System.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0,1]}
+System.Net.Mail.Attachment : void .ctor(System.IO.Stream, System.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0,1]}
+System.Net.Mail.Attachment : void .ctor(System.IO.Stream, System.Net.Mime.ContentType)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0,1,2]}
+System.Net.Mail.Attachment : void .ctor(System.IO.Stream, System.String, System.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Net.Mail.MailAddress : void .ctor(System.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0,1]}
+System.Net.Mail.MailAddress : void .ctor(System.String, System.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0,1,2]}
+System.Net.Mail.MailAddress : void .ctor(System.String, System.String, System.Text.Encoding)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Net.Mail.MailAddressCollection : void Add(System.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[]}
+System.Net.Mail.MailMessage : void .ctor()
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0,1]}
+System.Net.Mail.MailMessage : void .ctor(System.Net.Mail.MailAddress, System.Net.Mail.MailAddress)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0,1]}
+System.Net.Mail.MailMessage : void .ctor(System.String, System.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0,1,2]}
+System.Net.Mail.MailMessage : void .ctor(System.String, System.String, System.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Net.Mail.MailMessage : void set_Sender(System.Net.Mail.MailAddress)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Net.Mail.MailMessage : void set_From(System.Net.Mail.MailAddress)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Net.Mail.MailMessage : void set_To(System.Net.Mail.MailAddressCollection)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Net.Mail.MailMessage : void set_CC(System.Net.Mail.MailAddressCollection)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Net.Mail.MailMessage : void set_Bcc(System.Net.Mail.MailAddressCollection)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Net.Mail.MailMessage : void set_ReplyTo(System.Net.Mail.MailAddress)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Net.Mail.MailMessage : void set_Priority(System.Net.Mail.MailPriority)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Net.Mail.MailMessage : void set_Subject(System.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Net.Mail.MailMessage : void set_SubjectEncoding(System.Text.Encoding)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Net.Mail.MailMessage : void set_Body(System.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Net.Mail.MailMessage : void set_BodyEncoding(System.Text.Encoding)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Net.Mail.MailMessage : void set_IsBodyHtml(bool)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[]}
+System.Net.Mail.SmtpClient : void .ctor()
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Net.Mail.SmtpClient : void .ctor(System.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0,1]}
+System.Net.Mail.SmtpClient : void .ctor(System.String, int32)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Net.Mail.SmtpClient : void set_Host(System.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Net.Mail.SmtpClient : void set_Port(int32)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Net.Mail.SmtpClient : void Send(System.Net.Mail.MailMessage)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Net.Mail.SmtpClient : void Send(System.String, System.String, System.String, System.String)
+
+#Source
+
+type = Basic
+category = INPUT
+parameters = {'color':null,'objectTracker':false,'parameterMarkers':[]}
+System.Net.Mail.MailMessage : System.Net.Mail.MailAddress get_Sender()
+
+type = Basic
+category = INPUT
+parameters = {'color':null,'objectTracker':false,'parameterMarkers':[]}
+System.Net.Mail.MailMessage : System.Net.Mail.MailAddress get_From()
+
+type = Basic
+category = INPUT
+parameters = {'color':null,'objectTracker':false,'parameterMarkers':[]}
+System.Net.Mail.MailMessage : System.Net.Mail.MailAddressCollection get_To()
+
+type = Basic
+category = INPUT
+parameters = {'color':null,'objectTracker':false,'parameterMarkers':[]}
+System.Net.Mail.MailMessage : System.Net.Mail.MailAddressCollection get_CC()
+
+type = Basic
+category = INPUT
+parameters = {'color':null,'objectTracker':false,'parameterMarkers':[]}
+System.Net.Mail.MailMessage : System.Net.Mail.MailAddressCollection get_Bcc()
+
+type = Basic
+category = INPUT
+parameters = {'color':null,'objectTracker':false,'parameterMarkers':[]}
+System.Net.Mail.MailMessage : System.Net.Mail.MailAddress get_ReplyTo()
+
+type = Basic
+category = INPUT
+parameters = {'color':null,'objectTracker':false,'parameterMarkers':[]}
+System.Net.Mail.MailMessage : System.Net.Mail.MailPriority get_Priority()
+
+type = Basic
+category = INPUT
+parameters = {'color':null,'objectTracker':false,'parameterMarkers':[]}
+System.Net.Mail.MailMessage : System.String get_Subject()
+
+type = Basic
+category = INPUT
+parameters = {'color':null,'objectTracker':false,'parameterMarkers':[]}
+System.Net.Mail.MailMessage : System.Text.Encoding get_SubjectEncoding()
+
+type = Basic
+category = INPUT
+parameters = {'color':null,'objectTracker':false,'parameterMarkers':[]}
+System.Net.Mail.MailMessage : System.String get_Body()
+
+type = Basic
+category = INPUT
+parameters = {'color':null,'objectTracker':false,'parameterMarkers':[]}
+System.Net.Mail.MailMessage : System.Text.Encoding get_BodyEncoding()
+
+type = Basic
+category = INPUT
+parameters = {'color':null,'objectTracker':false,'parameterMarkers':[]}
+System.Net.Mail.MailMessage : bool get_IsBodyHtml()
+
+type = Basic
+category = INPUT
+parameters = {'color':null,'objectTracker':false,'parameterMarkers':[]}
+System.Net.Mail.MailMessage : System.Net.Mail.AttachmentCollection get_Attachments()
+
+// NET
+
+// NetworkCredential
+
+#Sink
+
+type = Basic
+category = NET
+parameters = {'color':1,'colors':{'NET':null},'objectTracker':false,'parameterTrackers':[]}
+System.Net.NetworkCredential : void .ctor()
+
+type = Basic
+category = NET
+parameters = {'color':1,'colors':{'NET':null},'objectTracker':false,'parameterTrackers':[0,1]}
+System.Net.NetworkCredential : void .ctor(System.String, System.String)
+
+type = Basic
+category = NET
+parameters = {'color':1,'colors':{'NET':null},'objectTracker':false,'parameterTrackers':[0,1]}
+System.Net.NetworkCredential : void .ctor(System.String, System.Security.SecureString)
+
+type = Basic
+category = NET
+parameters = {'color':1,'colors':{'NET':null},'objectTracker':false,'parameterTrackers':[0,1,2]}
+System.Net.NetworkCredential : void .ctor(System.String, System.String, System.String)
+
+type = Basic
+category = NET
+parameters = {'color':1,'colors':{'NET':null},'objectTracker':false,'parameterTrackers':[0,1,2]}
+System.Net.NetworkCredential : void .ctor(System.String, System.Security.SecureString, System.String)
+
+type = Basic
+category = NET
+parameters = {'color':1,'colors':{'NET':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Net.NetworkCredential : void set_UserName(System.String)
+
+type = Basic
+category = NET
+parameters = {'color':1,'colors':{'NET':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Net.NetworkCredential : void set_Password(System.String)
+
+type = Basic
+category = NET
+parameters = {'color':1,'colors':{'NET':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Net.NetworkCredential : void set_SecurePassword(System.Security.SecureString)
+
+type = Basic
+category = NET
+parameters = {'color':1,'colors':{'NET':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Net.NetworkCredential : void set_Domain(System.String)
+
+// WebProxy
+
+#Sink
+
+type = Basic
+category = NET
+parameters = {'color':1,'colors':{'NET':null},'objectTracker':false,'parameterTrackers':[]}
+System.Net.WebProxy : void .ctor()
+
+type = Basic
+category = NET
+parameters = {'color':1,'colors':{'NET':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Net.WebProxy : void .ctor(System.String)
+
+type = Basic
+category = NET
+parameters = {'color':1,'colors':{'NET':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Net.WebProxy : void .ctor(System.Uri)
+
+type = Basic
+category = NET
+parameters = {'color':1,'colors':{'NET':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Net.WebProxy : void .ctor(System.String, bool)
+
+type = Basic
+category = NET
+parameters = {'color':1,'colors':{'NET':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Net.WebProxy : void .ctor(System.Uri, bool)
+
+type = Basic
+category = NET
+parameters = {'color':1,'colors':{'NET':null},'objectTracker':false,'parameterTrackers':[0,2]}
+System.Net.WebProxy : void .ctor(System.String, bool, System.String[])
+
+type = Basic
+category = NET
+parameters = {'color':1,'colors':{'NET':null},'objectTracker':false,'parameterTrackers':[0,2]}
+System.Net.WebProxy : void .ctor(System.Uri, bool, System.String[])
+
+type = Basic
+category = NET
+parameters = {'color':1,'colors':{'NET':null},'objectTracker':false,'parameterTrackers':[0,2,3]}
+System.Net.WebProxy : void .ctor(System.String, bool, System.String[], System.Net.ICredentials)
+
+type = Basic
+category = NET
+parameters = {'color':1,'colors':{'NET':null},'objectTracker':false,'parameterTrackers':[0,2,3]}
+System.Net.WebProxy : void .ctor(System.Uri, bool, System.String[], System.Net.ICredentials)
+
+type = Basic
+category = NET
+parameters = {'color':1,'colors':{'NET':null},'objectTracker':false,'parameterTrackers':[0,1]}
+System.Net.WebProxy : void .ctor(System.String, int32)
+
+type = Basic
+category = NET
+parameters = {'color':1,'colors':{'NET':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Net.WebProxy : void set_Address(System.Uri)
+
+type = Basic
+category = NET
+parameters = {'color':1,'colors':{'NET':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Net.WebProxy : void set_BypassList(System.String[])
+
+type = Basic
+category = NET
+parameters = {'color':1,'colors':{'NET':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Net.WebProxy : void set_Credentials(System.Net.ICredentials)
+
+// PDF
+
+#Sink
+
+type = Basic
+category = PDF
+parameters = {'color':1,'colors':{'PDF':null},'objectTracker':false,'parameterTrackers':[1]}
+PdfConverter.Converter : void ConvertHtml2Pdf(System.IO.Stream, System.String)
+
+// RANDOM
+
+// Random
+
+#Sink
+
+type = Basic
+category = RANDOM
+parameters = {'color':-1,'objectTracker':false,'parameterTrackers':[]}
+System.Random : void .ctor()
+
+type = Basic
+category = RANDOM
+parameters = {'color':-1,'objectTracker':false,'parameterTrackers':[0]}
+System.Random : void .ctor(int32)
+
+// RandomNumberGenerator
+
+#Sink
+
+type = Basic
+category = RANDOM
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[0]}
+System.Security.Cryptography.RandomNumberGenerator : void GetBytes(uint8[])
+
+type = Basic
+category = RANDOM
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[0]}
+System.Security.Cryptography.RandomNumberGenerator : void GetNonZeroBytes(uint8[])
+
+// RNG
+
+#Sink
+
+type = Basic
+category = RANDOM
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.RNGCryptoServiceProvider : void .ctor()
+
+// REGEX
+
+#Sink
+
+type = Basic
+category = REGEX
+parameters = {'color':1,'colors':{'REGEX':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Text.RegularExpressions.Regex : void .ctor(System.String)
+
+type = Basic
+category = REGEX
+parameters = {'color':1,'colors':{'REGEX':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Text.RegularExpressions.Regex : void .ctor(System.String, System.Text.RegularExpressions.RegexOptions)
+
+type = Basic
+category = REGEX
+parameters = {'color':1,'colors':{'REGEX':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Text.RegularExpressions.Regex : void .ctor(System.String, System.Text.RegularExpressions.RegexOptions, System.TimeSpan)
+
+type = Basic
+category = REGEX
+parameters = {'color':1,'colors':{'REGEX':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Text.RegularExpressions.Regex : bool IsMatch(System.String)
+
+type = Basic
+category = REGEX
+parameters = {'color':1,'colors':{'REGEX':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Text.RegularExpressions.Regex : bool IsMatch(System.String, int32)
+
+type = Basic
+category = REGEX
+parameters = {'color':1,'colors':{'REGEX':null},'objectTracker':false,'parameterTrackers':[0,1]}
+System.Text.RegularExpressions.Regex : bool IsMatch(System.String, System.String)
+
+type = Basic
+category = REGEX
+parameters = {'color':1,'colors':{'REGEX':null},'objectTracker':false,'parameterTrackers':[0,1]}
+System.Text.RegularExpressions.Regex : bool IsMatch(System.String, System.String, System.Text.RegularExpressions.RegexOptions)
+
+type = Basic
+category = REGEX
+parameters = {'color':1,'colors':{'REGEX':null},'objectTracker':false,'parameterTrackers':[0,1]}
+System.Text.RegularExpressions.Regex : bool IsMatch(System.String, System.String, System.Text.RegularExpressions.RegexOptions, System.TimeSpan)
+
+type = Basic
+category = REGEX
+parameters = {'color':1,'colors':{'REGEX':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Text.RegularExpressions.Regex : System.Text.RegularExpressions.Match Match(System.String)
+
+type = Basic
+category = REGEX
+parameters = {'color':1,'colors':{'REGEX':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Text.RegularExpressions.Regex : System.Text.RegularExpressions.Match Match(System.String, int32)
+
+type = Basic
+category = REGEX
+parameters = {'color':1,'colors':{'REGEX':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Text.RegularExpressions.Regex : System.Text.RegularExpressions.Match Match(System.String, int32, int32)
+
+type = Basic
+category = REGEX
+parameters = {'color':1,'colors':{'REGEX':null},'objectTracker':false,'parameterTrackers':[0,1]}
+System.Text.RegularExpressions.Regex : System.Text.RegularExpressions.Match Match(System.String, System.String)
+
+type = Basic
+category = REGEX
+parameters = {'color':1,'colors':{'REGEX':null},'objectTracker':false,'parameterTrackers':[0,1]}
+System.Text.RegularExpressions.Regex : System.Text.RegularExpressions.Match Match(System.String, System.String, System.Text.RegularExpressions.RegexOptions)
+
+type = Basic
+category = REGEX
+parameters = {'color':1,'colors':{'REGEX':null},'objectTracker':false,'parameterTrackers':[0,1]}
+System.Text.RegularExpressions.Regex : System.Text.RegularExpressions.Match Match(System.String, System.String, System.Text.RegularExpressions.RegexOptions, System.TimeSpan)
+
+type = Basic
+category = REGEX
+parameters = {'color':1,'colors':{'REGEX':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Text.RegularExpressions.Regex : System.Text.RegularExpressions.MatchCollection Matches(System.String)
+
+type = Basic
+category = REGEX
+parameters = {'color':1,'colors':{'REGEX':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Text.RegularExpressions.Regex : System.Text.RegularExpressions.MatchCollection Matches(System.String, int32)
+
+type = Basic
+category = REGEX
+parameters = {'color':1,'colors':{'REGEX':null},'objectTracker':false,'parameterTrackers':[0,1]}
+System.Text.RegularExpressions.Regex : System.Text.RegularExpressions.MatchCollection Matches(System.String, System.String)
+
+type = Basic
+category = REGEX
+parameters = {'color':1,'colors':{'REGEX':null},'objectTracker':false,'parameterTrackers':[0,1]}
+System.Text.RegularExpressions.Regex : System.Text.RegularExpressions.MatchCollection Matches(System.String, System.String, System.Text.RegularExpressions.RegexOptions)
+
+type = Basic
+category = REGEX
+parameters = {'color':1,'colors':{'REGEX':null},'objectTracker':false,'parameterTrackers':[0,1]}
+System.Text.RegularExpressions.Regex : System.Text.RegularExpressions.MatchCollection Matches(System.String, System.String, System.Text.RegularExpressions.RegexOptions, System.TimeSpan)
+
+type = Basic
+category = REGEX
+parameters = {'color':1,'colors':{'REGEX':null},'objectTracker':false,'parameterTrackers':[0,1]}
+System.Text.RegularExpressions.Regex : System.String Replace(System.String, System.String)
+
+type = Basic
+category = REGEX
+parameters = {'color':1,'colors':{'REGEX':null},'objectTracker':false,'parameterTrackers':[0,1]}
+System.Text.RegularExpressions.Regex : System.String Replace(System.String, System.String, int32)
+
+type = Basic
+category = REGEX
+parameters = {'color':1,'colors':{'REGEX':null},'objectTracker':false,'parameterTrackers':[0,1]}
+System.Text.RegularExpressions.Regex : System.String Replace(System.String, System.String, int32, int32)
+
+type = Basic
+category = REGEX
+parameters = {'color':1,'colors':{'REGEX':null},'objectTracker':false,'parameterTrackers':[0,1]}
+System.Text.RegularExpressions.Regex : System.String Replace(System.String, System.Text.RegularExpressions.MatchEvaluator)
+
+type = Basic
+category = REGEX
+parameters = {'color':1,'colors':{'REGEX':null},'objectTracker':false,'parameterTrackers':[0,1]}
+System.Text.RegularExpressions.Regex : System.String Replace(System.String, System.Text.RegularExpressions.MatchEvaluator, int32)
+
+type = Basic
+category = REGEX
+parameters = {'color':1,'colors':{'REGEX':null},'objectTracker':false,'parameterTrackers':[0,1]}
+System.Text.RegularExpressions.Regex : System.String Replace(System.String, System.Text.RegularExpressions.MatchEvaluator, int32, int32)
+
+type = Basic
+category = REGEX
+parameters = {'color':1,'colors':{'REGEX':null},'objectTracker':false,'parameterTrackers':[0,1,2]}
+System.Text.RegularExpressions.Regex : System.String Replace(System.String, System.String, System.String)
+
+type = Basic
+category = REGEX
+parameters = {'color':1,'colors':{'REGEX':null},'objectTracker':false,'parameterTrackers':[0,1,2]}
+System.Text.RegularExpressions.Regex : System.String Replace(System.String, System.String, System.String, System.Text.RegularExpressions.RegexOptions)
+
+type = Basic
+category = REGEX
+parameters = {'color':1,'colors':{'REGEX':null},'objectTracker':false,'parameterTrackers':[0,1,2]}
+System.Text.RegularExpressions.Regex : System.String Replace(System.String, System.String, System.String, System.Text.RegularExpressions.RegexOptions, System.TimeSpan)
+
+type = Basic
+category = REGEX
+parameters = {'color':1,'colors':{'REGEX':null},'objectTracker':false,'parameterTrackers':[0,1,2]}
+System.Text.RegularExpressions.Regex : System.String Replace(System.String, System.String, System.Text.RegularExpressions.MatchEvaluator)
+
+type = Basic
+category = REGEX
+parameters = {'color':1,'colors':{'REGEX':null},'objectTracker':false,'parameterTrackers':[0,1,2]}
+System.Text.RegularExpressions.Regex : System.String Replace(System.String, System.String, System.Text.RegularExpressions.MatchEvaluator, System.Text.RegularExpressions.RegexOptions)
+
+type = Basic
+category = REGEX
+parameters = {'color':1,'colors':{'REGEX':null},'objectTracker':false,'parameterTrackers':[0,1,2]}
+System.Text.RegularExpressions.Regex : System.String Replace(System.String, System.String, System.Text.RegularExpressions.MatchEvaluator, System.Text.RegularExpressions.RegexOptions, System.TimeSpan)
+
+// REPORT
+
+#Sink
+
+type = Basic
+category = REPORT
+parameters = {'color':1,'colors':{'REPORT':null},'objectTracker':false,'parameterTrackers':[0]}
+CrystalDecisions.CrystalReports.Engine.ReportDocument : void Load(System.String)
+
+// SOAP
+
+#Sink
+
+type = Basic
+category = SOAP
+parameters = {'color':1,'colors':{'SOAP':null},'objectTracker':false,'parameterTrackers':[]}
+System.Web.Services.Protocols.SoapHttpClientProtocol : void .ctor()
+
+type = Basic
+category = SOAP
+parameters = {'color':1,'colors':{'SOAP':null},'objectTracker':false,'parameterTrackers':[0,1]}
+System.Web.Services.Protocols.SoapHttpClientProtocol : System.Object[] Invoke(System.String, System.Object[])
+
+type = Basic
+category = SOAP
+parameters = {'color':1,'colors':{'SOAP':null},'objectTracker':false,'parameterTrackers':[0,1]}
+System.Web.Services.Protocols.SoapHttpClientProtocol : void InvokeAsync(System.String, System.Object[], System.Threading.SendOrPostCallback)
+
+type = Basic
+category = SOAP
+parameters = {'color':1,'colors':{'SOAP':null},'objectTracker':false,'parameterTrackers':[0,1]}
+System.Web.Services.Protocols.SoapHttpClientProtocol : void InvokeAsync(System.String, System.Object[], System.Threading.SendOrPostCallback, System.Object)
+
+// SQL
+
+#Sink
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Data.SqlClient.SqlBulkCopy : void .ctor(System.String)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Data.SqlClient.SqlBulkCopy : void .ctor(System.String, System.Data.SqlClient.SqlBulkCopyOptions)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Data.SqlClient.SqlBulkCopy : void set_DestinationTableName(System.String)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Data.SqlClient.SqlConnection : System.Data.SqlClient.SqlTransaction BeginTransaction(System.String)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Data.SqlClient.SqlTransaction : void Rollback(System.String)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Data.SqlClient.SqlParameter : void .ctor(System.String, System.Data.SqlDbType)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Data.SqlClient.SqlParameter : void .ctor(System.String, System.Data.SqlDbType, int32)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Data.SqlClient.SqlParameter : void .ctor(System.String, System.Data.SqlDbType, int32, System.String)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0,1]}
+System.Data.SqlClient.SqlParameter : void .ctor(System.String, System.Object)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Data.SqlClient.SqlParameter : void set_Value(System.Object)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Data.SqlClient.SqlParameterCollection : System.Data.SqlClient.SqlParameter Add(System.String, System.Data.SqlDbType)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Data.SqlClient.SqlParameterCollection : System.Data.SqlClient.SqlParameter Add(System.String, System.Data.SqlDbType, int32)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Data.SqlClient.SqlParameterCollection : System.Data.SqlClient.SqlParameter Add(System.String, System.Data.SqlDbType, int32, System.String)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0,1]}
+System.Data.SqlClient.SqlParameterCollection : System.Data.SqlClient.SqlParameter AddWithValue(System.String, System.Object)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : void AssignParameterValues(System.Data.SqlClient.SqlParameter[], System.Data.DataRow)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[1]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : void AssignParameterValues(System.Data.SqlClient.SqlParameter[], System.Object[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : void AttachParameters(System.Data.SqlClient.SqlCommand, System.Data.SqlClient.SqlParameter[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0,1,2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Data.SqlClient.SqlCommand CreateCommand(System.Data.SqlClient.SqlConnection, System.String, System.String[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Data.DataSet ExecuteDataset(System.Data.SqlClient.SqlTransaction, System.Data.CommandType, System.String, System.Data.SqlClient.SqlParameter[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0,2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Data.DataSet ExecuteDataset(System.String, System.Data.CommandType, System.String, System.Data.SqlClient.SqlParameter[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0,2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Data.DataSet ExecuteDataset(System.String, System.Data.CommandType, System.String)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[1,2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Data.DataSet ExecuteDataset(System.Data.SqlClient.SqlTransaction, System.String, System.Object[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Data.DataSet ExecuteDataset(System.Data.SqlClient.SqlConnection, System.Data.CommandType, System.String)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Data.DataSet ExecuteDataset(System.Data.SqlClient.SqlTransaction, System.Data.CommandType, System.String)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[1,2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Data.DataSet ExecuteDataset(System.Data.SqlClient.SqlConnection, System.String, System.Object[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Data.DataSet ExecuteDataset(System.Data.SqlClient.SqlConnection, System.Data.CommandType, System.String, System.Data.SqlClient.SqlParameter[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0,1,2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Data.DataSet ExecuteDataset(System.String, System.String, System.Object[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[1]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Data.DataSet ExecuteDatasetTypedParams(System.Data.SqlClient.SqlConnection, System.String, System.Data.DataRow)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0,1]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Data.DataSet ExecuteDatasetTypedParams(System.String, System.String, System.Data.DataRow)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[1]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Data.DataSet ExecuteDatasetTypedParams(System.Data.SqlClient.SqlTransaction, System.String, System.Data.DataRow)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[1,2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : int32 ExecuteNonQuery(System.Data.SqlClient.SqlTransaction, System.String, System.Object[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : int32 ExecuteNonQuery(System.Data.SqlClient.SqlTransaction, System.Data.CommandType, System.String, System.Data.SqlClient.SqlParameter[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : int32 ExecuteNonQuery(System.Data.SqlClient.SqlTransaction, System.Data.CommandType, System.String)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[1,2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : int32 ExecuteNonQuery(System.Data.SqlClient.SqlConnection, System.String, System.Object[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : int32 ExecuteNonQuery(System.Data.SqlClient.SqlConnection, System.Data.CommandType, System.String, System.Data.SqlClient.SqlParameter[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : int32 ExecuteNonQuery(System.Data.SqlClient.SqlConnection, System.Data.CommandType, System.String)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0,2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : int32 ExecuteNonQuery(System.String, System.Data.CommandType, System.String, System.Data.SqlClient.SqlParameter[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0,1,2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : int32 ExecuteNonQuery(System.String, System.String, System.Object[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0,2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : int32 ExecuteNonQuery(System.String, System.Data.CommandType, System.String)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0,1]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : int32 ExecuteNonQueryTypedParams(System.String, System.String, System.Data.DataRow)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[1]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : int32 ExecuteNonQueryTypedParams(System.Data.SqlClient.SqlConnection, System.String, System.Data.DataRow)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[1]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : int32 ExecuteNonQueryTypedParams(System.Data.SqlClient.SqlTransaction, System.String, System.Data.DataRow)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Data.SqlClient.SqlDataReader ExecuteReader(System.Data.SqlClient.SqlTransaction, System.Data.CommandType, System.String)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Data.SqlClient.SqlDataReader ExecuteReader(System.Data.SqlClient.SqlTransaction, System.Data.CommandType, System.String, System.Data.SqlClient.SqlParameter[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[1,2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Data.SqlClient.SqlDataReader ExecuteReader(System.Data.SqlClient.SqlTransaction, System.String, System.Object[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[1,2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Data.SqlClient.SqlDataReader ExecuteReader(System.Data.SqlClient.SqlConnection, System.String, System.Object[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Data.SqlClient.SqlDataReader ExecuteReader(System.Data.SqlClient.SqlConnection, System.Data.CommandType, System.String, System.Data.SqlClient.SqlParameter[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0,1,2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Data.SqlClient.SqlDataReader ExecuteReader(System.String, System.String, System.Object[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0,2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Data.SqlClient.SqlDataReader ExecuteReader(System.String, System.Data.CommandType, System.String)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[3]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Data.SqlClient.SqlDataReader ExecuteReader(System.Data.SqlClient.SqlConnection, System.Data.SqlClient.SqlTransaction, System.Data.CommandType, System.String, System.Data.SqlClient.SqlParameter[], Microsoft.ApplicationBlocks.Data.SqlHelper/SqlConnectionOwnership)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Data.SqlClient.SqlDataReader ExecuteReader(System.Data.SqlClient.SqlConnection, System.Data.CommandType, System.String)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0,2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Data.SqlClient.SqlDataReader ExecuteReader(System.String, System.Data.CommandType, System.String, System.Data.SqlClient.SqlParameter[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[1]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Data.SqlClient.SqlDataReader ExecuteReaderTypedParams(System.Data.SqlClient.SqlTransaction, System.String, System.Data.DataRow)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0,1]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Data.SqlClient.SqlDataReader ExecuteReaderTypedParams(System.String, System.String, System.Data.DataRow)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[1]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Data.SqlClient.SqlDataReader ExecuteReaderTypedParams(System.Data.SqlClient.SqlConnection, System.String, System.Data.DataRow)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Object ExecuteScalar(System.Data.SqlClient.SqlTransaction, System.Data.CommandType, System.String, System.Data.SqlClient.SqlParameter[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Object ExecuteScalar(System.Data.SqlClient.SqlTransaction, System.Data.CommandType, System.String)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Object ExecuteScalar(System.Data.SqlClient.SqlConnection, System.Data.CommandType, System.String)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0,1,2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Object ExecuteScalar(System.String, System.String, System.Object[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0,2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Object ExecuteScalar(System.String, System.Data.CommandType, System.String, System.Data.SqlClient.SqlParameter[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0,2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Object ExecuteScalar(System.String, System.Data.CommandType, System.String)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Object ExecuteScalar(System.Data.SqlClient.SqlConnection, System.Data.CommandType, System.String, System.Data.SqlClient.SqlParameter[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[1,2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Object ExecuteScalar(System.Data.SqlClient.SqlTransaction, System.String, System.Object[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[1,2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Object ExecuteScalar(System.Data.SqlClient.SqlConnection, System.String, System.Object[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[1]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Object ExecuteScalarTypedParams(System.Data.SqlClient.SqlConnection, System.String, System.Data.DataRow)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[1]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Object ExecuteScalarTypedParams(System.Data.SqlClient.SqlTransaction, System.String, System.Data.DataRow)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0,1]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Object ExecuteScalarTypedParams(System.String, System.String, System.Data.DataRow)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Xml.XmlReader ExecuteXmlReader(System.Data.SqlClient.SqlTransaction, System.Data.CommandType, System.String)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[1,2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Xml.XmlReader ExecuteXmlReader(System.Data.SqlClient.SqlTransaction, System.String, System.Object[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Xml.XmlReader ExecuteXmlReader(System.Data.SqlClient.SqlConnection, System.Data.CommandType, System.String)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Xml.XmlReader ExecuteXmlReader(System.Data.SqlClient.SqlConnection, System.Data.CommandType, System.String, System.Data.SqlClient.SqlParameter[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[1,2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Xml.XmlReader ExecuteXmlReader(System.Data.SqlClient.SqlConnection, System.String, System.Object[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[2]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Xml.XmlReader ExecuteXmlReader(System.Data.SqlClient.SqlTransaction, System.Data.CommandType, System.String, System.Data.SqlClient.SqlParameter[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[1]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Xml.XmlReader ExecuteXmlReaderTypedParams(System.Data.SqlClient.SqlConnection, System.String, System.Data.DataRow)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[1]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : System.Xml.XmlReader ExecuteXmlReaderTypedParams(System.Data.SqlClient.SqlTransaction, System.String, System.Data.DataRow)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0,2,4]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : void FillDataset(System.String, System.Data.CommandType, System.String, System.Data.DataSet, System.String[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0,2,4]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : void FillDataset(System.String, System.Data.CommandType, System.String, System.Data.DataSet, System.String[], System.Data.SqlClient.SqlParameter[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0,1,3,4]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : void FillDataset(System.String, System.String, System.Data.DataSet, System.String[], System.Object[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[2,4]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : void FillDataset(System.Data.SqlClient.SqlConnection, System.Data.CommandType, System.String, System.Data.DataSet, System.String[], System.Data.SqlClient.SqlParameter[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[3,5]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : void FillDataset(System.Data.SqlClient.SqlConnection, System.Data.SqlClient.SqlTransaction, System.Data.CommandType, System.String, System.Data.DataSet, System.String[], System.Data.SqlClient.SqlParameter[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[1,3,4]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : void FillDataset(System.Data.SqlClient.SqlTransaction, System.String, System.Data.DataSet, System.String[], System.Object[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[2,4]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : void FillDataset(System.Data.SqlClient.SqlConnection, System.Data.CommandType, System.String, System.Data.DataSet, System.String[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[2,4]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : void FillDataset(System.Data.SqlClient.SqlTransaction, System.Data.CommandType, System.String, System.Data.DataSet, System.String[], System.Data.SqlClient.SqlParameter[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[2,4]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : void FillDataset(System.Data.SqlClient.SqlTransaction, System.Data.CommandType, System.String, System.Data.DataSet, System.String[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[1,3,4]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : void FillDataset(System.Data.SqlClient.SqlConnection, System.String, System.Data.DataSet, System.String[], System.Object[])
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[4]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : void PrepareCommand(System.Data.SqlClient.SqlCommand, System.Data.SqlClient.SqlConnection, System.Data.SqlClient.SqlTransaction, System.Data.CommandType, System.String, System.Data.SqlClient.SqlParameter[], bool&)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[4]}
+Microsoft.ApplicationBlocks.Data.SqlHelper : void UpdateDataset(System.Data.SqlClient.SqlCommand, System.Data.SqlClient.SqlCommand, System.Data.SqlClient.SqlCommand, System.Data.DataSet, System.String)
+
+// URI
+
+#Sink
+
+type = Basic
+category = URI
+parameters = {'color':null,'colors':{'URI':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Uri : void .ctor(System.String)
+
+type = Basic
+category = URI
+parameters = {'color':null,'colors':{'URI':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Uri : void .ctor(System.String, bool)
+
+type = Basic
+category = URI
+parameters = {'color':null,'colors':{'URI':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Uri : void .ctor(System.String, System.UriKind)
+
+// XML
+
+// XmlNode
+
+#Sink
+
+type = Basic
+category = XML
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlNode : void set_InnerText(System.String)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlNode : void set_InnerXml(System.String)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlNode : void set_Value(System.String)
+
+type = Basic
+category = XPATH
+parameters = {'color':1,'colors':{'XPATH':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlNode : System.Xml.XmlNodeList SelectNodes(System.String)
+
+type = Basic
+category = XPATH
+parameters = {'color':1,'colors':{'XPATH':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlNode : System.Xml.XmlNodeList SelectNodes(System.String, System.Xml.XmlNamespaceManager)
+
+type = Basic
+category = XPATH
+parameters = {'color':1,'colors':{'XPATH':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlNode : System.Xml.XmlNode SelectSingleNode(System.String)
+
+type = Basic
+category = XPATH
+parameters = {'color':1,'colors':{'XPATH':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlNode : System.Xml.XmlNode SelectSingleNode(System.String, System.Xml.XmlNamespaceManager)
+
+// XmlDocument
+
+#Sink
+
+type = Basic
+category = XML
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlDocument : void set_InnerText(System.String)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlDocument : void set_InnerXml(System.String)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlDocument : void set_Value(System.String)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[3]}
+System.Xml.XmlDocument : System.Xml.XmlDocumentType CreateDocumentType(System.String, System.String, System.String, System.String)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[1]}
+System.Xml.XmlDocument : System.Xml.XmlProcessingInstruction CreateProcessingInstruction(System.String, System.String)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0,1,2]}
+System.Xml.XmlDocument : System.Xml.XmlDeclaration CreateXmlDeclaration(System.String, System.String, System.String)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlDocument : void set_Value(System.String)
+
+type = Basic
+category = XXE
+parameters = {'color':1,'colors':{'XXE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlDocument : void Load(System.String)
+
+type = Basic
+category = XXE
+parameters = {'color':1,'colors':{'XXE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlDocument : void LoadXml(System.String)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlDocument : void Save(System.String)
+
+type = Basic
+category = XPATH
+parameters = {'color':1,'colors':{'XPATH':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlDocument : System.Xml.XmlNodeList SelectNodes(System.String)
+
+type = Basic
+category = XPATH
+parameters = {'color':1,'colors':{'XPATH':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlDocument : System.Xml.XmlNodeList SelectNodes(System.String, System.Xml.XmlNamespaceManager)
+
+type = Basic
+category = XPATH
+parameters = {'color':1,'colors':{'XPATH':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlDocument : System.Xml.XmlNode SelectSingleNode(System.String)
+
+type = Basic
+category = XPATH
+parameters = {'color':1,'colors':{'XPATH':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlDocument : System.Xml.XmlNode SelectSingleNode(System.String, System.Xml.XmlNamespaceManager)
+
+// XmlProcessingInstruction
+
+#Sink
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlProcessingInstruction : void set_Data(System.String)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlProcessingInstruction : void set_Value(System.String)
+
+// XmlDeclaration
+
+#Sink
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlDeclaration : void set_Encoding(System.String)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlDeclaration : void set_Standalone(System.String)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlDeclaration : void set_Value(System.String)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlDeclaration : void set_Version(System.String)
+
+// XmlReader
+
+#Sink
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlReader : System.Xml.XmlReader Create(System.String)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlReader : System.Xml.XmlReader Create(System.IO.TextReader)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlReader : System.Xml.XmlReader Create(System.IO.Stream)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlReader : System.Xml.XmlReader Create(System.String, System.Xml.XmlReaderSettings)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlReader : System.Xml.XmlReader Create(System.IO.TextReader, System.Xml.XmlReaderSettings)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlReader : System.Xml.XmlReader Create(System.IO.Stream, System.Xml.XmlReaderSettings)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlReader : System.Xml.XmlReader Create(System.String, System.Xml.XmlReaderSettings, System.Xml.XmlParserContext)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlReader : System.Xml.XmlReader Create(System.IO.TextReader, System.Xml.XmlReaderSettings, System.Xml.XmlParserContext)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlReader : System.Xml.XmlReader Create(System.IO.Stream, System.Xml.XmlReaderSettings, System.Xml.XmlParserContext)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlReader : System.Xml.XmlReader Create(System.IO.TextReader, System.Xml.XmlReaderSettings, System.String)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlReader : System.Xml.XmlReader Create(System.IO.Stream, System.Xml.XmlReaderSettings, System.String)
+
+// XmlWriter
+
+#Sink
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlWriter : System.Xml.XmlWriter Create(System.String)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlWriter : System.Xml.XmlWriter Create(System.Text.StringBuilder)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlWriter : System.Xml.XmlWriter Create(System.IO.TextWriter)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlWriter : System.Xml.XmlWriter Create(System.IO.Stream)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlWriter : System.Xml.XmlWriter Create(System.String, System.Xml.XmlWriterSettings)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlWriter : System.Xml.XmlWriter Create(System.Text.StringBuilder, System.Xml.XmlWriterSettings)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlWriter : System.Xml.XmlWriter Create(System.IO.TextWriter, System.Xml.XmlWriterSettings)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlWriter : System.Xml.XmlWriter Create(System.IO.Stream, System.Xml.XmlWriterSettings)
+
+// XmlTextReader
+
+#Sink
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlTextReader : void .ctor(System.String)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlTextReader : void .ctor(System.IO.TextReader)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlTextReader : void .ctor(System.IO.Stream)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlTextReader : void .ctor(System.String, System.Xml.XmlNameTable)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlTextReader : void .ctor(System.IO.TextReader, System.Xml.XmlNameTable)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlTextReader : void .ctor(System.IO.Stream, System.Xml.XmlNameTable)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlTextReader : void .ctor(System.String, System.Xml.XmlNodeType, System.Xml.XmlParserContext)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlTextReader : void .ctor(System.IO.Stream, System.Xml.XmlNodeType, System.Xml.XmlParserContext)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[1]}
+System.Xml.XmlTextReader : void .ctor(System.String, System.IO.TextReader)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[1]}
+System.Xml.XmlTextReader : void .ctor(System.String, System.IO.Stream)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[1]}
+System.Xml.XmlTextReader : void .ctor(System.String, System.IO.TextReader, System.Xml.XmlNameTable)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[1]}
+System.Xml.XmlTextReader : void .ctor(System.String, System.IO.Stream, System.Xml.XmlNameTable)
+
+// XmlTextWriter
+
+#Sink
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlTextWriter : void .ctor(System.String, System.Text.Encoding)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlTextWriter : void .ctor(System.IO.TextWriter)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlTextWriter : void .ctor(System.IO.Stream, System.Text.Encoding)
+
+// COLLECTIONS
+
+#Transform
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[],'container':-1}
+System.Collections.Hashtable : System.Object get_Item(System.Object)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[],'container':-1}
+System.Collections.Generic.Dictionary`2<int32, System.String> : #!1 get_Item(#!0)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[],'container':-1}
+System.Collections.Generic.LinkedList`1<System.String> : System.Collections.Generic.LinkedListNode`1<#!0> get_First()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[],'container':-1}
+System.Collections.Generic.LinkedList`1<System.String> : System.Collections.Generic.LinkedListNode`1<#!0> get_Last()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+System.Collections.Generic.LinkedListNode`1<System.String> : #!0 get_Value()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[],'container':-1}
+System.Collections.Specialized.NameValueCollection : System.String Get(System.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[],'container':-1}
+System.Collections.Specialized.NameValueCollection : System.String get_Item(System.String)
+
+#Indirect
+
+type = Basic
+category = FX
+parameters = {'color':null,'match':-1,'objectTracker':false,'parameterTrackers':[1],'element':1}
+System.Collections.Hashtable : void Add(System.Object, System.Object)
+
+type = Basic
+category = FX
+parameters = {'color':null,'match':-1,'objectTracker':false,'parameterTrackers':[1],'element':1}
+System.Collections.Generic.Dictionary`2<int32, System.String> : void Add(#!0, #!1)
+
+type = Basic
+category = FX
+parameters = {'color':null,'match':-1,'objectTracker':false,'parameterTrackers':[0],'element':0}
+System.Collections.Generic.LinkedList`1<System.String> : System.Collections.Generic.LinkedListNode`1<#!0> AddFirst(#!0)
+
+type = Basic
+category = FX
+parameters = {'color':null,'match':-1,'objectTracker':false,'parameterTrackers':[0],'element':0}
+System.Collections.Generic.LinkedList`1<System.String> : System.Collections.Generic.LinkedListNode`1<#!0> AddLast(#!0)
+
+type = Basic
+category = FX
+parameters = {'color':null,'match':-1,'objectTracker':false,'parameterTrackers':[0],'element':0}
+System.Collections.Generic.LinkedList`1<System.String> : System.Collections.Generic.LinkedListNode`1<#!0> AddAfter(#!0)
+
+type = Basic
+category = FX
+parameters = {'color':null,'match':-1,'objectTracker':false,'parameterTrackers':[0],'element':0}
+System.Collections.Generic.LinkedList`1<System.String> : System.Collections.Generic.LinkedListNode`1<#!0> AddBefore(#!0)
+
+#Source
+
+type = Basic
+category = NEW
+parameters = {'color':1,'objectMarker':false,'parameterMarkers':[0]}
+System.Collections.Hashtable : void .ctor(int32)
+
+type = Basic
+category = NEW
+parameters = {'color':1,'objectMarker':false,'parameterMarkers':[]}
+System.Collections.Generic.Dictionary`2<int32, System.String> : void .ctor()
+
+type = Basic
+category = NEW
+parameters = {'color':1,'objectMarker':false,'parameterMarkers':[]}
+System.Collections.Generic.LinkedList`1<System.String> : void .ctor()
+
+// SERIALIZATION
+
+#Transform
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Runtime.Serialization.Formatters.Binary.BinaryFormatter : System.Object Deserialize(System.IO.Stream)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+YesSql.ISqlBuilder : System.String ToSqlString()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+YesSql.Sql.SqlBuilder : void .ctor(System.String, YesSql.ISqlDialect)
+
+#Indirect
+
+type = Basic
+category = FX
+parameters = {'color':null,'match':0,'objectTracker':false,'parameterTrackers':[1]}
+System.Runtime.Serialization.Formatters.Binary.BinaryFormatter : void Serialize(System.IO.Stream, System.Object)
+
+#Source
+
+type = Basic
+category = NEW
+parameters = {'color':1,'objectMarker':false,'parameterMarkers':[]}
+System.Runtime.Serialization.Formatters.Binary.BinaryFormatter : void .ctor()
+
+// IO
+
+#Transform
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+System.IO.TextReader : System.String ReadLine()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.IO.StreamReader : void .ctor(System.IO.Stream)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+System.IO.MemoryStream : uint8[] ToArray()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+System.Net.Sockets.TcpClient : System.Net.Sockets.NetworkStream GetStream()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+System.Net.Sockets.TcpListener : System.Net.Sockets.TcpClient AcceptTcpClient()
+
+#Indirect
+
+type = Basic
+category = FX
+parameters = {'color':null,'match':-1,'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Stream : void Write(uint8[], int32, int32)
+
+#Source
+
+type = Basic
+category = STREAM
+parameters = {'color':null,'objectMarker':false,'parameterMarkers':[0]}
+System.IO.StreamReader : void .ctor(System.String)
+
+type = Basic
+category = MEMORY
+parameters = {'color':1,'objectMarker':false,'parameterMarkers':[]}
+System.IO.MemoryStream : void .ctor()
+
+type = Basic
+category = TCP
+parameters = {'color':null,'objectMarker':false,'parameterMarkers':[0,1]}
+System.Net.Sockets.TcpClient : void .ctor(System.String, int32)
+
+type = Basic
+category = TCP
+parameters = {'color':null,'objectMarker':false,'parameterMarkers':[0,1]}
+System.Net.Sockets.TcpListener : void .ctor(System.Net.IPAddress, int32)
+
+type = Basic
+category = CLIENT
+parameters = {'color':null,'objectMarker':false,'parameterMarkers':[0]}
+System.Net.WebClient : System.IO.Stream OpenRead(System.String)
+
+type = Basic
+category = COOKIE
+parameters = {'color':null,'objectMarker':false,'parameterMarkers':[]}
+System.Web.HttpCookie : System.String get_Value()
+
+type = Basic
+category = REQUEST
+parameters = {'color':null,'objectMarker':false,'parameterMarkers':[]}
+System.Web.HttpRequest : System.Collections.Specialized.NameValueCollection get_Params()
+
+type = Basic
+category = REQUEST
+parameters = {'color':null,'objectMarker':false,'parameterMarkers':[]}
+System.Web.HttpRequest : System.Collections.Specialized.NameValueCollection get_QueryString()
+
+type = Basic
+category = SQL
+parameters = {'color':1,'objectMarker':false,'parameterMarkers':[]}
+System.Data.Common.DbCommand : System.String get_CommandText()
+
+type = Basic
+category = DATA
+parameters = {'color':null,'objectMarker':false,'parameterMarkers':[0]}
+System.Data.Common.DbDataReader : System.String GetString(int32)
+
+#Sink
+
+type = Basic
+category = SSRF
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Web.HttpResponse : void Redirect(System.String)
+
+#Transform
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Web.HttpServerUtility : System.String HtmlEncode(System.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Web.HttpUtility : System.String UrlEncode(System.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Web.HttpUtility : System.String UrlDecode(System.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Uri : void .ctor(System.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Web.HttpServerUtility : System.String MapPath(System.String)
+
+#Source
+
+type = Basic
+category = REQUEST
+parameters = {'color':null,'objectMarker':true,'parameterMarkers':[0]}
+System.Web.HttpRequest : System.String get_Item(System.String)
+
+#Transform
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+RestSharp.RestResponseBase : System.String get_Content()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1,2]}
+System.IO.Path : System.String Combine(System.String, System.String, System.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+System.ComponentModel.DescriptionAttribute : System.String get_Description()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+System.Reflection.MemberInfo : System.Object[] GetCustomAttributes(System.Type, bool)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[0]}
+System.Type : System.Reflection.FieldInfo GetField(System.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+System.Object : System.Type GetType()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+System.AppDomain : System.String get_BaseDirectory()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.AppDomain : System.AppDomain get_CurrentDomain()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[0,1]}
+System.DateTime : System.String ToString(System.String, System.IFormatProvider)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Globalization.CultureInfo : System.Globalization.CultureInfo get_InvariantCulture()
+
+type = Basic
+category = FX
+parameters = {'color':1,'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Path : System.String GetFileName(System.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+System.IO.Path : System.String Combine(System.String, System.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+System.Text.RegularExpressions.MatchCollection : System.Collections.IEnumerator GetEnumerator()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[0]}
+System.Text.RegularExpressions.Regex : System.Text.RegularExpressions.MatchCollection Matches(System.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : System.String[] GetFiles(System.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Path : System.String GetDirectoryName(System.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Web.HttpApplicationState : System.Object get_Item(System.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Path : System.String GetExtension(System.String)
+
+#Source
+
+type = Basic
+category = SQL
+parameters = {'color':1,'objectMarker':false,'parameterMarkers':[0]}
+System.Data.DataRow : System.Object get_Item(System.String)
+
+type = Basic
+category = REQUEST
+parameters = {'color':null,'objectMarker':false,'parameterMarkers':[]}
+System.Web.HttpPostedFile : System.String get_FileName()
+
+type = Basic
+category = REQUEST
+parameters = {'color':null,'objectMarker':false,'parameterMarkers':[]}
+System.Web.UI.WebControls.FileUpload : System.String get_FileName()
+
+type = Basic
+category = REQUEST
+parameters = {'color':null,'objectMarker':false,'parameterMarkers':[]}
+System.Web.UI.WebControls.TextBox : System.String get_Text()
+
+type = Basic
+category = CONFIG
+parameters = {'color':1,'objectMarker':false,'parameterMarkers':[]}
+System.Configuration.ConfigurationManager : System.Collections.Specialized.NameValueCollection get_AppSettings()
+
+
+#Sink
+
+type = Basic
+category = PDF
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+NReco.PdfGenerator.HtmlToPdfConverter : uint8[] GeneratePdf(System.String)
+
+
+#Sink
+
+type = Basic
+category = XPATH
+parameters = {'color':1,'colors':{'XPATH':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XPath.XPathDocument : void .ctor(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : System.IO.DirectoryInfo CreateDirectory(System.String)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0]}
+Microsoft.AspNet.Identity.EntityFramework.IdentityDbContext`1 : void .ctor(System.String, bool)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+Microsoft.AspNet.Identity.EntityFramework.IdentityUser`4 : void set_UserName(System.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+Microsoft.AspNet.Identity.EntityFramework.IdentityUser`4 : void set_Email(System.String)
+
+type = Basic
+category = PASS
+parameters = {'color':1,'colors':{'PASS':null},'objectTracker':false,'parameterTrackers':[0]}
+Microsoft.AspNet.Identity.UserManager`2 : void set_PasswordValidator(Microsoft.AspNet.Identity.IIdentityValidator`1<System.String>)
+
+type = Basic
+category = PDF
+parameters = {'color':1,'colors':{'PDF':null},'objectTracker':false,'parameterTrackers':[0]}
+NReco.PdfGenerator.HtmlToPdfConverter : uint8[] GeneratePdf(System.String)
+
+type = Basic
+category = OUTPUT
+parameters = {'color':1,'colors':{'OUTPUT':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.TextWriter : void WriteLine(System.String)
+
+type = Basic
+category = OUTPUT
+parameters = {'color':1,'colors':{'OUTPUT':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.TextWriter : void Write(System.String)
+
+#Transform
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Path : System.String GetFileNameWithoutExtension(System.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+System.DateTime : System.String ToString(System.IFormatProvider)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Environment : System.String get_NewLine()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+System.Reflection.ParameterInfo : System.String get_Name()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.DateTime : System.String ToString(System.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Text.Encoding : uint8[] GetBytes(System.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Type : System.String get_FullName()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Reflection.MemberInfo : System.String get_Name() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[0]}
+System.String SerializeObject(System.Object)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Exception get_InnerException()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Exception : System.String get_Message()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Diagnostics.EventLog : System.String get_Source()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Diagnostics.EventLog : System.String get_Log()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.DateTime : int32 get_Year()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Globalization.DateTimeFormatInfo : System.String GetAbbreviatedMonthName(int32)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.String GetAbbreviatedMonthName(int32)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.DateTime : int32 get_Month()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.IO.FileInfo : System.String get_DirectoryName() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+System.Xml.XmlNode : System.String get_Value() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlAttributeCollection : System.Xml.XmlAttribute get_ItemOf(System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+EncryptionDLL.Encryption : System.String Decrypt(System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[1]}
+System.Configuration.ConnectionStringSettings get_Item(System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+System.Collections.Specialized.NameValueCollection get_AppSettings()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Net.Mail.MailAddress : void .ctor(System.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Text.RegularExpressions.Regex : System.String[] Split(System.String)
+
+#Source
+
+type = Basic
+category = REQUEST
+parameters = {'color':null,'objectMarker':false,'parameterMarkers':[]}
+System.Web.Http.Controllers.ReflectedHttpParameterDescriptor : System.Reflection.ParameterInfo get_ParameterInfo()

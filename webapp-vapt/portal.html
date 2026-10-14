@@ -1,0 +1,466 @@
+<title>Devil Security Operations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+
+<style>
+:root{
+  --void:#f2eeec; --panel:#ffffff; --panel-2:#faf7f5; --raise:#ffffff;
+  --bone:#1a1315; --ash:#6e6265; --faint:#9a8e91;
+  --rule:#e0d8d6; --rule-hard:#cfc4c2;
+  --blood:#9e1f2b; --blood-soft:#f6e6e7; --brass:#8a6a1c; --brass-soft:#f5edda;
+  --crit:#b32d28; --high:#a8641f; --med:#87731f; --low:#3f6b7a; --ok:#2f6b52;
+  --shadow:0 1px 2px rgba(26,19,21,.06), 0 10px 30px -20px rgba(26,19,21,.35);
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --void:#0a0809; --panel:#141013; --panel-2:#1b161a; --raise:#221c21;
+  --bone:#ece5e2; --ash:#948689; --faint:#6d6165;
+  --rule:#2a2328; --rule-hard:#3a3138;
+  --blood:#c2404b; --blood-soft:#2a1418; --brass:#c39434; --brass-soft:#2b2214;
+  --crit:#d4453f; --high:#dd8a3a; --med:#c9b03e; --low:#6d93a1; --ok:#55997a;
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 10px 30px -20px rgba(0,0,0,.9);
+}}
+:root[data-theme="dark"]{
+  --void:#0a0809; --panel:#141013; --panel-2:#1b161a; --raise:#221c21;
+  --bone:#ece5e2; --ash:#948689; --faint:#6d6165;
+  --rule:#2a2328; --rule-hard:#3a3138;
+  --blood:#c2404b; --blood-soft:#2a1418; --brass:#c39434; --brass-soft:#2b2214;
+  --crit:#d4453f; --high:#dd8a3a; --med:#c9b03e; --low:#6d93a1; --ok:#55997a;
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 10px 30px -20px rgba(0,0,0,.9);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--void);color:var(--bone);
+  font-family:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:14.5px;line-height:1.6;-webkit-font-smoothing:antialiased;
+}
+.mono,code{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace}
+
+/* ---------- shell ---------- */
+.shell{display:grid;grid-template-columns:216px 1fr;min-height:100vh}
+.rail{
+  border-right:1px solid var(--rule);background:var(--panel);
+  padding:22px 0;position:sticky;top:0;height:100vh;overflow-y:auto;
+}
+.brand{padding:0 20px 20px;border-bottom:1px solid var(--rule);margin-bottom:16px}
+.mark{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.mark svg{display:block;flex:none}
+.mark span{
+  font-weight:700;font-size:15px;letter-spacing:.02em;line-height:1.15;
+}
+.mark span i{display:block;font-style:normal;font-weight:500;font-size:11px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--blood)}
+.brand p{margin:0;font-size:11px;color:var(--faint);line-height:1.45}
+nav a{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  padding:7px 20px;color:var(--ash);text-decoration:none;font-size:13px;
+  border-left:2px solid transparent;
+}
+nav a:hover,nav a:focus-visible{color:var(--bone);background:var(--panel-2);outline:none}
+nav a:focus-visible{border-left-color:var(--blood)}
+nav a b{
+  font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:500;
+  color:var(--faint);font-variant-numeric:tabular-nums;
+}
+.railfoot{padding:18px 20px 0;margin-top:18px;border-top:1px solid var(--rule);
+  font-size:10.5px;color:var(--faint);line-height:1.6}
+
+.main{padding:26px 30px 90px;max-width:1180px}
+
+/* ---------- status bar ---------- */
+.statusbar{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;
+  border:1px solid var(--rule);border-left:2px solid var(--brass);
+  background:var(--panel);border-radius:2px;padding:11px 16px;margin-bottom:22px;
+  font-size:12.5px;color:var(--ash);
+}
+.statusbar .pip{
+  display:inline-flex;align-items:center;gap:7px;font-family:"JetBrains Mono",monospace;
+  font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--brass);
+}
+.statusbar .pip::before{
+  content:"";width:6px;height:6px;border-radius:50%;background:var(--brass);flex:none;
+}
+.statusbar strong{color:var(--bone);font-weight:600}
+
+h1.page{
+  font-size:27px;font-weight:700;letter-spacing:-.015em;margin:0 0 4px;
+}
+.lede{color:var(--ash);margin:0 0 26px;max-width:70ch;font-size:14.5px}
+
+/* ---------- metric strip ---------- */
+.metrics{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));
+  gap:1px;background:var(--rule);border:1px solid var(--rule);
+  border-radius:2px;overflow:hidden;margin-bottom:34px;
+}
+.metric{background:var(--panel);padding:13px 15px}
+.metric b{
+  display:block;font-family:"JetBrains Mono",monospace;font-size:22px;font-weight:700;
+  font-variant-numeric:tabular-nums;line-height:1.1;color:var(--bone);
+}
+.metric span{display:block;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--faint);margin-top:4px}
+.metric.accent b{color:var(--blood)}
+
+/* ---------- sections ---------- */
+section{margin-bottom:40px;scroll-margin-top:20px}
+.shead{
+  display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+  border-bottom:1px solid var(--rule-hard);padding-bottom:9px;margin-bottom:16px;
+}
+.shead h2{font-size:16px;font-weight:600;margin:0;letter-spacing:.01em}
+.shead .meta{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--faint)}
+
+/* ---------- agent tracker ---------- */
+.station{margin-bottom:18px}
+.station-h{
+  font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--faint);margin:0 0 8px;
+}
+.agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.acard{
+  background:var(--panel);border:1px solid var(--rule);border-radius:2px;
+  padding:14px 16px;box-shadow:var(--shadow);position:relative;
+  border-left:2px solid var(--rule-hard);
+}
+.acard.standby{border-left-color:var(--ok)}
+.acard.parked{border-left-color:var(--faint);opacity:.72}
+.acard.unsched{border-left-color:var(--brass)}
+.arow{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.acard h3{
+  margin:0;font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;
+  color:var(--bone);letter-spacing:-.01em;
+}
+.state{
+  font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.1em;
+  text-transform:uppercase;padding:2px 7px;border-radius:2px;white-space:nowrap;flex:none;
+  border:1px solid currentColor;
+}
+.state.on{color:var(--ok)}
+.state.park{color:var(--faint)}
+.state.warn{color:var(--brass)}
+.arole{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--blood);
+  margin:5px 0 7px;font-weight:500}
+.acard p{margin:0;font-size:13px;color:var(--ash);line-height:1.55}
+.ameta{
+  margin-top:11px;padding-top:9px;border-top:1px solid var(--rule);
+  display:grid;grid-template-columns:auto 1fr;gap:3px 12px;
+  font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--faint);
+}
+.ameta dt{color:var(--faint)}
+.ameta dd{margin:0;color:var(--ash);word-break:break-word}
+.ameta dd.excl{color:var(--brass)}
+
+/* ---------- tables ---------- */
+.tw{overflow-x:auto;border:1px solid var(--rule);border-radius:2px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:600px;font-size:13px}
+th{
+  text-align:left;font-family:"JetBrains Mono",monospace;font-size:10px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:500;
+  padding:9px 14px;background:var(--panel-2);border-bottom:1px solid var(--rule-hard);
+  white-space:nowrap;
+}
+td{padding:9px 14px;border-bottom:1px solid var(--rule);color:var(--ash);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.k{color:var(--bone);font-weight:500}
+td .mono{font-size:11.5px}
+.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+
+/* ---------- severity chips ---------- */
+.chip{
+  display:inline-block;font-family:"JetBrains Mono",monospace;font-size:9.5px;
+  letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border-radius:2px;
+  border:1px solid currentColor;white-space:nowrap;
+}
+.chip.critical{color:var(--crit)} .chip.high{color:var(--high)}
+.chip.medium{color:var(--med)} .chip.low{color:var(--low)}
+.chip.proposed{color:var(--brass)} .chip.applied{color:var(--ok)}
+
+/* severity bar */
+.sevbar{display:flex;height:5px;border-radius:2px;overflow:hidden;min-width:88px;background:var(--rule)}
+.sevbar i{display:block;height:100%}
+
+/* ---------- feed ---------- */
+.feed{border:1px solid var(--rule);border-radius:2px;background:var(--panel);overflow:hidden}
+.fitem{display:grid;grid-template-columns:88px 104px 1fr;gap:0;border-bottom:1px solid var(--rule)}
+.fitem:last-child{border-bottom:0}
+.fitem .fd{padding:9px 14px;font-family:"JetBrains Mono",monospace;font-size:11px;
+  color:var(--faint);white-space:nowrap;font-variant-numeric:tabular-nums}
+.fitem .fa{padding:9px 10px;font-family:"JetBrains Mono",monospace;font-size:11px;
+  color:var(--blood);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fitem .fc{padding:9px 14px;font-size:12.5px;color:var(--ash)}
+
+/* ---------- note ---------- */
+.note{
+  border:1px solid var(--rule);border-left:2px solid var(--blood);
+  background:var(--blood-soft);border-radius:0 2px 2px 0;
+  padding:13px 16px;margin:16px 0;font-size:13px;color:var(--ash);
+}
+.note strong{color:var(--bone)}
+.note.brass{border-left-color:var(--brass);background:var(--brass-soft)}
+
+.bars{display:flex;align-items:flex-end;gap:4px;height:52px;margin-top:4px}
+.bars div{flex:1;background:var(--blood);border-radius:1px 1px 0 0;min-height:2px;opacity:.85}
+.barlab{display:flex;gap:4px;margin-top:5px}
+.barlab span{flex:1;text-align:center;font-family:"JetBrains Mono",monospace;
+  font-size:9.5px;color:var(--faint)}
+
+@media (max-width:860px){
+  .shell{grid-template-columns:1fr}
+  .rail{position:static;height:auto;border-right:0;border-bottom:1px solid var(--rule)}
+  nav{display:flex;flex-wrap:wrap;padding:0 12px}
+  nav a{border-left:0;border-bottom:2px solid transparent;padding:7px 10px}
+  .main{padding:20px 16px 70px}
+  .fitem{grid-template-columns:1fr}
+  .fitem .fd,.fitem .fa{padding-bottom:0}
+}
+</style>
+
+<div class="shell">
+  <aside class="rail">
+    <div class="brand">
+      <div class="mark">
+        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+          <path d="M13 1.6 3.4 5.2v7.3c0 5.8 3.9 10.1 9.6 11.9 5.7-1.8 9.6-6.1 9.6-11.9V5.2z"
+                fill="none" stroke="var(--blood)" stroke-width="1.6"/>
+          <path d="M8.6 7.4v4.1c0 2.6 1.9 4.6 4.4 5.4 2.5-.8 4.4-2.8 4.4-5.4V7.4"
+                fill="none" stroke="var(--blood)" stroke-width="1.6" opacity=".55"/>
+          <path d="M13 10v4.4" stroke="var(--blood)" stroke-width="1.6"/>
+        </svg>
+        <span>Devil Security<i>Operations</i></span>
+      </div>
+      <p>Offensive security operations &middot; webapp-vapt</p>
+    </div>
+    <nav>
+      <a href="#agents">Agent tracker <b id="n-agents"></b></a>
+      <a href="#engagements">Engagements <b id="n-eng"></b></a>
+      <a href="#research">Research queue <b id="n-prop"></b></a>
+      <a href="#capability">Capability <b id="n-files"></b></a>
+      <a href="#feed">Development feed <b id="n-log"></b></a>
+    </nav>
+    <div class="railfoot">
+      Snapshot<br><span class="mono" id="rail-gen"></span>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="statusbar">
+      <span class="pip">Snapshot</span>
+      <span><strong id="gen-time"></strong></span>
+      <span>Agents run <strong>on invocation</strong> &mdash; this reflects recorded state, not a running process.</span>
+    </div>
+
+    <h1 class="page">Operations</h1>
+    <p class="lede">Live state of the assessment capability: who is on station, what is in the
+    field, what research is queued, and what has changed. Every number on this page is read from
+    the actual skill, agent and engagement files &mdash; nothing here is decorative.</p>
+
+    <div class="metrics" id="metrics"></div>
+
+    <section id="agents">
+      <div class="shead">
+        <h2>Agent tracker</h2>
+        <span class="meta" id="agent-meta"></span>
+      </div>
+      <div id="stations"></div>
+      <div class="note">
+        <strong>What &ldquo;on station&rdquo; means.</strong> An agent is a definition, not a
+        daemon &mdash; it exists and is ready, and it executes only when the operator or the lead
+        invokes it. <strong>Standby</strong> means defined, wired into the playbook, and callable
+        now. Nothing on this page claims an agent is executing at this moment, because none is.
+      </div>
+    </section>
+
+    <section id="engagements">
+      <div class="shead">
+        <h2>Engagements</h2>
+        <span class="meta" id="eng-meta"></span>
+      </div>
+      <div id="eng-body"></div>
+    </section>
+
+    <section id="research">
+      <div class="shead">
+        <h2>Research queue</h2>
+        <span class="meta" id="prop-meta"></span>
+      </div>
+      <div class="tw"><table>
+        <thead><tr><th>ID</th><th>Severity</th><th>Origin</th><th>Proposal</th><th>Status</th></tr></thead>
+        <tbody id="prop-body"></tbody>
+      </table></div>
+      <div class="note brass" id="research-note"></div>
+    </section>
+
+    <section id="capability">
+      <div class="shead">
+        <h2>Capability</h2>
+        <span class="meta" id="cap-meta"></span>
+      </div>
+      <div class="tw"><table>
+        <thead><tr><th>File</th><th>Layer</th><th class="num">Lines</th><th>Last change</th></tr></thead>
+        <tbody id="cap-body"></tbody>
+      </table></div>
+    </section>
+
+    <section id="feed">
+      <div class="shead">
+        <h2>Development feed</h2>
+        <span class="meta" id="log-meta"></span>
+      </div>
+      <div id="velocity"></div>
+      <div class="feed" id="log-body"></div>
+    </section>
+  </main>
+</div>
+
+<script type="application/json" id="state">{"generated":"2026-09-18 06:16 UTC","generated_epoch":1789712200,"skill":{"files":[{"path":"SKILL.md","lines":807,"updated":"2026-09-18 06:15 UTC","group":"root"},{"path":"CHANGELOG.md","lines":197,"updated":"2026-09-18 06:16 UTC","group":"root"},{"path":"PROPOSALS.md","lines":437,"updated":"2026-09-18 06:16 UTC","group":"root"},{"path":"references/advanced-techniques.md","lines":356,"updated":"2026-09-09 12:50 UTC","group":"reference"},{"path":"references/bypass-techniques.md","lines":330,"updated":"2026-09-09 12:44 UTC","group":"reference"},{"path":"references/credential-strategy.md","lines":185,"updated":"2026-09-01 10:12 UTC","group":"reference"},{"path":"references/engagement-state.md","lines":341,"updated":"2026-09-09 12:10 UTC","group":"reference"},{"path":"references/methodology.md","lines":1250,"updated":"2026-09-09 12:16 UTC","group":"reference"},{"path":"references/owasp-coverage.md","lines":201,"updated":"2026-09-01 10:10 UTC","group":"reference"},{"path":"references/payloads.md","lines":458,"updated":"2026-09-09 11:55 UTC","group":"reference"},{"path":"references/platform-playbooks.md","lines":183,"updated":"2026-09-18 06:15 UTC","group":"reference"},{"path":"references/recon-methodology.md","lines":308,"updated":"2026-09-09 07:03 UTC","group":"reference"},{"path":"references/report-spec.md","lines":336,"updated":"2026-09-09 12:17 UTC","group":"reference"},{"path":"references/severity-cvss.md","lines":129,"updated":"2026-08-18 10:24 UTC","group":"reference"},{"path":"references/standards-mapping.md","lines":157,"updated":"2026-09-01 10:11 UTC","group":"reference"},{"path":"references/validation-protocol.md","lines":408,"updated":"2026-09-18 06:15 UTC","group":"reference"},{"path":"references/wstg-api-checklist.md","lines":347,"updated":"2026-09-09 11:55 UTC","group":"reference"},{"path":"scripts/build_portal.py","lines":22,"updated":"2026-09-01 12:22 UTC","group":"script"},{"path":"scripts/build_report.py","lines":1252,"updated":"2026-09-09 12:17 UTC","group":"script"},{"path":"scripts/capture.py","lines":217,"updated":"2026-09-09 12:31 UTC","group":"script"},{"path":"scripts/login.py","lines":442,"updated":"2026-08-19 12:37 UTC","group":"script"},{"path":"scripts/portal_state.py","lines":226,"updated":"2026-09-01 12:18 UTC","group":"script"},{"path":"scripts/recon.sh","lines":821,"updated":"2026-09-18 06:14 UTC","group":"script"},{"path":"scripts/validate_findings.py","lines":627,"updated":"2026-09-09 13:02 UTC","group":"script"},{"path":"scripts/verify_skill.py","lines":107,"updated":"2026-09-18 06:15 UTC","group":"script"},{"path":"assets/candidates.example.json","lines":82,"updated":"2026-09-09 12:41 UTC","group":"asset"},{"path":"assets/findings.example.json","lines":550,"updated":"2026-09-09 13:01 UTC","group":"asset"},{"path":"assets/portal-template.html","lines":466,"updated":"2026-09-01 12:29 UTC","group":"asset"}],"total_lines":11242,"counts":{"root":3,"reference":14,"script":8,"asset":3},"last_change":"2026-09-18 06:16 UTC"},"agents":[{"name":"vapt-adversary","role":"Adversarial review","blurb":"Tries to disprove findings. Second mode: pre-action veto.","tools":"Read, Grep, Glob, Bash","model":"opus","lines":227,"defined":"2026-09-09 12:09 UTC","writes":"VERDICTS (exclusive)"},{"name":"vapt-auditor","role":"Post-engagement audit","blurb":"Names the skill gap behind anything found late.","tools":"Read, Grep, Glob, Bash, Write, Edit","model":"opus","lines":199,"defined":"2026-09-09 07:06 UTC","writes":"PROPOSALS.md"},{"name":"vapt-lead","role":"Engagement lead","blurb":"Owns coherence. Defines lanes, catches contradictions, decides the next action.","tools":"Read, Grep, Glob, Bash, Write, Edit, Agent","model":"opus","lines":246,"defined":"2026-09-09 07:07 UTC","writes":"STATUS - LANES - DECISIONS - DIRECTIVES"},{"name":"vapt-pipeline","role":"Agent","blurb":"","tools":"Read, Grep, Glob, Bash, Write, Edit","model":"sonnet","lines":177,"defined":"2026-09-09 13:07 UTC","writes":""},{"name":"vapt-recon","role":"Reconnaissance","blurb":"Breadth-first read-only mapping of large scopes. Discovers; never tests.","tools":"Read, Grep, Glob, Bash, WebFetch","model":"sonnet","lines":164,"defined":"2026-09-09 07:06 UTC","writes":"SURFACE"},{"name":"vapt-researcher","role":"Continuous research","blurb":"Monitors sources for classes the skill would miss.","tools":"Read, Grep, Glob, WebFetch, WebSearch, Write, Edit","model":"opus","lines":149,"defined":"2026-09-09 12:09 UTC","writes":"PROPOSALS.md"},{"name":"vapt-verifier","role":"Independent reproduction","blurb":"Reproduces each Critical and High from a cold start.","tools":"Read, Grep, Glob, Bash, Write","model":"opus","lines":136,"defined":"2026-09-01 10:26 UTC","writes":"REPRODUCTION (exclusive)"}],"proposals":[{"id":"AUDIT-20260821-1","title":"Summary sections go stale when findings are added in a later pass — validator does not enforce finding-ID referential integrity","severity":"Critical","status":"MERGED","origin":"auditor","source":"Address Hotels VAPT — the deep-discovery findings (HIGH-002, LOW-002) were"},{"id":"AUDIT-20260821-2","title":"Step 11 endpoint-inventory gate is advisory only — no artifact was produced, yet the engagement reached a clean report","severity":"High","status":"MERGED","origin":"auditor","source":"Address Hotels VAPT — the endpoints behind the top finding (HIGH-002,"},{"id":"AUDIT-20260821-3","title":"`recon.sh` harvests JS chunks from the landing page only; SPA route-differentiated chunks needed a hand-rolled multi-page harvest that the first pass ","severity":"Medium","status":"MERGED","origin":"auditor","source":"Address Hotels VAPT — the highest finding (HIGH-002) and a Low (LOW-002) came"},{"id":"AUDIT-20260821-4","title":"No mechanical flag when a two-account matrix is owed; the credential-strategy record sentence was omitted despite two same-role accounts","severity":"Medium","status":"MERGED","origin":"auditor","source":"Address Hotels VAPT — two member accounts (9738318735, 2036996461) were supplied,"},{"id":"RESEARCH-20260821-A","title":"Terminal-state check catalogue (from iAppSecure web-vapt skill)","severity":"Medium","status":"DEFERRED","origin":"researcher","source":"reference skill web-vapt.zip (iAppSecure) — 221-check catalogue in checks.json"},{"id":"RESEARCH-20260821-B","title":"Platform playbooks (WordPress/APEX/etc → adaptive branches)","severity":"Low","status":"MERGED","origin":"researcher","source":"reference skill — references/05-platform-playbooks.md maps WordPress specifics to check IDs"},{"id":"RESEARCH-20260821-C","title":"Screenshot / image evidence (from reference skill evidence_image.py)","severity":"Low","status":"DEFERRED","origin":"researcher","source":"reference skill — scripts/evidence_image.py, to_pdf.py"},{"id":"AUDIT-20260917-1","title":"`verify_skill.py`'s anchor check is dead code for any multi-word anchor — escape-order bug makes the fallback regex unmatchable  **[MERGED 2026-09-18]","severity":"Low","status":"MERGED","origin":"auditor","source":""}],"changelog":{"entries":[{"date":"2026-09-09","area":"SKILL.md","change":"Team section rewritten around what each agent LOOKS AT: verifier and adversary review findings, auditor reviews the engagement, researcher reviews the outside world, pipeline reviews the machinery. A machinery gap is invisible to all the others, which is why it needed its own agent rather than a line in someone else's brief. Also corrected the vapt-recon row, which still carried the circular \"when the scope is large\" trigger the agent file no longer has","source":"consistency pass","auto":false},{"date":"2026-09-09","area":"scripts","change":"verify_skill.py promoted from an ad-hoc scratchpad tool into scripts/, and made self-locating instead of hardcoded to one machine. It checks broken references/ links, orphaned files and SKILL.md's agent table against ~/.claude/agents/. It had found real defects (two reference files missing from the master table) while living outside the skill where nothing could run it","source":"end-to-end review","auto":false},{"date":"2026-09-09","area":"agents","change":"Added vapt-pipeline — quality control on the MACHINERY rather than the findings, run at every checkpoint. Verifies the toolchain runs, catches steps that failed silently AND were recorded as performed anyway (the exact failure that put \"CT logs reviewed\" into a delivered report over an empty artifact), checks every enumeration has a negative control, runs validate_findings.py --fix, and reports leftovers as directives not questions. Hard line in its brief: it may repair what is derivable, and may NEVER write a coverage decision, limitation, scope pattern, finding, verdict or bypass_attempts entry - doing so would convert a visible gap into an invisible one. Repeat gaps across engagements go to PROPOSALS.md, not into the methodology","source":"operator: an agent that reviews the pipeline every time","auto":false},{"date":"2026-09-09","area":"assets","change":"findings.example.json scope block rewritten as the exemplar: scope_pattern stated, out-of-scope entries say WHY (vendor / CDN edge / stale record), and limitations name the 4 of 12 enumerated hosts that went untested plus the defaults that were applied","source":"consistency with the stricter validator","auto":false},{"date":"2026-09-09","area":"scripts","change":"validate_findings.py --fix — auto-repairs only what is DERIVABLE from data already present: severity counts, hosts_tested from assets, phases_done from phase_log, a Critical/High missing from at-a-glance, one-way chain links. It never writes a coverage decision, limitation, scope pattern, finding or verdict, because those are claims about testing performed and no script can know them; those surface as blocking items instead. Verified on a deliberately broken file: 3 gaps closed, the dangling chain reference correctly left blocking","source":"operator: resolve pipeline gaps automatically","auto":false},{"date":"2026-09-09","area":"validation","change":"Removing check-ins would let a scope narrow silently, so the gate record is now MECHANICALLY enforced: scope_pattern is required (blocking), scope.limitations is required (blocking), and hosts_enumerated > hosts_tested with no explanation in limitations is BLOCKING - an unexplained gap between found and tested reads to a client as \"assessed and clean\"","source":"operator: no quality miss or gap","auto":false},{"date":"2026-09-09","area":"SKILL.md","change":"Removed two contradictions the change exposed: \"ask for an explicit decision before probing a newly discovered host\" now derives from the recorded scope pattern, and \"get per-instance approval to touch a real account\" is replaced by the default (describe the capability, mark the step not executed, disclose in Appendix D). Zero per-instance asks remain","source":"consistency pass","auto":false},{"date":"2026-09-09","area":"SKILL.md","change":"Gate restructured as the ONLY intake. It now captures scope pattern, authorization, environment, credentials, intensity, forbidden actions, standards and window in one pass, and a DEFAULTS table resolves anything unspecified (decide + record + disclose) instead of interrupting. The alternative to asking is not stopping - it is choosing the documented default and putting it in the report where the client can correct it once","source":"operator: set everything once, never ask again","auto":false},{"date":"2026-09-09","area":"SKILL.md","change":"REFERENCE FILES table was missing advanced-techniques.md and engagement-state.md. Both were linked elsewhere so the link checker passed, but a reader scanning the master table would never have found them","source":"end-to-end structure review","auto":false},{"date":"2026-09-09","area":"SKILL.md","change":"Structural: Stage B steps 4a-4d were rewritten from paragraphs back into imperatives with pointers. My own incremental additions had turned playbook steps into essays and re-told the same control-panel anecdote in six files; the rationale belongs in the reference the step points at, not in the step","source":"end-to-end structure review","auto":false},{"date":"2026-09-09","area":"verify","change":"OWASP Top 10:2025 mapping re-checked against the final release - all ten categories correct, including SSRF folded into A01:2025 and the two new entries A03 Software Supply Chain Failures and A10 Mishandling of Exceptional Conditions. No change needed","source":"net research","auto":false},{"date":"2026-09-09","area":"advanced","change":"Added a 2025/2026 research intake section, sourced from the PortSwigger Top 10 Web Hacking Techniques of 2025. Four classes were genuinely absent: cross-site ETag length leak, connection-pool XS-Leak (cross-origin redirect destination), SSRF via HTTP redirect loops (turns a blind primitive into an oracle), and HTTP/2 CONNECT internal port scanning. Also tightened error-based blind SSTI, framework cache poisoning (Next.js ISR / _next data cache) and the parser-differential hunting grounds. Each entry carries a TELL and a PROBE so it is testable rather than trivia, with a rule that entries producing findings graduate into the methodology rather than accumulating here. Coverage vs that list: 10/10","source":"net research","auto":false},{"date":"2026-09-09","area":"references","change":"bypass-techniques.md restructured: METHOD FIRST, lists demoted to \"Known equivalence classes\". A payload list is a dead end - the tester stops when the list stops, and a filter written last week by someone who read the same public lists is in no list. Added a 6-step model-the-filter procedure: what it DOES (block/strip/escape/replace - three of which are silent), what it MATCHES (bisect one property at a time: character, keyword, case, boundaries, whitespace, position, length, content-type), WHERE each layer decodes relative to where it inspects (the parser-differential that most real bypasses actually are), deriving the payload from what the SINK grammar requires rather than from a string, one variable per request with a control, and when the model says stop. Includes the XSS context table - two contexts need no metacharacter a filter would watch","source":"operator feedback: reason about the filter, do not recite hardcoded techniques","auto":false},{"date":"2026-09-09","area":"assets","change":"Added candidates.example.json - the working candidate queue with a bypass_attempts array per candidate, and a closed_without_finding section. findings.json only ever held what passed the gate, so candidates that were dropped left no trace and a \"Not Vulnerable\" verdict was unauditable","source":"comparison vs hermes-agent exploitation-queue.json","auto":false}],"total":112,"auto_applied":0,"by_date":[["2026-08-20",11],["2026-08-21",11],["2026-09-01",29],["2026-09-09",61]]},"engagements":[{"dir":"vapt-bloomnurseries.ae","target":"bloomnurseries.ae","stage":"-","next":"-","validation":"PASSED","severity":{"critical":0,"high":0,"medium":3,"low":4},"evidence":41,"intel":30,"report":"BN-VAPT-2026-001.html","updated":"2026-09-18 06:00 UTC"},{"dir":"vapt-stg-emaarsouthgolfclub","target":"stg.emaarsouthgolfclub.com","stage":"-","next":"-","validation":"PASSED","severity":{"critical":0,"high":0,"medium":0,"low":4},"evidence":116,"intel":38,"report":"ESGC-STG-VAPT-001.html","updated":"2026-09-12 05:17 UTC"}]}</script>
+<script>
+(function(){
+  var S = JSON.parse(document.getElementById('state').textContent);
+  var $ = function(id){return document.getElementById(id);};
+  var esc = function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+
+  $('gen-time').textContent = S.generated;
+  $('rail-gen').textContent = S.generated;
+
+  /* ---------- metrics ---------- */
+  var eng = S.engagements || [], props = S.proposals || [];
+  var openF = eng.reduce(function(a,e){
+    return a + e.severity.critical + e.severity.high + e.severity.medium + e.severity.low;},0);
+  var openProps = props.filter(function(p){return p.status==='PROPOSED';}).length;
+  var m = [
+    ['Agents on station', S.agents.length, 0],
+    ['Active engagements', eng.length, 0],
+    ['Findings carried', openF, 1],
+    ['Research queued', openProps, 0],
+    ['Capability lines', S.skill.total_lines.toLocaleString(), 0],
+    ['Changelog entries', S.changelog.total, 0]
+  ];
+  $('metrics').innerHTML = m.map(function(x){
+    return '<div class="metric'+(x[2]?' accent':'')+'"><b>'+esc(x[1])+'</b><span>'+esc(x[0])+'</span></div>';
+  }).join('');
+  $('n-agents').textContent = S.agents.length;
+  $('n-eng').textContent = eng.length;
+  $('n-prop').textContent = openProps;
+  $('n-files').textContent = S.skill.files.length;
+  $('n-log').textContent = S.changelog.total;
+
+  /* ---------- agent tracker ---------- */
+  var STATIONS = [
+    ['Command', ['vapt-lead']],
+    ['Field', ['vapt-recon']],
+    ['Assurance', ['vapt-verifier','vapt-adversary']],
+    ['Capability development', ['vapt-researcher','vapt-auditor']]
+  ];
+  var byName = {};
+  S.agents.forEach(function(a){byName[a.name]=a;});
+
+  function card(a){
+    var cls='standby', st='Standby', stc='on';
+    if(a.name==='vapt-researcher'){cls='unsched'; st='Not scheduled'; stc='warn';}
+    return '<div class="acard '+cls+'">'
+      + '<div class="arow"><h3>'+esc(a.name)+'</h3>'
+      + '<span class="state '+stc+'">'+esc(st)+'</span></div>'
+      + '<div class="arole">'+esc(a.role)+'</div>'
+      + '<p>'+esc(a.blurb)+'</p>'
+      + '<dl class="ameta">'
+      + '<dt>writes</dt><dd class="excl">'+esc(a.writes)+'</dd>'
+      + '<dt>model</dt><dd>'+esc(a.model)+'</dd>'
+      + '<dt>tools</dt><dd>'+esc(a.tools)+'</dd>'
+      + '<dt>defined</dt><dd>'+esc(a.defined)+' &middot; '+a.lines+' lines</dd>'
+      + '</dl></div>';
+  }
+
+  var html = STATIONS.map(function(s){
+    var cards = s[1].map(function(n){return byName[n]?card(byName[n]):'';}).join('');
+    if(s[0]==='Capability development'){
+      cards += '<div class="acard parked">'
+        + '<div class="arow"><h3>vapt-developer</h3><span class="state park">Parked</span></div>'
+        + '<div class="arole">Implementation</div>'
+        + '<p>Would apply cleared proposals to the skill and verify it still holds together. '
+        + 'Drafted, then parked at your request &mdash; not an active agent.</p>'
+        + '<dl class="ameta"><dt>writes</dt><dd>&mdash;</dd>'
+        + '<dt>status</dt><dd>drafts/vapt-developer.md.draft</dd></dl></div>';
+    }
+    return '<div class="station"><p class="station-h">'+esc(s[0])+'</p>'
+         + '<div class="agrid">'+cards+'</div></div>';
+  }).join('');
+  $('stations').innerHTML = html;
+  $('agent-meta').textContent = S.agents.length + ' defined · 1 parked · 0 executing';
+
+  /* ---------- engagements ---------- */
+  $('eng-meta').textContent = eng.length + ' tracked';
+  if(!eng.length){
+    $('eng-body').innerHTML = '<div class="note">No engagement directories found under the scanned roots.</div>';
+  } else {
+    $('eng-body').innerHTML = '<div class="tw"><table><thead><tr>'
+      + '<th>Target</th><th>Stage</th><th>Findings</th><th class="num">Evidence</th>'
+      + '<th>Gate</th><th>Next action</th></tr></thead><tbody>'
+      + eng.map(function(e){
+        var s=e.severity, tot=s.critical+s.high+s.medium+s.low;
+        var seg=function(n,c){return n? '<i style="width:'+(n/tot*100)+'%;background:var(--'+c+')"></i>':'';};
+        return '<tr><td class="k">'+esc(e.target)+'<div class="mono" style="color:var(--faint);font-size:11px">'+esc(e.dir)+'</div></td>'
+          + '<td>'+esc(e.stage)+'</td>'
+          + '<td><div class="sevbar">'+seg(s.critical,'crit')+seg(s.high,'high')+seg(s.medium,'med')+seg(s.low,'low')+'</div>'
+          + '<div class="mono" style="font-size:11px;margin-top:4px">'
+          + (s.critical?'C'+s.critical+' ':'')+(s.high?'H'+s.high+' ':'')
+          + (s.medium?'M'+s.medium+' ':'')+(s.low?'L'+s.low:'')+'</div></td>'
+          + '<td class="num mono">'+e.evidence+'</td>'
+          + '<td><span class="chip '+(e.validation==='PASSED'?'applied':'proposed')+'">'+esc(e.validation)+'</span></td>'
+          + '<td>'+esc(e.next)+'</td></tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+
+  /* ---------- research queue ---------- */
+  $('prop-meta').textContent = props.length + ' total · ' + openProps + ' open';
+  var order={Critical:0,High:1,Medium:2,Low:3};
+  var ranked = props.slice().sort(function(a,b){
+    return (order[a.severity]==null?9:order[a.severity]) - (order[b.severity]==null?9:order[b.severity]);
+  });
+  $('prop-body').innerHTML = ranked.map(function(p){
+    return '<tr><td class="k mono" style="font-size:11.5px">'+esc(p.id)+'</td>'
+      + '<td><span class="chip '+esc(p.severity.toLowerCase())+'">'+esc(p.severity)+'</span></td>'
+      + '<td class="mono" style="font-size:11.5px">'+esc(p.origin)+'</td>'
+      + '<td>'+esc(p.title)+'</td>'
+      + '<td><span class="chip '+(p.status==='APPLIED'?'applied':'proposed')+'">'+esc(p.status)+'</span></td></tr>';
+  }).join('');
+  $('research-note').innerHTML = '<strong>Nothing is scheduled yet.</strong> '
+    + 'vapt-researcher runs only when invoked, so this queue advances when you run it. '
+    + 'All ' + openProps + ' items are still <span class="mono">PROPOSED</span> &mdash; '
+    + S.changelog.auto_applied + ' changes on record were applied by an agent; the rest were merged by a human.';
+
+  /* ---------- capability ---------- */
+  var LAYER={root:'Entry / governance',reference:'Method &amp; control',script:'Toolchain',asset:'Output schema'};
+  $('cap-meta').textContent = S.skill.files.length + ' files · '
+    + S.skill.total_lines.toLocaleString() + ' lines';
+  $('cap-body').innerHTML = S.skill.files.slice().sort(function(a,b){return b.lines-a.lines;})
+    .map(function(f){
+      return '<tr><td class="k mono" style="font-size:11.5px">'+esc(f.path)+'</td>'
+        + '<td>'+(LAYER[f.group]||f.group)+'</td>'
+        + '<td class="num mono">'+f.lines.toLocaleString()+'</td>'
+        + '<td class="mono" style="font-size:11px;color:var(--faint)">'+esc(f.updated||'-')+'</td></tr>';
+    }).join('');
+
+  /* ---------- development feed ---------- */
+  var bd = S.changelog.by_date || [];
+  var max = bd.reduce(function(a,x){return Math.max(a,x[1]);},1);
+  $('velocity').innerHTML = bd.length
+    ? '<div style="border:1px solid var(--rule);border-radius:2px;background:var(--panel);padding:14px 16px;margin-bottom:14px">'
+      + '<div class="mono" style="font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:6px">Changes merged per day</div>'
+      + '<div class="bars">' + bd.map(function(x){
+          return '<div style="height:'+Math.round(x[1]/max*100)+'%" title="'+esc(x[0])+': '+x[1]+'"></div>';}).join('')
+      + '</div><div class="barlab">' + bd.map(function(x){
+          return '<span>'+esc(x[0].slice(5))+'</span>';}).join('') + '</div></div>'
+    : '';
+  $('log-meta').textContent = S.changelog.total + ' entries · showing latest '
+    + S.changelog.entries.length;
+  $('log-body').innerHTML = S.changelog.entries.map(function(r){
+    return '<div class="fitem"><div class="fd">'+esc(r.date)+'</div>'
+      + '<div class="fa">'+esc(r.area)+'</div>'
+      + '<div class="fc">'+esc(r.change)+'</div></div>';
+  }).join('');
+})();
+</script>

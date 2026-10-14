@@ -1,0 +1,2220 @@
+
+#SINK
+
+type = Basic
+category = EL
+parameters = {'color':1,'colors':{'EL':null},'objectTracker':true,'parameterTrackers':[0]}
+org.apache.commons.jexl.Expression : java.lang.Object evaluate(org.apache.commons.jexl.JexlContext)
+
+
+type = Basic
+category = EL
+parameters = {'color':1,'colors':{'EL':null},'objectTracker':true,'parameterTrackers':[0]}
+org.apache.commons.jexl.Expression : java.lang.Object evaluate(org.apache.commons.jexl.JexlContext)
+
+type = Basic
+category = EL
+parameters = {'color':1,'colors':{'EL':null},'objectTracker':true,'parameterTrackers':[0]}
+org.apache.commons.jelly.expression.Expression : java.lang.Object evaluate(org.apache.commons.jelly.JellyContext)
+
+#SINK
+
+type = Basic
+category = GroovyOS
+parameters = {'color':1,'colors':{'GroovyOS':null},'objectTracker':true,'parameterTrackers':[0]}
+groovy.lang.GroovyShell : groovy.lang.Script parse(java.io.Reader)
+
+
+type = Basic
+category = GroovyOS
+parameters = {'color':1,'colors':{'GroovyOS':null},'objectTracker':true,'parameterTrackers':[0]}
+groovy.lang.GroovyShell : java.lang.Object evaluate(groovy.lang.GroovyCodeSource)
+
+type = Basic
+category = GroovyOS
+parameters = {'color':1,'colors':{'GroovyOS':null},'objectTracker':true,'parameterTrackers':[0]}
+groovy.lang.GroovyShell : java.lang.Object evaluate(java.io.Reader)
+
+type = Basic
+category = GroovyOS
+parameters = {'color':1,'colors':{'GroovyOS':null},'objectTracker':true,'parameterTrackers':[0]}
+groovy.lang.GroovyShell : java.lang.Object evaluate(java.lang.String)
+
+type = Basic
+category = GroovyOS
+parameters = {'color':1,'colors':{'GroovyOS':null},'objectTracker':true,'parameterTrackers':[0]}
+groovy.lang.GroovyShell : java.lang.Object run(java.lang.String, java.lang.String, java.lang.String[])
+
+#Sink
+
+type = Basic
+category = JWT
+parameters = {'color':1,'colors':{'JWT':null},'objectTracker':false,'parameterTrackers':[0]}
+io.jsonwebtoken.JwtParser : io.jsonwebtoken.Jws parseClaimsJws(java.lang.String)
+
+type = Basic
+category = JWT
+parameters = {'color':1,'colors':{'JWT':null},'objectTracker':false,'parameterTrackers':[0]}
+io.jsonwebtoken.JwtParser : io.jsonwebtoken.JwtParser setSigningKey(byte[])
+
+
+#Sink
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0,1]}
+javax.mail.PasswordAuthentication : void <init>(java.lang.String, java.lang.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+javax.mail.Session : javax.mail.Session getDefaultInstance(java.util.Properties)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+javax.mail.internet.InternetAddress : javax.mail.internet.InternetAddress[] parse(java.lang.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+javax.mail.internet.InternetAddress : void <init>(java.lang.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+javax.mail.internet.MimeBodyPart : void setFileName(java.lang.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+javax.mail.internet.MimeBodyPart : void setText(java.lang.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0,1,2]}
+javax.mail.internet.MimeBodyPart : void setText(java.lang.String, java.lang.String, java.lang.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0,1]}
+javax.mail.internet.MimeMessage : void addHeader(java.lang.String, java.lang.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0,1]}
+javax.mail.internet.MimeMessage : void setContent(java.lang.Object, java.lang.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+javax.mail.internet.MimeMessage : void setContent(javax.mail.Multipart)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+javax.mail.internet.MimeMessage : void setSubject(java.lang.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0,1]}
+javax.mail.internet.MimeMessage : void setSubject(java.lang.String, java.lang.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0,1]}
+javax.mail.util.ByteArrayDataSource : void <init>(byte[], java.lang.String)
+
+#Sink
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'TOMCAT':null},'objectTracker':true,'parameterTrackers':[0]}
+org.apache.tomcat.InstanceManager : void newInstance(java.lang.Object)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0,1]}
+groovy.lang.GroovyShell : java.lang.Object evaluate(java.io.Reader, java.lang.String)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0,1]}
+groovy.lang.GroovyShell : java.lang.Object evaluate(java.lang.String, java.lang.String)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+javax.xml.xpath.XPath : java.lang.Object evaluate(java.lang.String, java.lang.Object, javax.xml.namespace.QName)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+org.apache.jasper.runtime.PageContextImpl : java.lang.Object proprietaryEvaluate(java.lang.String, java.lang.Class, javax.servlet.jsp.PageContext, org.apache.jasper.runtime.ProtectedFunctionMapper)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[2]}
+org.apache.velocity.app.VelocityEngine : boolean evaluate(org.apache.velocity.context.Context, java.io.Writer, java.lang.String, java.io.Reader)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[2,3]}
+org.apache.velocity.app.VelocityEngine : boolean evaluate(org.apache.velocity.context.Context, java.io.Writer, java.lang.String, java.lang.String)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+org.springframework.beans.factory.config.BeanExpressionResolver : java.lang.Object evaluate(java.lang.String, org.springframework.beans.factory.config.BeanExpressionContext)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+org.springframework.beans.factory.support.BeanDefinitionValueResolver : java.lang.Object evaluate(java.lang.Object)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+org.springframework.beans.factory.support.BeanDefinitionValueResolver : java.lang.Object evaluate(org.springframework.beans.factory.config.TypedStringValue)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+org.springframework.beans.factory.support.ConstructorResolver/ConstructorPropertiesChecker : java.lang.String[] evaluate(java.lang.reflect.Constructor, int)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+org.springframework.cglib.core.Predicate : boolean evaluate(java.lang.Object)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+org.springframework.data.mapping.model.SpELExpressionEvaluator : java.lang.Object evaluate(java.lang.String)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+org.springframework.scripting.bsh.BshScriptEvaluator : java.lang.Object evaluate(org.springframework.scripting.ScriptSource, java.util.Map)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+org.springframework.scripting.groovy.GroovyScriptEvaluator : java.lang.Object evaluate(org.springframework.scripting.ScriptSource, java.util.Map)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+org.springframework.scripting.support.StandardScriptEvaluator : java.lang.Object evaluate(org.springframework.scripting.ScriptSource, java.util.Map)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+org.springframework.web.servlet.tags.form.AbstractDataBoundFormElementTag : java.lang.Object evaluate(java.lang.String, java.lang.Object)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+javax.naming.Context : javax.naming.NameParser getNameParser(java.lang.String)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+javax.naming.Context : javax.naming.NameParser getNameParser(javax.naming.Name)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+org.springframework.aop.aspectj.AspectJExpressionPointcut : org.aspectj.weaver.tools.PointcutParser initializePointcutParser(java.lang.ClassLoader)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+org.springframework.ldap.core.DefaultDnParserFactory : org.springframework.ldap.core.DnParser createDnParser(java.lang.String)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0,1]}
+org.springframework.scripting.config.LangNamespaceHandler : void registerScriptBeanDefinitionParser(java.lang.String, java.lang.String)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+org.springframework.transaction.config.TxNamespaceHandler : void registerBeanDefinitionParser(java.lang.String, org.springframework.beans.factory.xml.BeanDefinitionParser)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+org.springframework.web.servlet.config.MvcNamespaceHandler : void registerBeanDefinitionParser(java.lang.String, org.springframework.beans.factory.xml.BeanDefinitionParser)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+bsh.Interpreter : java.lang.Object eval(java.io.Reader)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+bsh.Interpreter : java.lang.Object eval(java.lang.String)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+javax.script.ScriptEngine : java.lang.Object eval(java.io.Reader)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+javax.script.ScriptEngine : java.lang.Object eval(java.lang.String)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+javax.script.ScriptEngine : java.lang.Object eval(java.lang.String, javax.script.Bindings)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0,1]}
+org.jruby.Ruby : org.jruby.ast.Node parseEval(java.lang.String, java.lang.String, org.jruby.runtime.DynamicScope, int)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate : java.lang.Object execute(java.lang.String, org.springframework.jdbc.core.namedparam.SqlParameterSource, org.springframework.jdbc.core.PreparedStatementCallback)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+org.springframework.jndi.JndiTemplate : java.lang.Object execute(org.springframework.jndi.JndiCallback)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+org.springframework.jndi.JndiTemplate : java.lang.Object lookup(java.lang.String)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+java.io.ObjectStreamClass : java.io.ObjectStreamClass lookup(java.lang.Class)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+java.rmi.Naming : java.rmi.Remote lookup(java.lang.String)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+java.rmi.registry.Registry : java.rmi.Remote lookup(java.lang.String)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+javax.naming.Context : java.lang.Object lookup(java.lang.String)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+javax.naming.Context : java.lang.Object lookup(javax.naming.Name)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+javax.naming.InitialContext : java.lang.Object lookup(java.lang.String)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+javax.naming.directory.DirContext : java.lang.Object lookup(java.lang.String)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+javax.naming.directory.DirContext : java.lang.Object lookup(javax.naming.Name)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+org.quartz.impl.SchedulerRepository : org.quartz.Scheduler lookup(java.lang.String)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+org.springframework.context.access.ContextJndiBeanFactoryLocator : java.lang.Object lookup(java.lang.String, java.lang.Class)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+org.springframework.jca.work.WorkManagerTaskExecutor : java.lang.Object lookup(java.lang.String, java.lang.Class)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+org.springframework.jdbc.datasource.lookup.JndiDataSourceLookup : java.lang.Object lookup(java.lang.String, java.lang.Class)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+org.springframework.jndi.JndiLocatorDelegate : java.lang.Object lookup(java.lang.String)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+org.springframework.jndi.JndiLocatorDelegate : java.lang.Object lookup(java.lang.String, java.lang.Class)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+org.springframework.jndi.JndiLocatorSupport : java.lang.Object lookup(java.lang.String)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+org.springframework.jndi.JndiLocatorSupport : java.lang.Object lookup(java.lang.String, java.lang.Class)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+org.springframework.jndi.JndiObjectLocator : java.lang.Object lookup(java.lang.String, java.lang.Class)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+org.springframework.jndi.JndiTemplate : java.lang.Object lookup(java.lang.String, java.lang.Class)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+org.springframework.jndi.support.SimpleJndiBeanFactory : java.lang.Object lookup(java.lang.String, java.lang.Class)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0,1]}
+org.springframework.ldap.core.LdapOperations : java.lang.Object lookup(javax.naming.Name, java.lang.String[], org.springframework.ldap.core.AttributesMapper)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+org.springframework.ldap.core.LdapTemplate : java.lang.Object lookup(java.lang.String)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+org.springframework.ldap.core.LdapTemplate : java.lang.Object lookup(javax.naming.Name)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0,1]}
+org.springframework.ldap.core.LdapTemplate : java.lang.Object lookup(javax.naming.Name, java.lang.String[], org.springframework.ldap.core.AttributesMapper)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0,1]}
+org.springframework.ldap.core.LdapTemplate : java.lang.Object lookup(javax.naming.Name, java.lang.String[], org.springframework.ldap.core.ContextMapper)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+org.springframework.ldap.core.LdapTemplate : java.lang.Object lookup(javax.naming.Name, org.springframework.ldap.core.ContextMapper)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+org.springframework.orm.jpa.persistenceunit.DefaultPersistenceUnitManager : void setDataSourceLookup(org.springframework.jdbc.datasource.lookup.DataSourceLookup)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+org.springframework.orm.jpa.support.PersistenceAnnotationBeanPostProcessor : java.lang.Object lookup(java.lang.String, java.lang.Class)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+org.springframework.orm.jpa.support.PersistenceAnnotationBeanPostProcessor/LocatorDelegate : java.lang.Object lookup(java.lang.String, java.lang.Class)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+org.springframework.scheduling.commonj.TimerManagerAccessor : java.lang.Object lookup(java.lang.String, java.lang.Class)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0]}
+org.springframework.scheduling.commonj.WorkManagerTaskExecutor : java.lang.Object lookup(java.lang.String, java.lang.Class)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0,1,3]}
+freemarker.template.Template : void <init>(java.lang.String, java.io.Reader, freemarker.template.Configuration, java.lang.String)
+
+type = Basic
+category = EVALUATE
+parameters = {'color':1,'colors':{'EVALUATE':null},'objectTracker':true,'parameterTrackers':[0,1]}
+freemarker.template.Template : void process(java.lang.Object, java.io.Writer)
+
+#Sink
+
+type = Basic
+category = PY
+parameters = {'color':1,'colors':{'PY':null},'objectTracker':true,'parameterTrackers':[0]}
+org.python.util.PythonInterpreter : void exec(java.lang.String)
+
+type = Basic
+category = PY
+parameters = {'color':1,'colors':{'PY':null},'objectTracker':true,'parameterTrackers':[0]}
+org.python.util.PythonInterpreter : org.python.core.PyObject eval(java.lang.String)
+
+type = Basic
+category = PY
+parameters = {'color':1,'colors':{'PY':null},'objectTracker':true,'parameterTrackers':[0]}
+org.python.util.PythonInterpreter : org.python.core.PyObject get(java.lang.String)
+
+type = Basic
+category = PY
+parameters = {'color':1,'colors':{'PY':null},'objectTracker':true,'parameterTrackers':[0]}
+org.python.core.PyObject : org.python.core.PyObject invoke(java.lang.String)
+
+#Sink
+
+type = Basic
+category = SPEL
+parameters = {'color':1,'colors':{'SPEL':null},'objectTracker':false,'parameterTrackers':[0]}
+org.springframework.expression.common.TemplateAwareExpressionParser : org.springframework.expression.Expression doParseExpression(java.lang.String, org.springframework.expression.ParserContext)
+
+type = Basic
+category = SPEL
+parameters = {'color':1,'colors':{'SPEL':null},'objectTracker':false,'parameterTrackers':[0]}
+org.springframework.expression.common.TemplateAwareExpressionParser : org.springframework.expression.Expression parseExpression(java.lang.String, org.springframework.expression.ParserContext)
+
+type = Basic
+category = SPEL
+parameters = {'color':1,'colors':{'SPEL':null},'objectTracker':false,'parameterTrackers':[0]}
+org.springframework.expression.common.TemplateAwareExpressionParser : org.springframework.expression.Expression parseTemplate(java.lang.String, org.springframework.expression.ParserContext)
+
+type = Basic
+category = SPEL
+parameters = {'color':1,'colors':{'SPEL':null},'objectTracker':false,'parameterTrackers':[0]}
+org.springframework.expression.common.TemplateAwareExpressionParser : org.springframework.expression.Expression[] parseExpressions(java.lang.String, org.springframework.expression.ParserContext)
+
+#Sink
+
+type = Basic
+category = SSTI
+parameters = {'color':1,'colors':{'SSTI':null},'objectTracker':true,'parameterTrackers':[0,1]}
+freemarker.template.Template : void process(java.lang.Object,java.io.Writer)
+
+type = Basic
+category = SSTI
+parameters = {'color':1,'colors':{'SSTI':null},'objectTracker':true,'parameterTrackers':[0,1]}
+freemarker.template.Configuration : freemarker.template.Template getTemplate(java.lang.String,java.lang.String)
+
+#Sink
+
+type = Basic
+category = TCL
+parameters = {'color':1,'colors':{'TCL':null},'objectTracker':true,'parameterTrackers':[0]}
+tcl.lang.Interp : void eval(java.lang.String)
+
+type = Basic
+category = TCL
+parameters = {'color':1,'colors':{'TCL':null},'objectTracker':true,'parameterTrackers':[0]}
+tcl.lang.Interp : void createCommand(java.lang.String, tcl.lang.Command)
+
+
+#Sink
+
+type = Basic
+category = SQL
+parameters = {'color':1,'track':false,'objectTracker':false,'parameterTrackers':[1]}
+javax.persistence.Query : javax.persistence.Query setParameter(java.lang.String, java.lang.Object)
+
+type = Basic
+category = XXE
+parameters = {'color':1,'colors':{'XXE':null},'objectTracker':false,'parameterTrackers':[0]}
+javax.xml.parsers.DocumentBuilder : org.w3c.dom.Document parse(org.xml.sax.InputSource)
+
+type = Basic
+category = XXE
+parameters = {'color':1,'colors':{'XXE':null},'objectTracker':false,'parameterTrackers':[0]}
+javax.xml.bind.Unmarshaller : java.lang.Object unmarshal(java.io.Reader)
+
+type = Basic
+category = XXE
+parameters = {'color':1,'colors':{'XXE':null},'objectTracker':false,'parameterTrackers':[0]}
+javax.xml.bind.JAXB : java.lang.Object unmarshal(java.io.InputStream, java.lang.Class)
+
+type = Basic
+category = XXE
+parameters = {'color':1,'colors':{'XXE':null},'objectTracker':false,'parameterTrackers':[0]}
+javax.xml.bind.Unmarshaller : java.lang.Object unmarshal(java.io.InputStream)
+
+type = Basic
+category = XXE
+parameters = {'color':1,'colors':{'XXE':null},'objectTracker':true,'parameterTrackers':[0]}
+org.xml.sax.XMLReader : void parse(java.lang.String)
+
+type = Basic
+category = XXE
+parameters = {'color':1,'colors':{'XXE':null},'objectTracker':true,'parameterTrackers':[0]}
+javax.xml.parsers.SAXParser : void parse(java.io.InputStream, org.xml.sax.helpers.DefaultHandler)
+
+type = Basic
+category = XXE
+parameters = {'color':1,'colors':{'XXE':null},'objectTracker':true,'parameterTrackers':[0]}
+javax.xml.parsers.SAXParser : void parse(org.xml.sax.InputSource, org.xml.sax.helpers.DefaultHandler)
+
+type = Basic
+category = XXE
+parameters = {'color':1,'colors':{'XXE':null},'objectTracker':true,'parameterTrackers':[0]}
+javax.xml.parsers.DocumentBuilder : org.w3c.dom.Document parse(java.io.file)
+
+type = Basic
+category = XXE
+parameters = {'color':1,'colors':{'XXE':null},'objectTracker':true,'parameterTrackers':[0]}
+javax.xml.parsers.DocumentBuilder : org.w3c.dom.Document parse(java.io.InputStream)
+
+type = Basic
+category = XXE
+parameters = {'color':1,'colors':{'XXE':null},'objectTracker':true,'parameterTrackers':[0]}
+javax.xml.parsers.SAXParser : void parse(java.lang.String, org.xml.sax.helpers.DefaultHandler)
+
+type = Basic
+category = XXE
+parameters = {'color':1,'colors':{'XXE':null},'objectTracker':true,'parameterTrackers':[0]}
+org.xml.sax.XMLReader : void parse(org.xml.sax.InputSource)
+
+#Sink
+
+type = Basic
+category = YAML(d)
+parameters = {'color':1,'colors':{'YAML(d)':null},'objectTracker':false,'parameterTrackers':[0]}
+org.yaml.snakeyaml.Yaml : java.lang.Object load(java.io.InputStream)
+
+#Sink
+
+type = Basic
+category = JCR
+parameters = {'color':1,'colors':{'JCR':null},'objectTracker':false,'parameterTrackers':[0]}
+javax.jcr.query.QueryManager : javax.jcr.query.Query createQuery(java.lang.String, java.lang.String)
+
+type = Basic
+category = JCR
+parameters = {'color':1,'colors':{'JCR':null},'objectTracker':false,'parameterTrackers':[0]}
+javax.jcr.query.qom.QueryObjectModelFactory : javax.jcr.query.qom.QueryObjectModel createQuery(javax.jcr.query.qom.Source, javax.jcr.query.qom.Constraint, javax.jcr.query.qom.Ordering[], javax.jcr.query.qom.Column[])
+
+#Sink
+
+type = Basic
+category = SSRF
+parameters = {'color':1,'colors':{'SSRF':null},'objectTracker':false,'parameterTrackers':[0]}
+org.apache.http.impl.client.CloseableHttpClient : org.apache.http.client.methods.CloseableHttpResponse execute(org.apache.http.client.methods.HttpUriRequest)
+
+#Source
+
+type = Basic
+category = XXE
+parameters = {'color':1,'objectMarker':false,'parameterMarkers':[]}
+javax.xml.parsers.SAXParserFactory : javax.xml.parsers.SAXParserFactory newInstance()
+
+
+type = Basic
+category = XXE
+parameters = {'color':1,'objectMarker':false,'parameterMarkers':[]}
+javax.xml.parsers.DocumentBuilderFactory : javax.xml.parsers.DocumentBuilderFactory newInstance()
+
+type = Basic
+category = CONTEXT
+parameters = {'color':1,'objectMarker':false,'parameterMarkers':[0]}
+javax.servlet.ServletContext : java.lang.String getInitParameter(java.lang.String)
+
+type = Basic
+category = TIME
+parameters = {'color':1,'objectMarker':false,'parameterMarkers':[]}
+java.time.Instant : long toEpochMilli()
+
+type = Basic
+category = TIME
+parameters = {'color':1,'objectMarker':false,'parameterMarkers':[]}
+java.time.Instant : java.time.Instant now()
+
+type = Basic
+category = INPUT
+parameters = {'color':null,'objectMarker':false,'parameterMarkers':[0]}
+org.apache.cocoon.environment.Request : java.lang.String getParameter(java.lang.String)
+
+
+type = Basic
+category = ENV
+parameters = {'color':1,'objectMarker':false,'parameterMarkers':[0]}
+org.springframework.core.env.Environment : java.lang.String getProperty(java.lang.String)
+
+#Indirect
+
+type = Basic
+category = FX
+parameters = {'color':1,'colors':{'XXE':1},'match':-1,'objectTracker':false,'parameterTrackers':[0,1]}
+javax.xml.parsers.DocumentBuilderFactory : void setFeature(java.lang.String, boolean)
+
+type = Basic
+category = FX
+parameters = {'color':1,'colors':{'XXE':1},'match':-1,'objectTracker':false,'parameterTrackers':[0,1]}
+javax.xml.parsers.SAXParserFactory : void setFeature(java.lang.String, boolean)
+
+type = Basic
+category = FX
+parameters = {'color':1,'colors':{'XXE':1},'match':-1,'objectTracker':false,'parameterTrackers':[0,1]}
+org.xml.sax.XMLReader : void setFeature(java.lang.String, boolean)
+
+#Sink
+
+type = Basic
+category = TEST
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+java.net.URL : void <init>(java.lang.String)
+
+#Transform
+
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+org.apache.commons.io.FilenameUtils : java.lang.String normalize(java.lang.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+java.nio.file.Path : java.lang.String toString()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+java.nio.file.Path : java.nio.file.Path toAbsolutePath()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+org.kurento.jsonrpc.JsonUtils : java.util.List toStringList(com.google.gson.JsonArray)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+com.google.gson.Gson : java.lang.Object fromJson(java.lang.String, java.lang.Class)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[],'container':-1}
+javax.ws.rs.core.UriBuilder : java.net.URI build(java.lang.Object[])
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+org.jsoup.Jsoup : java.lang.String clean(java.lang.String, org.jsoup.safety.Whitelist)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+java.text.Normalizer : java.lang.String normalize(java.lang.CharSequence, java.text.Normalizer/Form)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+javax.ws.rs.core.UriBuilder : javax.ws.rs.core.UriBuilder fromResource(java.lang.Class)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+com.sun.jersey.core.util.Base64 : byte[] decode(java.lang.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+com.google.common.collect.ImmutableMap : java.lang.Object get(java.lang.Object)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+liquibase.resource.ResourceAccessor : java.io.InputStream openStream(java.lang.String, java.lang.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+org.apache.commons.io.FilenameUtils : java.lang.String normalize(java.lang.String, boolean)
+
+#Sink
+
+type = Basic
+category = SERVLETDEMO
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+javax.servlet.http.HttpServlet : void <init>()
+
+#Sink
+
+type = Basic
+category = JWT
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+io.jsonwebtoken.JwtBuilder : io.jsonwebtoken.JwtBuilder signWith(java.security.Key, io.jsonwebtoken.SignatureAlgorithm)
+
+#Sink
+
+type = Basic
+category = XSLT
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[0]}
+javax.xml.transform.Transformer : void transform(javax.xml.transform.Source, javax.xml.transform.Result)
+
+
+// JSON
+
+#Sink
+
+type = Basic
+category = JSON
+parameters = {'color':1,'colors':{'JSON':null},'objectTracker':false,'parameterTrackers':[0]}
+org.json.JSONObject : void <init>(java.lang.String)
+
+type = Basic
+category = JSON
+parameters = {'color':1,'colors':{'JSON':null},'objectTracker':false,'parameterTrackers':[0]}
+org.json.JSONArray : void <init>(java.lang.String)
+
+// JWT
+
+#Sink
+
+type = Basic
+category = JWT
+parameters = {'color':1,'colors':{'JWT':null},'objectTracker':false,'parameterTrackers':[]}
+io.jsonwebtoken.Jwts : io.jsonwebtoken.JwtParser parser()
+
+type = Basic
+category = JWT
+parameters = {'color':1,'colors':{'JWT':null},'objectTracker':false,'parameterTrackers':[0]}
+io.jsonwebtoken.JwtParser : io.jsonwebtoken.Jws parseClaimsJws(java.lang.String)
+
+type = Basic
+category = JWT
+parameters = {'color':1,'colors':{'JWT':null},'objectTracker':false,'parameterTrackers':[0]}
+io.jsonwebtoken.JwtParser : io.jsonwebtoken.JwtParser setSigningKey(byte[])
+
+// MAIL
+
+#Sink
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0,1]}
+javax.mail.PasswordAuthentication : void <init>(java.lang.String, java.lang.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+javax.mail.Session : javax.mail.Session getDefaultInstance(java.util.Properties)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+javax.mail.internet.InternetAddress : javax.mail.internet.InternetAddress[] parse(java.lang.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+javax.mail.internet.InternetAddress : void <init>(java.lang.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+javax.mail.internet.MimeBodyPart : void setFileName(java.lang.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+javax.mail.internet.MimeBodyPart : void setText(java.lang.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0,1,2]}
+javax.mail.internet.MimeBodyPart : void setText(java.lang.String, java.lang.String, java.lang.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0,1]}
+javax.mail.internet.MimeMessage : void addHeader(java.lang.String, java.lang.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0,1]}
+javax.mail.internet.MimeMessage : void setContent(java.lang.Object, java.lang.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+javax.mail.internet.MimeMessage : void setContent(javax.mail.Multipart)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+javax.mail.internet.MimeMessage : void setSubject(java.lang.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0,1]}
+javax.mail.internet.MimeMessage : void setSubject(java.lang.String, java.lang.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0,1]}
+javax.mail.util.ByteArrayDataSource : void <init>(byte[], java.lang.String)
+
+// PDF
+
+#Sink
+
+type = Basic
+category = PDF
+parameters = {'color':1,'colors':{'PDF':null},'objectTracker':false,'parameterTrackers':[]}
+com.itextpdf.text.Document : void <init>()
+
+type = Basic
+category = PDF
+parameters = {'color':1,'colors':{'PDF':null},'objectTracker':false,'parameterTrackers':[0]}
+com.itextpdf.text.Document : boolean addAuthor(java.lang.String)
+
+type = Basic
+category = PDF
+parameters = {'color':1,'colors':{'PDF':null},'objectTracker':false,'parameterTrackers':[0]}
+com.itextpdf.text.Document : boolean addCreator(java.lang.String)
+
+type = Basic
+category = PDF
+parameters = {'color':1,'colors':{'PDF':null},'objectTracker':false,'parameterTrackers':[0]}
+com.itextpdf.text.Document : boolean addTitle(java.lang.String)
+
+type = Basic
+category = PDF
+parameters = {'color':1,'colors':{'PDF':null},'objectTracker':false,'parameterTrackers':[0]}
+com.itextpdf.text.Chunk : void <init>(java.lang.String)
+
+type = Basic
+category = PDF
+parameters = {'color':1,'colors':{'PDF':null},'objectTracker':false,'parameterTrackers':[0]}
+com.itextpdf.text.Phrase : void <init>(float)
+
+type = Basic
+category = PDF
+parameters = {'color':1,'colors':{'PDF':null},'objectTracker':false,'parameterTrackers':[0]}
+com.itextpdf.text.Phrase : void <init>(java.lang.String)
+
+type = Basic
+category = PDF
+parameters = {'color':1,'colors':{'PDF':null},'objectTracker':false,'parameterTrackers':[0]}
+com.itextpdf.text.Phrase : void <init>(java.lang.String, com.itextpdf.text.Font)
+
+type = Basic
+category = PDF
+parameters = {'color':1,'colors':{'PDF':null},'objectTracker':false,'parameterTrackers':[0,1]}
+com.itextpdf.text.pdf.PdfWriter : com.itextpdf.text.pdf.PdfWriter getInstance(com.itextpdf.text.Document, java.io.OutputStream)
+
+type = Basic
+category = PDF
+parameters = {'color':1,'colors':{'PDF':null},'objectTracker':false,'parameterTrackers':[0]}
+com.itextpdf.text.pdf.codec.Base64 : java.lang.String encodeBytes(byte[])
+
+// REDIS
+
+#Sink
+
+type = Basic
+category = REDIS
+parameters = {'color':1,'colors':{'REDIS':null},'objectTracker':false,'parameterTrackers':[]}
+org.springframework.data.redis.core.RedisTemplate : void <init>()
+
+// REGEX
+
+#Sink
+
+type = Basic
+category = REGEX
+parameters = {'color':0,'objectTracker':false,'parameterTrackers':[0]}
+java.util.regex.Pattern : java.util.regex.Matcher matcher(java.lang.CharSequence)
+
+type = Basic
+category = REGEX
+parameters = {'color':0,'objectTracker':false,'parameterTrackers':[0]}
+java.util.regex.Pattern : java.util.regex.Pattern compile(java.lang.String)
+
+// XML
+
+#Sink
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0,1]}
+javax.xml.bind.Marshaller : void marshal(java.lang.Object, java.io.Writer)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0,1]}
+javax.xml.bind.Marshaller : void setProperty(java.lang.String, java.lang.Object)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+javax.xml.bind.Unmarshaller : java.lang.Object unmarshal(java.io.Reader)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0,1]}
+javax.xml.namespace.QName : void <init>(java.lang.String, java.lang.String)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0,1]}
+javax.xml.transform.sax.SAXSource : void <init>(org.xml.sax.XMLReader, org.xml.sax.InputSource)
+
+// ANDROID
+
+#Sink
+
+type = Basic
+category = DOMSTORAGE
+parameters = {'color':1,'colors':{'DOMSTORAGE':null},'objectTracker':false,'parameterTrackers':[0]}
+android.webkit.WebSettings : void setDomStorageEnabled(boolean)
+
+type = Basic
+category = JAVASCRIPT
+parameters = {'color':1,'colors':{'JAVASCRIPT':null},'objectTracker':false,'parameterTrackers':[0]}
+android.webkit.WebSettings : void setJavaScriptEnabled(boolean)
+
+type = Basic
+category = SAFEBROWSING
+parameters = {'color':1,'colors':{'SAFEBROWSING':null},'objectTracker':false,'parameterTrackers':[0]}
+android.webkit.WebSettings : void setSafeBrowsingEnabled(boolean)
+
+type = Basic
+category = LOADURL
+parameters = {'color':1,'colors':{'LOADURL':null},'objectTracker':false,'parameterTrackers':[0]}
+android.webkit.WebView : void loadUrl(java.lang.String)
+
+type = Basic
+category = EXTSTORAGE
+parameters = {'color':1,'colors':{'EXTSTORAGE':null},'objectTracker':false,'parameterTrackers':[]}
+android.os.Environment : java.io.File getExternalStorageDirectory()
+
+type = Basic
+category = EXTSTORAGE
+parameters = {'color':1,'colors':{'EXTSTORAGE':null},'objectTracker':false,'parameterTrackers':[0]}
+android.os.Environment : java.io.File getExternalStoragePublicDirectory(java.lang.String)
+
+type = Basic
+category = EXTSTORAGE
+parameters = {'color':1,'colors':{'EXTSTORAGE':null},'objectTracker':false,'parameterTrackers':[]}
+android.content.Context : java.io.File getExternalCacheDir()
+
+type = Basic
+category = EXTSTORAGE
+parameters = {'color':1,'colors':{'EXTSTORAGE':null},'objectTracker':false,'parameterTrackers':[]}
+android.content.Context : java.io.File[] getExternalCacheDirs()
+
+type = Basic
+category = EXTSTORAGE
+parameters = {'color':1,'colors':{'EXTSTORAGE':null},'objectTracker':false,'parameterTrackers':[0]}
+android.content.Context : java.io.File getExternalFilesDir(java.lang.String)
+
+type = Basic
+category = EXTSTORAGE
+parameters = {'color':1,'colors':{'EXTSTORAGE':null},'objectTracker':false,'parameterTrackers':[0]}
+android.content.Context : java.io.File[] getExternalFilesDirs(java.lang.String)
+
+type = Basic
+category = CLIPBOARD
+parameters = {'color':1,'colors':{'CLIPBOARD':null},'objectTracker':false,'parameterTrackers':[0]}
+android.content.ClipboardManager : void setPrimaryClip(android.content.ClipData)
+
+type = Basic
+category = CLIPBOARD
+parameters = {'color':1,'colors':{'CLIPBOARD':null},'objectTracker':false,'parameterTrackers':[]}
+android.content.ClipboardManager : android.content.ClipData getPrimaryClip()
+
+#Transform
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+android.content.Context : java.io.FileInputStream openFileInput(java.lang.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+android.content.Context : java.io.FileOutputStream openFileOutput(java.lang.String, int)
+
+
+#Sink
+
+type = Basic
+category = FILE
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+android.content.Context : java.io.FileInputStream openFileInput(java.lang.String)
+
+type = Basic
+category = FILE
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+android.content.Context : java.io.FileOutputStream openFileOutput(java.lang.String, int)
+
+
+
+#Sink
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0]}
+org.hibernate.Session : org.hibernate.Query createQuery(java.lang.String)
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+org.xml.sax.XMLReader : void parse(org.xml.sax.InputSource)
+
+type = Basic
+category = AXIS
+parameters = {'color':1,'colors':{'AXIS':null},'objectTracker':false,'parameterTrackers':[0]}
+org.apache.axis.client.Call : void setTargetEndpointAddress(java.lang.String)
+
+type = Basic
+category = SYSTEM
+parameters = {'color':1,'colors':{'SYSTEM':null},'objectTracker':false,'parameterTrackers':[0]}
+android.app.Activity : java.lang.Object getSystemService(java.lang.String)
+
+type = Basic
+category = RESOURCE
+parameters = {'color':1,'colors':{'RESOURCE':null},'objectTracker':false,'parameterTrackers':[0]}
+android.content.res.AssetManager : java.io.InputStream open(java.lang.String)
+
+type = Basic
+category = ACTIVITY
+parameters = {'color':1,'colors':{'ACTIVITY':null},'objectTracker':false,'parameterTrackers':[0]}
+android.content.Context : void startActivity(android.content.Intent)
+
+type = Basic
+category = SYSTEM
+parameters = {'color':1,'colors':{'SYSTEM':null},'objectTracker':false,'parameterTrackers':[0]}
+android.content.Context : java.lang.Object getSystemService(java.lang.String)
+
+type = Basic
+category = INTENT
+parameters = {'color':1,'colors':{'INTENT':null},'objectTracker':false,'parameterTrackers':[0]}
+android.content.Intent : android.content.Intent setType(java.lang.String)
+
+type = Basic
+category = INTENT
+parameters = {'color':1,'colors':{'INTENT':null},'objectTracker':false,'parameterTrackers':[0,1]}
+android.content.Intent : android.content.Intent setDataAndType(android.net.Uri, java.lang.String)
+
+type = Basic
+category = INTENT
+parameters = {'color':1,'colors':{'INTENT':null},'objectTracker':false,'parameterTrackers':[0,1]}
+android.content.Intent : android.content.Intent putExtra(java.lang.String, android.os.Parcelable[])
+
+type = Basic
+category = INTENT
+parameters = {'color':1,'colors':{'INTENT':null},'objectTracker':false,'parameterTrackers':[0]}
+android.content.Intent : android.content.Intent setData(android.net.Uri)
+
+type = Basic
+category = JAVASCRIPT
+parameters = {'color':1,'colors':{'JAVASCRIPT':null},'objectTracker':false,'parameterTrackers':[1]}
+android.webkit.WebView : void addJavascriptInterface(java.lang.Object, java.lang.String)
+
+type = Basic
+category = DEBUG
+parameters = {'color':1,'colors':{'DEBUG':null},'objectTracker':false,'parameterTrackers':[0]}
+android.webkit.WebView : void setWebContentsDebuggingEnabled(boolean)
+
+type = Basic
+category = PDF
+parameters = {'color':1,'colors':{'PDF':null},'objectTracker':false,'parameterTrackers':[0]}
+itextbase.Itext : void pdfCreatorForDynamicReports(java.lang.String, java.lang.String[], java.lang.String[], java.lang.String[], java.util.List, java.lang.String[], java.lang.String[], java.lang.String, javax.servlet.ServletOutputStream)
+
+type = Basic
+category = JWT
+parameters = {'color':1,'colors':{'JWT':null},'objectTracker':false,'parameterTrackers':[0]}
+com.auth0.jwt.algorithms.Algorithm : com.auth0.jwt.algorithms.Algorithm HMAC256(java.lang.String)
+
+type = Basic
+category = JWT
+parameters = {'color':1,'colors':{'JWT':null},'objectTracker':true,'parameterTrackers':[]}
+com.auth0.jwt.interfaces.Claim : java.lang.String asString()
+
+type = Basic
+category = JWT
+parameters = {'color':1,'colors':{'JWT':null},'objectTracker':true,'parameterTrackers':[0]}
+com.auth0.jwt.interfaces.JWTVerifier : com.auth0.jwt.interfaces.DecodedJWT verify(java.lang.String)
+
+type = Basic
+category = JWT
+parameters = {'color':1,'colors':{'JWT':null},'objectTracker':true,'parameterTrackers':[]}
+com.auth0.jwt.interfaces.JWTVerifier : com.auth0.jwt.interfaces.DecodedJWT verify(com.auth0.jwt.interfaces.DecodedJWT)
+
+type = Basic
+category = JWT
+parameters = {'color':1,'colors':{'JWT':null},'objectTracker':false,'parameterTrackers':[0]}
+com.auth0.jwt.JWT : com.auth0.jwt.interfaces.DecodedJWT decode(java.lang.String)
+
+type = Basic
+category = JWT
+parameters = {'color':1,'colors':{'JWT':null},'objectTracker':false,'parameterTrackers':[0]}
+com.auth0.jwt.JWT : com.auth0.jwt.interfaces.Verification require(com.auth0.jwt.algorithms.Algorithm)
+
+type = Basic
+category = JWT
+parameters = {'color':1,'colors':{'JWT':null},'objectTracker':false,'parameterTrackers':[0]}
+com.auth0.jwt.JWTCreator/Builder : com.auth0.jwt.JWTCreator/Builder withIssuer(java.lang.String)
+
+type = Basic
+category = JWT
+parameters = {'color':1,'colors':{'JWT':null},'objectTracker':false,'parameterTrackers':[0]}
+com.auth0.jwt.JWTCreator/Builder : com.auth0.jwt.JWTCreator/Builder withIssuedAt(java.util.Date)
+
+type = Basic
+category = JWT
+parameters = {'color':1,'colors':{'JWT':null},'objectTracker':false,'parameterTrackers':[0]}
+com.auth0.jwt.JWTCreator/Builder : com.auth0.jwt.JWTCreator/Builder withExpiresAt(java.util.Date)
+
+type = Basic
+category = JWT
+parameters = {'color':1,'colors':{'JWT':null},'objectTracker':false,'parameterTrackers':[0]}
+com.auth0.jwt.JWTCreator/Builder : java.lang.String sign(com.auth0.jwt.algorithms.Algorithm)
+
+type = Basic
+category = JWT
+parameters = {'color':1,'colors':{'JWT':null},'objectTracker':false,'parameterTrackers':[0,1]}
+com.auth0.jwt.JWTCreator/Builder : com.auth0.jwt.JWTCreator/Builder withClaim(java.lang.String, java.lang.String)
+
+type = Basic
+category = OBJECT
+parameters = {'color':1,'colors':{'OBJECT':null},'objectTracker':false,'parameterTrackers':[0,1]}
+com.fasterxml.jackson.databind.ObjectMapper : java.lang.Object readValue(java.lang.String, java.lang.Class)
+
+type = Basic
+category = OBJECT
+parameters = {'color':1,'colors':{'OBJECT':null},'objectTracker':false,'parameterTrackers':[0,1]}
+com.fasterxml.jackson.databind.ObjectMapper : java.lang.Object readValue(java.lang.String, com.fasterxml.jackson.core.type.TypeReference)
+
+type = Basic
+category = JSON
+parameters = {'color':1,'colors':{'JSON':null},'objectTracker':true,'parameterTrackers':[]}
+com.google.gson.GsonBuilder : void <init>()
+
+type = Basic
+category = JSON
+parameters = {'color':1,'colors':{'JSON':null},'objectTracker':true,'parameterTrackers':[]}
+com.google.gson.GsonBuilder : com.google.gson.Gson create()
+
+type = Basic
+category = JSON
+parameters = {'color':1,'colors':{'JSON':null},'objectTracker':false,'parameterTrackers':[0]}
+com.google.gson.Gson : java.lang.String toJson(com.google.gson.JsonElement)
+
+type = Basic
+category = OBJECT
+parameters = {'color':1,'colors':{'OBJECT':null},'objectTracker':true,'parameterTrackers':[]}
+com.hazelcast.nio.ObjectDataInput : java.lang.Object readObject()
+
+type = Basic
+category = JWT
+parameters = {'color':1,'colors':{'JWT':null},'objectTracker':false,'parameterTrackers':[0]}
+com.nimbusds.jwt.SignedJWT : com.nimbusds.jwt.SignedJWT parse(java.lang.String)
+
+type = Basic
+category = LOG
+parameters = {'color':1,'colors':{'LOG':null},'objectTracker':false,'parameterTrackers':[0]}
+com.splunk.logging.HttpEventCollectorLogbackAppender : void setToken(java.lang.String)
+
+type = Basic
+category = OBJECT
+parameters = {'color':1,'colors':{'OBJECT':null},'objectTracker':true,'parameterTrackers':[0,1]}
+java.lang.reflect.Method : java.lang.Object invoke(java.lang.Object, java.lang.Object[])
+
+type = Basic
+category = CERT
+parameters = {'color':1,'colors':{'CERT':null},'objectTracker':false,'parameterTrackers':[0]}
+java.security.cert.CertificateFactory : java.security.cert.CertificateFactory getInstance(java.lang.String)
+
+type = Basic
+category = CERT
+parameters = {'color':1,'colors':{'CERT':null},'objectTracker':false,'parameterTrackers':[0]}
+java.security.cert.CertificateFactory : java.security.cert.Certificate generateCertificate(java.io.InputStream)
+
+type = Basic
+category = CERT
+parameters = {'color':1,'colors':{'CERT':null},'objectTracker':false,'parameterTrackers':[0]}
+java.security.KeyFactory : java.security.KeyFactory getInstance(java.lang.String)
+
+type = Basic
+category = CERT
+parameters = {'color':1,'colors':{'CERT':null},'objectTracker':false,'parameterTrackers':[0]}
+java.security.KeyFactory : java.security.PublicKey generatePublic(java.security.spec.KeySpec)
+
+type = Basic
+category = CERT
+parameters = {'color':1,'colors':{'CERT':null},'objectTracker':false,'parameterTrackers':[0,1]}
+java.security.KeyStore : void setCertificateEntry(java.lang.String, java.security.cert.Certificate)
+
+type = Basic
+category = SOCKET
+parameters = {'color':1,'colors':{'SOCKET':null},'objectTracker':false,'parameterTrackers':[0,1]}
+javax.ws.rs.client.Invocation/Builder : javax.ws.rs.client.Invocation/Builder header(java.lang.String, java.lang.Object)
+
+type = Basic
+category = SOCKET
+parameters = {'color':1,'colors':{'SOCKET':null},'objectTracker':false,'parameterTrackers':[0]}
+javax.ws.rs.client.Invocation/Builder : javax.ws.rs.core.Response post(javax.ws.rs.client.Entity)
+
+type = Basic
+category = SOCKET
+parameters = {'color':1,'colors':{'SOCKET':null},'objectTracker':false,'parameterTrackers':[0]}
+javax.ws.rs.client.Invocation/Builder : javax.ws.rs.core.Response put(javax.ws.rs.client.Entity)
+
+type = Basic
+category = SOCKET
+parameters = {'color':1,'colors':{'SOCKET':null},'objectTracker':true,'parameterTrackers':[]}
+javax.ws.rs.core.Response : java.lang.Object readEntity(java.lang.Class)
+
+type = Basic
+category = SOCKET
+parameters = {'color':1,'colors':{'SOCKET':null},'objectTracker':true,'parameterTrackers':[]}
+javax.ws.rs.core.Response : java.net.URI getLocation()
+
+type = Basic
+category = MEDIA
+parameters = {'color':1,'colors':{'MEDIA':null},'objectTracker':false,'parameterTrackers':[0,1]}
+org.apache.tika.Tika : java.lang.String detect(byte[], java.lang.String)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0]}
+javax.persistence.EntityManager : javax.persistence.Query createNativeQuery(java.lang.String)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0]}
+javax.persistence.EntityManager : javax.persistence.Query createNativeQuery(java.lang.String, java.lang.Class)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0]}
+javax.persistence.EntityManager : javax.persistence.Query createQuery(java.lang.String)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0]}
+javax.persistence.Query : javax.persistence.Query setParameter(java.lang.String, java.lang.Object)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0]}
+javax.persistence.Persistence : javax.persistence.EntityManagerFactory createEntityManagerFactory(java.lang.String, java.util.Map)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[1]}
+org.mule.runtime.core.api.config.MuleConfiguration : java.lang.String getWorkingDirectory()
+
+type = Basic
+category = XML
+parameters = {'color':1,'colors':{'XML':null},'objectTracker':false,'parameterTrackers':[0]}
+javax.xml.parsers.DocumentBuilder : org.w3c.dom.Document parse(java.lang.String)
+
+type = Basic
+category = LDAP
+parameters = {'color':1,'colors':{'LDAP':null},'objectTracker':false,'parameterTrackers':[2,3]}
+org.springframework.security.ldap.SpringSecurityLdapTemplate : org.springframework.ldap.core.DirContextOperations searchForSingleEntryInternal(javax.naming.directory.DirContext, javax.naming.directory.SearchControls, java.lang.String, java.lang.String, java.lang.Object[])
+
+type = Basic
+category = HQL
+parameters = {'color':1,'colors':{'HQL':null},'objectTracker':false,'parameterTrackers':[0]}
+org.hibernate.query.NativeQuery : org.hibernate.query.NativeQuery addScalar(java.lang.String, org.hibernate.type.Type)
+
+type = Basic
+category = HQL
+parameters = {'color':1,'colors':{'HQL':null},'objectTracker':false,'parameterTrackers':[0]}
+org.hibernate.query.NativeQuery : org.hibernate.query.NativeQuery setParameter(java.lang.String, java.lang.Object)
+
+type = Basic
+category = HQL
+parameters = {'color':1,'colors':{'HQL':null},'objectTracker':false,'parameterTrackers':[0]}
+org.hibernate.SQLQuery : org.hibernate.SQLQuery addScalar(java.lang.String, org.hibernate.type.Type)
+
+type = Basic
+category = HQL
+parameters = {'color':1,'colors':{'HQL':null},'objectTracker':false,'parameterTrackers':[0]}
+org.hibernate.SQLQuery : org.hibernate.query.NativeQuery setParameter(java.lang.String, java.lang.Object)
+
+#Transform
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+org.apache.commons.io.FilenameUtils : java.lang.String getName(java.lang.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+java.util.jar.Attributes : java.lang.String getValue(java.util.jar.Attributes/Name)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+java.util.jar.Manifest : java.util.jar.Attributes getMainAttributes()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+java.util.jar.JarInputStream : java.util.jar.Manifest getManifest()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+org.w3c.dom.Node : java.lang.String getNodeValue()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+org.w3c.dom.NamedNodeMap : org.w3c.dom.Node getNamedItem(java.lang.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+org.w3c.dom.Node : org.w3c.dom.NamedNodeMap getAttributes()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+org.w3c.dom.NodeList : org.w3c.dom.Node item(int)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+org.w3c.dom.Node : org.w3c.dom.NodeList getChildNodes()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+org.w3c.dom.Document : org.w3c.dom.NodeList getElementsByTagName(java.lang.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+org.jbpm.file.def.FileDefinition : java.io.InputStream getInputStream(java.lang.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+org.jbpm.graph.def.ProcessDefinition : org.jbpm.file.def.FileDefinition getFileDefinition()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+org.jbpm.graph.def.ProcessDefinition : org.jbpm.graph.def.ProcessDefinition parseParZipInputStream(java.util.zip.ZipInputStream)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[0,1]}
+org.hibernate.cfg.Configuration : java.lang.String[] generateSchemaUpdateScript(org.hibernate.dialect.Dialect, org.hibernate.tool.hbm2ddl.DatabaseMetadata)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+org.hibernate.dialect.Dialect : org.hibernate.dialect.Dialect getDialect(java.util.Properties)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+org.hibernate.cfg.Configuration : java.util.Properties getProperties()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+java.nio.file.Files : java.io.BufferedReader newBufferedReader(java.nio.file.Path, java.nio.charset.Charset)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+java.nio.file.Path : java.nio.file.Path resolve(java.lang.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+java.nio.file.Path : java.net.URI toUri()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+java.util.Optional : java.lang.Object orElse(java.lang.Object)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+com.google.common.collect.Lists : java.util.ArrayList newArrayList()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+java.util.stream.Stream : java.util.Optional findFirst()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+org.apache.commons.io.FilenameUtils : java.lang.String removeExtension(java.lang.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,2]}
+org.apache.commons.lang.StringUtils : java.lang.String leftPad(java.lang.String, int, java.lang.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+org.apache.commons.io.FilenameUtils : java.lang.String getExtension(java.lang.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1,2]}
+android.net.Uri : android.net.Uri fromParts(java.lang.String, java.lang.String, java.lang.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+android.content.Context : java.lang.String getPackageName()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+androidx.compose.runtime.MutableState : java.lang.Object getValue()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+android.net.Uri : android.net.Uri parse(java.lang.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+androidx.fragment.app.FragmentActivity : java.io.File getCacheDir()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+com.mashreq.egyptonboardingsdk.views.fragments.MoOldCameraFragment : androidx.fragment.app.FragmentActivity requireActivity()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+org.json.JSONObject : java.lang.String getString(java.lang.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+org.apache.excalibur.source.impl.FileSource : java.io.File getFile()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+org.apache.commons.lang3.ArrayUtils : java.lang.Object[] addAll(java.lang.Object[], java.lang.Object[])
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+org.apache.excalibur.source.SourceResolver : org.apache.excalibur.source.Source resolveURI(java.lang.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+java.util.regex.Matcher : java.lang.String group(int)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+java.util.regex.Pattern : java.util.regex.Matcher matcher(java.lang.CharSequence)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[0]}
+org.quartz.JobDataMap : java.lang.Object get(java.lang.Object)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+org.quartz.JobDetail : org.quartz.JobDataMap getJobDataMap()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[0]}
+org.quartz.Scheduler : org.quartz.JobDetail getJobDetail(org.quartz.JobKey)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+org.apache.cocoon.environment.Request : void setAttribute(java.lang.String, java.lang.Object)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+javax.xml.parsers.SAXParser : org.xml.sax.XMLReader getXMLReader()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+javax.xml.transform.TransformerFactory : javax.xml.transform.Transformer newTransformer()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+javax.xml.parsers.SAXParserFactory : javax.xml.parsers.SAXParser newSAXParser()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+javax.xml.parsers.DocumentBuilderFactory : javax.xml.parsers.DocumentBuilder newDocumentBuilder()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+java.lang.Thread : java.lang.ClassLoader getContextClassLoader()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+java.lang.String : java.lang.String formatted(java.lang.Object[]) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+com.auth0.jwt.interfaces.DecodedJWT : com.auth0.jwt.interfaces.Claim getClaim(java.lang.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+com.auth0.jwt.interfaces.Verification : com.auth0.jwt.JWTVerifier build()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+com.auth0.jwt.interfaces.Verification : com.auth0.jwt.interfaces.Verification withIssuer(java.lang.String[])
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+com.auth0.jwt.algorithms.Algorithm : com.auth0.jwt.algorithms.Algorithm HMAC256(java.lang.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+java.sql.Date : java.util.Date from(java.time.Instant) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+java.util.function.Supplier : java.lang.Object get() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+java.time.Instant : java.time.Instant plus(java.time.temporal.TemporalAmount)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+java.util.UUID : java.lang.String toString()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[0]}
+com.fasterxml.jackson.databind.ObjectMapper : java.lang.String writeValueAsString(java.lang.Object)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+java.nio.CharBuffer : java.lang.String toString()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[0]}
+java.nio.charset.Charset : java.nio.CharBuffer decode(java.nio.ByteBuffer)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[0]}
+java.util.Optional : java.lang.Object orElseThrow(java.util.function.Supplier)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[0]}
+org.openapitools.jackson.nullable.JsonNullable : java.lang.Object orElse(java.lang.Object)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+feign.FeignException : java.util.Optional responseBody()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+org.keycloak.representations.idm.UserRepresentation : java.util.Map getAttributes()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+java.util.Optional : java.lang.Object get()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+java.util.Optional : java.util.Optional empty()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+java.util.Optional : java.util.Optional of(java.lang.Object)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+org.keycloak.admin.client.resource.UsersResource : java.util.List search(java.lang.String, java.lang.Boolean)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+com.auth0.jwt.interfaces.Claim : java.lang.String asString()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+com.google.gson.JsonParser : com.google.gson.JsonElement parseString(java.lang.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+org.springframework.util.StreamUtils : byte[] copyToByteArray(java.io.InputStream)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+org.springframework.web.util.ContentCachingResponseWrapper : byte[] getContentAsByteArray()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+feign.Request : byte[] body()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+org.springframework.security.oauth2.jwt.Jwt : java.lang.String getTokenValue()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+org.springframework.security.core.context.SecurityContext : org.springframework.security.core.Authentication getAuthentication()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+org.springframework.security.core.context.SecurityContext : org.springframework.security.core.Authentication getAuthentication()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+org.springframework.security.oauth2.client.oidc.userinfo.OidcUserRequest : org.springframework.security.oauth2.core.OAuth2AccessToken getAccessToken()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+org.springframework.security.oauth2.core.endpoint.OAuth2AccessTokenResponse : org.springframework.security.oauth2.core.OAuth2AccessToken getAccessToken()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+org.springframework.security.oauth2.core.endpoint.OAuth2AccessTokenResponse : org.springframework.security.oauth2.core.OAuth2AccessToken getAccessToken()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+org.springframework.security.oauth2.client.oidc.userinfo.OidcUserRequest : org.springframework.security.oauth2.core.OAuth2AccessToken getAccessToken()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[0]}
+org.springframework.security.oauth2.client.endpoint.DefaultRefreshTokenTokenResponseClient : org.springframework.security.oauth2.core.endpoint.OAuth2AccessTokenResponse getTokenResponse(org.springframework.security.oauth2.client.endpoint.OAuth2RefreshTokenGrantRequest)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+org.springframework.security.core.context.SecurityContextHolder : org.springframework.security.core.context.SecurityContext getContext()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+java.util.UUID : java.util.UUID randomUUID()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+org.keycloak.admin.client.token.TokenManager : java.lang.String getAccessTokenString()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+org.keycloak.admin.client.Keycloak : org.keycloak.admin.client.token.TokenManager tokenManager()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+org.keycloak.admin.client.KeycloakBuilder : org.keycloak.admin.client.Keycloak build()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+org.keycloak.admin.client.KeycloakBuilder : org.keycloak.admin.client.KeycloakBuilder clientSecret(java.lang.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+javax.ws.rs.client.Entity : javax.ws.rs.client.Entity entity(java.lang.Object, javax.ws.rs.core.MediaType)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+javax.ws.rs.client.Entity : javax.ws.rs.client.Entity entity(java.lang.Object, java.lang.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[0]}
+org.keycloak.admin.client.resource.IdentityProvidersResource : javax.ws.rs.core.Response create(org.keycloak.representations.idm.IdentityProviderRepresentation)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+org.keycloak.admin.client.resource.RealmResource : org.keycloak.admin.client.resource.IdentityProvidersResource identityProviders()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[0]}
+org.keycloak.admin.client.Keycloak : org.keycloak.admin.client.resource.RealmResource realm(java.lang.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[0]}
+org.keycloak.admin.client.KeycloakBuilder : org.keycloak.admin.client.KeycloakBuilder clientId(java.lang.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[0]}
+org.keycloak.admin.client.KeycloakBuilder : org.keycloak.admin.client.KeycloakBuilder password(java.lang.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[0]}
+org.keycloak.admin.client.KeycloakBuilder : org.keycloak.admin.client.KeycloakBuilder username(java.lang.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[0]}
+org.keycloak.admin.client.KeycloakBuilder : org.keycloak.admin.client.KeycloakBuilder realm(java.lang.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+org.keycloak.admin.client.KeycloakBuilder : org.keycloak.admin.client.KeycloakBuilder serverUrl(java.lang.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[0]}
+org.keycloak.admin.client.resource.ClientsResource : javax.ws.rs.core.Response create(org.keycloak.representations.idm.ClientRepresentation)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+org.keycloak.admin.client.resource.RealmResource : org.keycloak.admin.client.resource.ClientsResource clients()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[0]}
+org.keycloak.admin.client.resource.UsersResource : javax.ws.rs.core.Response create(org.keycloak.representations.idm.UserRepresentation)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+org.keycloak.admin.client.resource.RealmResource : org.keycloak.admin.client.resource.UsersResource users()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+org.keycloak.admin.client.resource.ProtocolMappersResource : javax.ws.rs.core.Response createMapper(org.keycloak.representations.idm.ProtocolMapperRepresentation)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+org.keycloak.admin.client.resource.ClientResource : org.keycloak.admin.client.resource.ProtocolMappersResource getProtocolMappers()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[0]}
+org.keycloak.admin.client.resource.ClientsResource : org.keycloak.admin.client.resource.ClientResource get(java.lang.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+org.keycloak.representations.idm.ClientRepresentation : java.lang.String getId()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[0]}
+javax.ws.rs.client.Invocation/Builder : javax.ws.rs.core.Response post(javax.ws.rs.client.Entity)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[0]}
+javax.ws.rs.client.Invocation/Builder : javax.ws.rs.core.Response put(javax.ws.rs.client.Entity)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[0,1]}
+javax.ws.rs.client.Invocation/Builder : javax.ws.rs.client.Invocation/Builder header(java.lang.String, java.lang.Object)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+org.jboss.resteasy.client.jaxrs.ResteasyWebTarget : javax.ws.rs.client.Invocation/Builder request(java.lang.String[])
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+org.springframework.web.multipart.MultipartFile : byte[] getBytes()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+org.springframework.web.multipart.MultipartFile : java.lang.String getOriginalFilename()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+java.util.Collections : java.util.Set singleton(java.lang.Object)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+java.util.Collections : java.util.List singletonList(java.lang.Object)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+java.lang.Thread : java.lang.Thread currentThread()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+com.google.common.graph.Traverser : java.lang.Iterable breadthFirst(java.lang.Object)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+org.apache.commons.io.IOUtils : java.lang.String toString(java.io.InputStream)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+net.sf.jasperreports.engine.JRQuery : java.lang.String getText()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+net.sf.jasperreports.engine.JasperReport : net.sf.jasperreports.engine.JRQuery getQuery()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+net.sf.jasperreports.engine.JasperCompileManager : net.sf.jasperreports.engine.JasperReport compileReport(java.io.InputStream)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+net.sf.jasperreports.engine.util.JRLoader : java.lang.Object loadObject(java.io.InputStream)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+java.nio.file.Path : java.io.File toFile()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+java.nio.file.Files : java.nio.file.Path createTempDirectory(java.lang.String, java.nio.file.attribute.FileAttribute[])
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+javax.xml.parsers.DocumentBuilder : org.w3c.dom.Document parse(java.io.InputStream)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+java.lang.reflect.Constructor : java.lang.Object newInstance(java.lang.Object[])
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+javax.xml.transform.TransformerFactory : javax.xml.transform.TransformerFactory newInstance()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+java.nio.file.Files : java.io.BufferedReader newBufferedReader(java.nio.file.Path, java.nio.charset.Charset)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+java.nio.file.Path : java.nio.file.Path resolve(java.lang.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+java.nio.file.Path : java.net.URI toUri()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+java.util.Optional : java.lang.Object orElse(java.lang.Object)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+com.google.common.collect.Lists : java.util.ArrayList newArrayList()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+java.util.stream.Stream : java.util.Optional findFirst()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+org.apache.commons.io.FilenameUtils : java.lang.String removeExtension(java.lang.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,2]}
+org.apache.commons.lang.StringUtils : java.lang.String leftPad(java.lang.String, int, java.lang.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+org.apache.commons.io.FilenameUtils : java.lang.String getExtension(java.lang.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+javax.persistence.EntityManager : javax.persistence.Query createNativeQuery(java.lang.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+org.springframework.core.env.Environment : java.lang.String getProperty(java.lang.String, java.lang.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+javax.xml.soap.SOAPPart : javax.xml.transform.Source getContent() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+android.content.ContextWrapper : java.io.File getDatabasePath(java.lang.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+android.database.sqlite.SQLiteDatabase : java.lang.String getPath() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+java.security.cert.CertificateFactory : java.security.cert.Certificate generateCertificate(java.io.InputStream) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+android.content.res.Resources : java.io.InputStream openRawResource(int) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+androidx.appcompat.widget.x : java.lang.CharSequence getText() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+android.content.Context : java.lang.String getString(int) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+android.app.Activity : android.app.Application getApplication() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+android.content.Context : java.io.File getDatabasePath(java.lang.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+android.system.Os : java.lang.String readlink(java.lang.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+android.content.Context : java.io.File getNoBackupFilesDir() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+android.content.ContextWrapper : java.io.File getCacheDir() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+android.content.ContextWrapper : java.io.File getExternalCacheDir() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+android.content.ContextWrapper : java.io.File getExternalFilesDir(java.lang.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+io.fabric.sdk.android.services.events.b : java.lang.String generateUniqueRollOverFileName() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+android.content.Context : java.io.File getFilesDir() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+android.os.ParcelFileDescriptor : java.io.FileDescriptor getFileDescriptor() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+android.content.Context : java.io.File getCacheDir() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+android.content.ContextWrapper : java.io.File getFilesDir() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+java.net.IDN : java.lang.String toASCII(java.lang.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+javax.net.SocketFactory : java.net.Socket createSocket() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+android.content.res.TypedArray : java.lang.String getString(int) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+java.util.regex.Matcher : java.lang.String replaceFirst(java.lang.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+android.os.BaseBundle : java.lang.String getString(java.lang.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+android.content.SharedPreferences : java.lang.String getString(java.lang.String, java.lang.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+java.util.regex.Matcher : java.lang.String replaceAll(java.lang.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+android.content.Context : android.content.res.Resources getResources() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[0]}
+javax.mail.Session : java.lang.String getProperty(java.lang.String)
+
+#Indirect
+
+type = Basic
+category = FX
+parameters = {'color':null,'match':1,'objectTracker':false,'parameterTrackers':[0]}
+freemarker.template.Template : void process(java.lang.Object, java.io.Writer)
+
+type = Basic
+category = FX
+parameters = {'color':null,'match':-1,'objectTracker':false,'parameterTrackers':[0]}
+org.xml.sax.InputSource : void <init>(java.io.Reader)
+
+type = Basic
+category = FX
+parameters = {'color':null,'match':-1,'objectTracker':false,'parameterTrackers':[0,1]}
+android.content.Intent : void <init>(android.content.Context, java.lang.Class)
+
+type = Basic
+category = FX
+parameters = {'color':null,'match':-1,'objectTracker':false,'parameterTrackers':[0,1]}
+android.content.Intent : void <init>(java.lang.String, android.net.Uri)
+
+type = Basic
+category = FX
+parameters = {'color':null,'match':-1,'objectTracker':false,'parameterTrackers':[0]}
+android.content.Intent : void <init>(java.lang.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'match':-1,'objectTracker':false,'parameterTrackers':[]}
+java.util.Date : void <init>()
+
+#Source
+
+type = Basic
+category = INPUT
+parameters = {'color':null,'objectMarker':false,'parameterMarkers':[1]}
+org.springframework.web.bind.ServletRequestUtils : java.lang.String getStringParameter(javax.servlet.ServletRequest, java.lang.String)
+
+type = Basic
+category = CLI
+parameters = {'color':null,'objectMarker':false,'parameterMarkers':[0]}
+org.apache.commons.cli.CommandLine : java.lang.String getOptionValue(java.lang.String)
+
+type = Basic
+category = CONTEXT
+parameters = {'color':null,'objectMarker':false,'parameterMarkers':[0,1]}
+android.content.ContentValues : void put(java.lang.String, java.lang.String)
+
+type = Basic
+category = WS
+parameters = {'color':null,'objectMarker':true,'parameterMarkers':[]}
+org.springframework.web.socket.TextMessage : java.lang.Object getPayload()
+
+type = Basic
+category = INPUT
+parameters = {'color':null,'objectMarker':true,'parameterMarkers':[]}
+javax.servlet.ServletInputStream : void <init>()

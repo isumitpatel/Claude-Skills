@@ -1,0 +1,480 @@
+{
+ "generated": "2026-09-18 06:16 UTC",
+ "generated_epoch": 1789712200,
+ "skill": {
+  "files": [
+   {
+    "path": "SKILL.md",
+    "lines": 807,
+    "updated": "2026-09-18 06:15 UTC",
+    "group": "root"
+   },
+   {
+    "path": "CHANGELOG.md",
+    "lines": 197,
+    "updated": "2026-09-18 06:16 UTC",
+    "group": "root"
+   },
+   {
+    "path": "PROPOSALS.md",
+    "lines": 437,
+    "updated": "2026-09-18 06:16 UTC",
+    "group": "root"
+   },
+   {
+    "path": "references/advanced-techniques.md",
+    "lines": 356,
+    "updated": "2026-09-09 12:50 UTC",
+    "group": "reference"
+   },
+   {
+    "path": "references/bypass-techniques.md",
+    "lines": 330,
+    "updated": "2026-09-09 12:44 UTC",
+    "group": "reference"
+   },
+   {
+    "path": "references/credential-strategy.md",
+    "lines": 185,
+    "updated": "2026-09-01 10:12 UTC",
+    "group": "reference"
+   },
+   {
+    "path": "references/engagement-state.md",
+    "lines": 341,
+    "updated": "2026-09-09 12:10 UTC",
+    "group": "reference"
+   },
+   {
+    "path": "references/methodology.md",
+    "lines": 1250,
+    "updated": "2026-09-09 12:16 UTC",
+    "group": "reference"
+   },
+   {
+    "path": "references/owasp-coverage.md",
+    "lines": 201,
+    "updated": "2026-09-01 10:10 UTC",
+    "group": "reference"
+   },
+   {
+    "path": "references/payloads.md",
+    "lines": 458,
+    "updated": "2026-09-09 11:55 UTC",
+    "group": "reference"
+   },
+   {
+    "path": "references/platform-playbooks.md",
+    "lines": 183,
+    "updated": "2026-09-18 06:15 UTC",
+    "group": "reference"
+   },
+   {
+    "path": "references/recon-methodology.md",
+    "lines": 308,
+    "updated": "2026-09-09 07:03 UTC",
+    "group": "reference"
+   },
+   {
+    "path": "references/report-spec.md",
+    "lines": 336,
+    "updated": "2026-09-09 12:17 UTC",
+    "group": "reference"
+   },
+   {
+    "path": "references/severity-cvss.md",
+    "lines": 129,
+    "updated": "2026-08-18 10:24 UTC",
+    "group": "reference"
+   },
+   {
+    "path": "references/standards-mapping.md",
+    "lines": 157,
+    "updated": "2026-09-01 10:11 UTC",
+    "group": "reference"
+   },
+   {
+    "path": "references/validation-protocol.md",
+    "lines": 408,
+    "updated": "2026-09-18 06:15 UTC",
+    "group": "reference"
+   },
+   {
+    "path": "references/wstg-api-checklist.md",
+    "lines": 347,
+    "updated": "2026-09-09 11:55 UTC",
+    "group": "reference"
+   },
+   {
+    "path": "scripts/build_portal.py",
+    "lines": 22,
+    "updated": "2026-09-01 12:22 UTC",
+    "group": "script"
+   },
+   {
+    "path": "scripts/build_report.py",
+    "lines": 1252,
+    "updated": "2026-09-09 12:17 UTC",
+    "group": "script"
+   },
+   {
+    "path": "scripts/capture.py",
+    "lines": 217,
+    "updated": "2026-09-09 12:31 UTC",
+    "group": "script"
+   },
+   {
+    "path": "scripts/login.py",
+    "lines": 442,
+    "updated": "2026-08-19 12:37 UTC",
+    "group": "script"
+   },
+   {
+    "path": "scripts/portal_state.py",
+    "lines": 226,
+    "updated": "2026-09-01 12:18 UTC",
+    "group": "script"
+   },
+   {
+    "path": "scripts/recon.sh",
+    "lines": 821,
+    "updated": "2026-09-18 06:14 UTC",
+    "group": "script"
+   },
+   {
+    "path": "scripts/validate_findings.py",
+    "lines": 627,
+    "updated": "2026-09-09 13:02 UTC",
+    "group": "script"
+   },
+   {
+    "path": "scripts/verify_skill.py",
+    "lines": 107,
+    "updated": "2026-09-18 06:15 UTC",
+    "group": "script"
+   },
+   {
+    "path": "assets/candidates.example.json",
+    "lines": 82,
+    "updated": "2026-09-09 12:41 UTC",
+    "group": "asset"
+   },
+   {
+    "path": "assets/findings.example.json",
+    "lines": 550,
+    "updated": "2026-09-09 13:01 UTC",
+    "group": "asset"
+   },
+   {
+    "path": "assets/portal-template.html",
+    "lines": 466,
+    "updated": "2026-09-01 12:29 UTC",
+    "group": "asset"
+   }
+  ],
+  "total_lines": 11242,
+  "counts": {
+   "root": 3,
+   "reference": 14,
+   "script": 8,
+   "asset": 3
+  },
+  "last_change": "2026-09-18 06:16 UTC"
+ },
+ "agents": [
+  {
+   "name": "vapt-adversary",
+   "role": "Adversarial review",
+   "blurb": "Tries to disprove findings. Second mode: pre-action veto.",
+   "tools": "Read, Grep, Glob, Bash",
+   "model": "opus",
+   "lines": 227,
+   "defined": "2026-09-09 12:09 UTC",
+   "writes": "VERDICTS (exclusive)"
+  },
+  {
+   "name": "vapt-auditor",
+   "role": "Post-engagement audit",
+   "blurb": "Names the skill gap behind anything found late.",
+   "tools": "Read, Grep, Glob, Bash, Write, Edit",
+   "model": "opus",
+   "lines": 199,
+   "defined": "2026-09-09 07:06 UTC",
+   "writes": "PROPOSALS.md"
+  },
+  {
+   "name": "vapt-lead",
+   "role": "Engagement lead",
+   "blurb": "Owns coherence. Defines lanes, catches contradictions, decides the next action.",
+   "tools": "Read, Grep, Glob, Bash, Write, Edit, Agent",
+   "model": "opus",
+   "lines": 246,
+   "defined": "2026-09-09 07:07 UTC",
+   "writes": "STATUS - LANES - DECISIONS - DIRECTIVES"
+  },
+  {
+   "name": "vapt-pipeline",
+   "role": "Agent",
+   "blurb": "",
+   "tools": "Read, Grep, Glob, Bash, Write, Edit",
+   "model": "sonnet",
+   "lines": 177,
+   "defined": "2026-09-09 13:07 UTC",
+   "writes": ""
+  },
+  {
+   "name": "vapt-recon",
+   "role": "Reconnaissance",
+   "blurb": "Breadth-first read-only mapping of large scopes. Discovers; never tests.",
+   "tools": "Read, Grep, Glob, Bash, WebFetch",
+   "model": "sonnet",
+   "lines": 164,
+   "defined": "2026-09-09 07:06 UTC",
+   "writes": "SURFACE"
+  },
+  {
+   "name": "vapt-researcher",
+   "role": "Continuous research",
+   "blurb": "Monitors sources for classes the skill would miss.",
+   "tools": "Read, Grep, Glob, WebFetch, WebSearch, Write, Edit",
+   "model": "opus",
+   "lines": 149,
+   "defined": "2026-09-09 12:09 UTC",
+   "writes": "PROPOSALS.md"
+  },
+  {
+   "name": "vapt-verifier",
+   "role": "Independent reproduction",
+   "blurb": "Reproduces each Critical and High from a cold start.",
+   "tools": "Read, Grep, Glob, Bash, Write",
+   "model": "opus",
+   "lines": 136,
+   "defined": "2026-09-01 10:26 UTC",
+   "writes": "REPRODUCTION (exclusive)"
+  }
+ ],
+ "proposals": [
+  {
+   "id": "AUDIT-20260821-1",
+   "title": "Summary sections go stale when findings are added in a later pass — validator does not enforce finding-ID referential integrity",
+   "severity": "Critical",
+   "status": "MERGED",
+   "origin": "auditor",
+   "source": "Address Hotels VAPT — the deep-discovery findings (HIGH-002, LOW-002) were"
+  },
+  {
+   "id": "AUDIT-20260821-2",
+   "title": "Step 11 endpoint-inventory gate is advisory only — no artifact was produced, yet the engagement reached a clean report",
+   "severity": "High",
+   "status": "MERGED",
+   "origin": "auditor",
+   "source": "Address Hotels VAPT — the endpoints behind the top finding (HIGH-002,"
+  },
+  {
+   "id": "AUDIT-20260821-3",
+   "title": "`recon.sh` harvests JS chunks from the landing page only; SPA route-differentiated chunks needed a hand-rolled multi-page harvest that the first pass ",
+   "severity": "Medium",
+   "status": "MERGED",
+   "origin": "auditor",
+   "source": "Address Hotels VAPT — the highest finding (HIGH-002) and a Low (LOW-002) came"
+  },
+  {
+   "id": "AUDIT-20260821-4",
+   "title": "No mechanical flag when a two-account matrix is owed; the credential-strategy record sentence was omitted despite two same-role accounts",
+   "severity": "Medium",
+   "status": "MERGED",
+   "origin": "auditor",
+   "source": "Address Hotels VAPT — two member accounts (9738318735, 2036996461) were supplied,"
+  },
+  {
+   "id": "RESEARCH-20260821-A",
+   "title": "Terminal-state check catalogue (from iAppSecure web-vapt skill)",
+   "severity": "Medium",
+   "status": "DEFERRED",
+   "origin": "researcher",
+   "source": "reference skill web-vapt.zip (iAppSecure) — 221-check catalogue in checks.json"
+  },
+  {
+   "id": "RESEARCH-20260821-B",
+   "title": "Platform playbooks (WordPress/APEX/etc → adaptive branches)",
+   "severity": "Low",
+   "status": "MERGED",
+   "origin": "researcher",
+   "source": "reference skill — references/05-platform-playbooks.md maps WordPress specifics to check IDs"
+  },
+  {
+   "id": "RESEARCH-20260821-C",
+   "title": "Screenshot / image evidence (from reference skill evidence_image.py)",
+   "severity": "Low",
+   "status": "DEFERRED",
+   "origin": "researcher",
+   "source": "reference skill — scripts/evidence_image.py, to_pdf.py"
+  },
+  {
+   "id": "AUDIT-20260917-1",
+   "title": "`verify_skill.py`'s anchor check is dead code for any multi-word anchor — escape-order bug makes the fallback regex unmatchable  **[MERGED 2026-09-18]",
+   "severity": "Low",
+   "status": "MERGED",
+   "origin": "auditor",
+   "source": ""
+  }
+ ],
+ "changelog": {
+  "entries": [
+   {
+    "date": "2026-09-09",
+    "area": "SKILL.md",
+    "change": "Team section rewritten around what each agent LOOKS AT: verifier and adversary review findings, auditor reviews the engagement, researcher reviews the outside world, pipeline reviews the machinery. A machinery gap is invisible to all the others, which is why it needed its own agent rather than a line in someone else's brief. Also corrected the vapt-recon row, which still carried the circular \"when the scope is large\" trigger the agent file no longer has",
+    "source": "consistency pass",
+    "auto": false
+   },
+   {
+    "date": "2026-09-09",
+    "area": "scripts",
+    "change": "verify_skill.py promoted from an ad-hoc scratchpad tool into scripts/, and made self-locating instead of hardcoded to one machine. It checks broken references/ links, orphaned files and SKILL.md's agent table against ~/.claude/agents/. It had found real defects (two reference files missing from the master table) while living outside the skill where nothing could run it",
+    "source": "end-to-end review",
+    "auto": false
+   },
+   {
+    "date": "2026-09-09",
+    "area": "agents",
+    "change": "Added vapt-pipeline — quality control on the MACHINERY rather than the findings, run at every checkpoint. Verifies the toolchain runs, catches steps that failed silently AND were recorded as performed anyway (the exact failure that put \"CT logs reviewed\" into a delivered report over an empty artifact), checks every enumeration has a negative control, runs validate_findings.py --fix, and reports leftovers as directives not questions. Hard line in its brief: it may repair what is derivable, and may NEVER write a coverage decision, limitation, scope pattern, finding, verdict or bypass_attempts entry - doing so would convert a visible gap into an invisible one. Repeat gaps across engagements go to PROPOSALS.md, not into the methodology",
+    "source": "operator: an agent that reviews the pipeline every time",
+    "auto": false
+   },
+   {
+    "date": "2026-09-09",
+    "area": "assets",
+    "change": "findings.example.json scope block rewritten as the exemplar: scope_pattern stated, out-of-scope entries say WHY (vendor / CDN edge / stale record), and limitations name the 4 of 12 enumerated hosts that went untested plus the defaults that were applied",
+    "source": "consistency with the stricter validator",
+    "auto": false
+   },
+   {
+    "date": "2026-09-09",
+    "area": "scripts",
+    "change": "validate_findings.py --fix — auto-repairs only what is DERIVABLE from data already present: severity counts, hosts_tested from assets, phases_done from phase_log, a Critical/High missing from at-a-glance, one-way chain links. It never writes a coverage decision, limitation, scope pattern, finding or verdict, because those are claims about testing performed and no script can know them; those surface as blocking items instead. Verified on a deliberately broken file: 3 gaps closed, the dangling chain reference correctly left blocking",
+    "source": "operator: resolve pipeline gaps automatically",
+    "auto": false
+   },
+   {
+    "date": "2026-09-09",
+    "area": "validation",
+    "change": "Removing check-ins would let a scope narrow silently, so the gate record is now MECHANICALLY enforced: scope_pattern is required (blocking), scope.limitations is required (blocking), and hosts_enumerated > hosts_tested with no explanation in limitations is BLOCKING - an unexplained gap between found and tested reads to a client as \"assessed and clean\"",
+    "source": "operator: no quality miss or gap",
+    "auto": false
+   },
+   {
+    "date": "2026-09-09",
+    "area": "SKILL.md",
+    "change": "Removed two contradictions the change exposed: \"ask for an explicit decision before probing a newly discovered host\" now derives from the recorded scope pattern, and \"get per-instance approval to touch a real account\" is replaced by the default (describe the capability, mark the step not executed, disclose in Appendix D). Zero per-instance asks remain",
+    "source": "consistency pass",
+    "auto": false
+   },
+   {
+    "date": "2026-09-09",
+    "area": "SKILL.md",
+    "change": "Gate restructured as the ONLY intake. It now captures scope pattern, authorization, environment, credentials, intensity, forbidden actions, standards and window in one pass, and a DEFAULTS table resolves anything unspecified (decide + record + disclose) instead of interrupting. The alternative to asking is not stopping - it is choosing the documented default and putting it in the report where the client can correct it once",
+    "source": "operator: set everything once, never ask again",
+    "auto": false
+   },
+   {
+    "date": "2026-09-09",
+    "area": "SKILL.md",
+    "change": "REFERENCE FILES table was missing advanced-techniques.md and engagement-state.md. Both were linked elsewhere so the link checker passed, but a reader scanning the master table would never have found them",
+    "source": "end-to-end structure review",
+    "auto": false
+   },
+   {
+    "date": "2026-09-09",
+    "area": "SKILL.md",
+    "change": "Structural: Stage B steps 4a-4d were rewritten from paragraphs back into imperatives with pointers. My own incremental additions had turned playbook steps into essays and re-told the same control-panel anecdote in six files; the rationale belongs in the reference the step points at, not in the step",
+    "source": "end-to-end structure review",
+    "auto": false
+   },
+   {
+    "date": "2026-09-09",
+    "area": "verify",
+    "change": "OWASP Top 10:2025 mapping re-checked against the final release - all ten categories correct, including SSRF folded into A01:2025 and the two new entries A03 Software Supply Chain Failures and A10 Mishandling of Exceptional Conditions. No change needed",
+    "source": "net research",
+    "auto": false
+   },
+   {
+    "date": "2026-09-09",
+    "area": "advanced",
+    "change": "Added a 2025/2026 research intake section, sourced from the PortSwigger Top 10 Web Hacking Techniques of 2025. Four classes were genuinely absent: cross-site ETag length leak, connection-pool XS-Leak (cross-origin redirect destination), SSRF via HTTP redirect loops (turns a blind primitive into an oracle), and HTTP/2 CONNECT internal port scanning. Also tightened error-based blind SSTI, framework cache poisoning (Next.js ISR / _next data cache) and the parser-differential hunting grounds. Each entry carries a TELL and a PROBE so it is testable rather than trivia, with a rule that entries producing findings graduate into the methodology rather than accumulating here. Coverage vs that list: 10/10",
+    "source": "net research",
+    "auto": false
+   },
+   {
+    "date": "2026-09-09",
+    "area": "references",
+    "change": "bypass-techniques.md restructured: METHOD FIRST, lists demoted to \"Known equivalence classes\". A payload list is a dead end - the tester stops when the list stops, and a filter written last week by someone who read the same public lists is in no list. Added a 6-step model-the-filter procedure: what it DOES (block/strip/escape/replace - three of which are silent), what it MATCHES (bisect one property at a time: character, keyword, case, boundaries, whitespace, position, length, content-type), WHERE each layer decodes relative to where it inspects (the parser-differential that most real bypasses actually are), deriving the payload from what the SINK grammar requires rather than from a string, one variable per request with a control, and when the model says stop. Includes the XSS context table - two contexts need no metacharacter a filter would watch",
+    "source": "operator feedback: reason about the filter, do not recite hardcoded techniques",
+    "auto": false
+   },
+   {
+    "date": "2026-09-09",
+    "area": "assets",
+    "change": "Added candidates.example.json - the working candidate queue with a bypass_attempts array per candidate, and a closed_without_finding section. findings.json only ever held what passed the gate, so candidates that were dropped left no trace and a \"Not Vulnerable\" verdict was unauditable",
+    "source": "comparison vs hermes-agent exploitation-queue.json",
+    "auto": false
+   }
+  ],
+  "total": 112,
+  "auto_applied": 0,
+  "by_date": [
+   [
+    "2026-08-20",
+    11
+   ],
+   [
+    "2026-08-21",
+    11
+   ],
+   [
+    "2026-09-01",
+    29
+   ],
+   [
+    "2026-09-09",
+    61
+   ]
+  ]
+ },
+ "engagements": [
+  {
+   "dir": "vapt-bloomnurseries.ae",
+   "target": "bloomnurseries.ae",
+   "stage": "-",
+   "next": "-",
+   "validation": "PASSED",
+   "severity": {
+    "critical": 0,
+    "high": 0,
+    "medium": 3,
+    "low": 4
+   },
+   "evidence": 41,
+   "intel": 30,
+   "report": "BN-VAPT-2026-001.html",
+   "updated": "2026-09-18 06:00 UTC"
+  },
+  {
+   "dir": "vapt-stg-emaarsouthgolfclub",
+   "target": "stg.emaarsouthgolfclub.com",
+   "stage": "-",
+   "next": "-",
+   "validation": "PASSED",
+   "severity": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 4
+   },
+   "evidence": 116,
+   "intel": 38,
+   "report": "ESGC-STG-VAPT-001.html",
+   "updated": "2026-09-12 05:17 UTC"
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+  "_comment": "TEMPLATE — copy to <engagement>/candidates.json. This is the WORKING queue, not the report. Every candidate lives here from the moment it is suspected until it is either promoted into findings.json or closed with a reason. findings.json holds only what cleared the Phase 13 gate; this file holds everything you looked at, which is what makes a 'Not Vulnerable' verdict auditable.",
+
+  "schema": "webapp-vapt candidate-queue v1",
+  "engagement_id": "<report_id>",
+  "generated_at": "<ISO 8601>",
+
+  "_verdict_values": "suspected | probing | bypass-exhausted | confirmed | potential | not-vulnerable | blocked-at-edge | out-of-scope",
+  "_verdict_notes": {
+    "suspected": "a signal exists; nothing sent yet",
+    "probing": "actively testing; bypasses not yet worked",
+    "bypass-exhausted": "the relevant set in bypass-techniques.md has been worked and the behaviour is still absent",
+    "confirmed": "behaviour proven and reproducible -> promote to findings.json via the Phase 13 gate",
+    "potential": "behaviour observed, exploitability unproven -> report as Potential, hedged",
+    "not-vulnerable": "REQUIRES bypass_attempts to be non-empty for any injection/traversal/XSS/auth/SSRF class. A first-payload block is not this verdict.",
+    "blocked-at-edge": "a WAF answered; the application was never reached. This is an ASSURANCE GAP, not a clean result. Say so in the report.",
+    "out-of-scope": "the address is not the client's, or the action is outside the agreed intensity"
+  },
+
+  "candidates": [
+    {
+      "id": "CAND-001",
+      "class": "injection",
+      "subclass": "sql_injection",
+      "endpoint": {
+        "method": "POST",
+        "url": "https://target.example/api/items",
+        "parameter": "id",
+        "location": "body"
+      },
+      "why_suspected": "Numeric parameter reaches a listing query; response row count varies with the value.",
+      "suspected_defense": "none | parameterized | escaping | allowlist | waf | orm",
+
+      "control": {
+        "benign_payload": "1",
+        "benign_response": "200, 12 rows, 88ms",
+        "note": "Every payload result below is meaningless without this baseline alongside it."
+      },
+
+      "bypass_attempts": [
+        {
+          "payload": "1' OR '1'='1",
+          "blocked_at": "edge",
+          "evidence": "evidence/CAND-001-a.http",
+          "note": "Generic 403 block page, 41ms, identical body on a nonexistent path -> edge, not app."
+        },
+        {
+          "payload": "1 OR 1=1",
+          "blocked_at": "none",
+          "evidence": "evidence/CAND-001-b.http",
+          "note": "Numeric context, no quote needed. 200, same 12 rows as control -> no boolean differential."
+        },
+        {
+          "payload": "1/**/OR/**/1=1",
+          "blocked_at": "none",
+          "evidence": "evidence/CAND-001-c.http",
+          "note": "Comment splitting passes the filter; still no differential."
+        }
+      ],
+
+      "verdict": "bypass-exhausted",
+      "confidence": 0.9,
+      "reasoning": "Payloads reach the sink intact (no edge block on the numeric forms) and produce no differential in rows, timing or error shape. Consistent with a parameterised query. Recorded as a positive finding naming the control, not as an absence of testing.",
+      "next_action": "close | send_next_bypass | promote_to_findings | escalate_scope_question",
+      "promoted_to": null,
+
+      "_next_action_values": "close | send_next_bypass | promote_to_findings | escalate_scope_question"
+    }
+  ],
+
+  "closed_without_finding": [
+    {
+      "id": "CAND-002",
+      "class": "ssrf",
+      "endpoint": "GET /api/preview?url=",
+      "verdict": "blocked-at-edge",
+      "bypass_attempts_count": 6,
+      "reasoning": "All six SSRF forms (decimal IP, parser gap, redirect, scheme change) returned the edge block page. The application handler was never reached, so its behaviour is UNKNOWN. Reported as an assurance gap, not as 'no SSRF'.",
+      "report_as": "observation"
+    }
+  ]
+}

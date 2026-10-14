@@ -1,0 +1,551 @@
+{
+  "_comment": "TEMPLATE — copy to <engagement>/findings.json, replace every value, and empty findings[] before starting. All example data below is synthetic (example.test). Set report_id and assessed_by to YOUR OWN values — never carry a company name, report id, client name or any other identifier across from a sample report you used only as a formatting reference.",
+  "engagement": {
+    "report_id": "EXAMPLE-VAPT-001",
+    "title": "Security Assessment Report",
+    "target": "example.test",
+    "primary_host": "api.example.test",
+    "client_company": "Example Holdings, Inc.",
+    "client_name": "example.test",
+    "assessed_by": "Security Assessment Team",
+    "assessment_type": "Black-Box Web Application",
+    "methodology": "OWASP WSTG + 13-Phase Framework",
+    "authorization": "Example Security Team (written authorization, 2026-08-18)",
+    "window_start": "2026-08-18",
+    "window_end": "2026-08-18",
+    "duration": "3 hours 40 minutes",
+    "issued": "2026-08-18 21:15 UTC",
+    "classification": "Confidential · For Authorized Recipients Only",
+    "summary_blurb": "Comprehensive authorized security assessment of the Example customer portal, covering authentication, authorization, session management, input validation, business logic, data protection, and API security across the in-scope origins. Methodology: OWASP WSTG combined with a structured 13-phase assessment framework.",
+    "solo_justification": ""
+  },
+  "scope": {
+    "scope_pattern": "estate — every host of example.com enumerated during recon is in scope under the gate record",
+    "in_scope": [
+      "api.example.com",
+      "app.example.com",
+      "www.example.com"
+    ],
+    "out_of_scope": [
+      "billing.thirdparty.com — SaaS vendor, not the client’s asset",
+      "The CDN edge fronting www — Cloudflare address space, not client-owned",
+      "Destructive testing, denial of service, load generation"
+    ],
+    "limitations": [
+      "SCOPE PATTERN: estate. Hosts discovered after the gate were tested under that pattern without a further approval round; each is listed in assets.",
+      "4 of 12 enumerated hosts were NOT TESTED: 2 resolved to the CDN edge (not client-owned), 1 was a stale DNS record with no listening service, 1 is a vendor SaaS CNAME. Named in the out-of-scope appendix.",
+      "No credentials supplied for the Manager role — vertical escalation above User is UNTESTED, not passed.",
+      "DEFAULTS APPLIED where the gate did not specify: account registration permitted (accounts prefixed poc_, disclosed in Appendix D); workflow completed with synthetic values; intensity held to ~2 requests/second with no load generation."
+    ]
+  },
+  "coverage": {
+    "phases_done": 12,
+    "phases_total": 12,
+    "endpoints_enumerated": 34,
+    "hosts_enumerated": 12,
+    "vrt_done": 11,
+    "vrt_total": 11,
+    "hosts_tested": 2,
+    "intel_entries": 31,
+    "validation_status": "PASSED",
+    "blocking_violations": 0,
+    "warning_violations": 0
+  },
+  "assets": [
+    {
+      "name": "api.example.test",
+      "kind": "hostname",
+      "note": "Primary API · Node.js + MongoDB · hosts the authentication surface (/api/auth/*) · 1 finding.",
+      "findings": 1,
+      "coverage": "100%"
+    },
+    {
+      "name": "app.example.test",
+      "kind": "hostname",
+      "note": "CloudFront SPA shell · S3 origin · static React bundle · clean — no upload surfaces, traversal blocked at the edge.",
+      "findings": 0,
+      "coverage": "100% (clean)"
+    },
+    {
+      "name": "nginx 1.24.0",
+      "kind": "tech",
+      "note": "Reverse proxy / TLS terminator · Server header disclosed · server_tokens should be disabled."
+    },
+    {
+      "name": "JWT (HS256, 2h)",
+      "kind": "tech",
+      "note": "Access tokens issued by /api/auth/login · signature and alg validation verified correct on protected routes."
+    }
+  ],
+  "phase_log": [
+    {
+      "phase": 1,
+      "name": "Scope Analysis & Attack Surface Discovery",
+      "status": "Completed",
+      "note": "2 hosts, 34 endpoints mapped across 7 surface layers"
+    },
+    {
+      "phase": 2,
+      "name": "Passive Reconnaissance",
+      "status": "Completed",
+      "note": "Cert SANs, DNS, well-known files, JS bundle references collected"
+    },
+    {
+      "phase": 3,
+      "name": "Active Reconnaissance & Enumeration",
+      "status": "Completed",
+      "note": "34 endpoints probed across all verbs; endpoint table built"
+    },
+    {
+      "phase": 4,
+      "name": "Technology Profiling",
+      "status": "Completed",
+      "note": "nginx 1.24.0 / Node.js / MongoDB; no reachable vulnerable component confirmed"
+    },
+    {
+      "phase": 5,
+      "name": "Authentication Testing",
+      "status": "Completed",
+      "note": "Missing-auth sweep across all 34 endpoints; 1 finding"
+    },
+    {
+      "phase": 6,
+      "name": "Session Management Testing",
+      "status": "Completed",
+      "note": "Rotation, revocation, JWT validation all behaved correctly"
+    },
+    {
+      "phase": 7,
+      "name": "Authorization & Access Control Testing",
+      "status": "Completed",
+      "note": "Two-account IDOR matrix executed on all object endpoints"
+    },
+    {
+      "phase": 8,
+      "name": "Input Validation Testing",
+      "status": "Completed",
+      "note": "Injection classes tested per stack; no execution achieved"
+    },
+    {
+      "phase": 9,
+      "name": "Business Logic Testing",
+      "status": "Completed",
+      "note": "State machine modelled; step-skipping and replay tested"
+    },
+    {
+      "phase": 10,
+      "name": "Data Protection Testing",
+      "status": "Completed",
+      "note": "TLS, storage, cache, error handling reviewed"
+    },
+    {
+      "phase": 11,
+      "name": "API Security Testing",
+      "status": "Completed",
+      "note": "BOLA/BFLA matrix, mass assignment, CORS, rate limiting"
+    },
+    {
+      "phase": 12,
+      "name": "Reporting & Validation",
+      "status": "Completed",
+      "note": "All candidates run through the Phase 13 gate; 1 promoted, 1 held as Potential"
+    }
+  ],
+  "executive_summary": {
+    "posture": "High",
+    "narrative": [
+      "The assessment identified one High-severity authentication defect on the primary API. The remainder of the tested surface behaved correctly, including session revocation, JWT validation, mass-assignment filtering, and cross-tenant isolation.",
+      "The single confirmed finding does not by itself yield account takeover, but it materially lowers the cost of a credential-stuffing campaign against the user base and should be remediated before the next release."
+    ],
+    "at_a_glance": [
+      {
+        "id": "HIGH-001",
+        "text": "The login endpoint discloses whether an email address is registered, enabling reliable account enumeration ahead of a credential-stuffing campaign."
+      }
+    ]
+  },
+  "risk_assessment": {
+    "tiers": [
+      {
+        "title": "Tier 1 — Trivial, No Prerequisites, Complete Compromise",
+        "items": [
+          "No Tier 1 findings were confirmed within the tested scope."
+        ]
+      },
+      {
+        "title": "Tier 2 — Trivial or Low-Cost, Partial Compromise",
+        "items": [
+          "HIGH-001 — unauthenticated, single request per candidate address, fully automatable; yields a validated account list but not access."
+        ]
+      },
+      {
+        "title": "Tier 3 — Configuration & Defence-in-Depth",
+        "items": [
+          "Server version banner disclosed on all responses (recorded as a hardening item, not a vulnerability)."
+        ]
+      }
+    ],
+    "business_context": "The portal holds customer contact data and billing history. Account enumeration converts an untargeted credential-stuffing attempt into a targeted one, raising both success rate and the reputational cost of a subsequent breach notification.",
+    "systemic_patterns": [
+      {
+        "title": "Pattern 1 — Error messages optimised for usability over security",
+        "detail": "Authentication responses distinguish 'no such account' from 'wrong password' to improve the user experience. The same pattern appears in the password-reset flow, which suggests a design convention rather than an isolated oversight."
+      }
+    ]
+  },
+  "attack_chains": [
+    {
+      "name": "Enumeration to Credential Stuffing",
+      "intro": "The confirmed enumeration defect combines with the absence of per-account rate limiting to lower the cost of a targeted credential-stuffing campaign.",
+      "validated": false,
+      "steps": [
+        {
+          "ref": "HIGH-001",
+          "label": "Enumerate valid accounts",
+          "endpoint": "POST /api/auth/login",
+          "detail": [
+            "No authentication required",
+            "Distinct response per account state",
+            "Fully automatable"
+          ],
+          "transition": "validated address list",
+          "detection": [
+            "Repeated 4xx from one source against sequential identifiers on this endpoint.",
+            "WAF/edge rule: unauthenticated POST to an auth-adjacent route at above-human rate."
+          ]
+        }
+      ],
+      "result": "Combined with weak per-account rate limiting, this could potentially lead to account compromise via credential stuffing",
+      "result_note": "END STATE NOT DEMONSTRATED — RATE-LIMIT BEHAVIOUR UNDER LOAD WAS NOT TESTED",
+      "footnote": "Only the enumeration primitive was validated. The stuffing stage was not executed; it is described as a potential outcome."
+    }
+  ],
+  "timeline": [
+    {
+      "time": "09:15",
+      "severity": "info",
+      "event": "Engagement start · scope and authorization confirmed"
+    },
+    {
+      "time": "09:48",
+      "severity": "info",
+      "event": "Recon complete · 34 endpoints mapped"
+    },
+    {
+      "time": "10:26",
+      "severity": "high",
+      "event": "HIGH · Account enumeration on login endpoint"
+    },
+    {
+      "time": "11:40",
+      "severity": "info",
+      "event": "Authorization matrix executed · no cross-account access"
+    },
+    {
+      "time": "12:55",
+      "severity": "info",
+      "event": "Verification gate run · 1 finding confirmed, 1 held as Potential"
+    }
+  ],
+  "findings": [
+    {
+      "id": "HIGH-001",
+      "title": "Account Enumeration via Distinct Login Error Responses",
+      "severity": "high",
+      "status": "Confirmed",
+      "exploit_banner": "⚡ Confirmed · 4/4 test identities correctly classified in a single request each",
+      "cvss": {
+        "score": 7.5,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+      },
+      "likelihood": "High",
+      "impact": "High",
+      "host": "api.example.test",
+      "endpoint": "POST /api/auth/login",
+      "param_location": "request_body",
+      "affected_scope": "All registered accounts. The sibling endpoint POST /api/auth/forgotPassword exhibits the same behaviour and shares the root cause.",
+      "cwe": "CWE-204 (Observable Response Discrepancy)",
+      "owasp_top10": "A07:2021 – Identification and Authentication Failures",
+      "wstg": "WSTG-IDNT-04",
+      "description": "The login endpoint returns materially different responses depending on whether the supplied email address corresponds to a registered account. An unauthenticated attacker can therefore determine, with a single request per address, whether any given email is registered on the platform — without needing a valid password.",
+      "technical_details": "The authentication handler performs the account lookup and the password comparison as two separate branches, returning a distinct message for each failure mode ('Account not found' versus 'Incorrect password') with different HTTP status codes (404 versus 401). The correct pattern is a single constant-time, constant-response failure path for all invalid credential combinations.",
+      "preconditions": "None. No authentication, no token, and no prior knowledge beyond a candidate email address.",
+      "steps_to_reproduce": [
+        "Send POST /api/auth/login with a known-registered email address and a deliberately wrong password.",
+        "Observe HTTP 401 with the body {\"error\":\"Incorrect password\"}.",
+        "Send the same request with an email address that is not registered.",
+        "Observe HTTP 404 with the body {\"error\":\"Account not found\"}.",
+        "The status code and message reliably distinguish registered from unregistered addresses."
+      ],
+      "poc": "// Registered address\nPOST /api/auth/login HTTP/1.1\nHost: api.example.test\nContent-Type: application/json\n\n{\"email\":\"poc_registered@example.test\",\"password\":\"WrongPassword123!\"}\n\n// Response:\nHTTP/1.1 401 Unauthorized\n{\"error\":\"Incorrect password\"}\n\n\n// Unregistered address\nPOST /api/auth/login HTTP/1.1\nHost: api.example.test\nContent-Type: application/json\n\n{\"email\":\"poc_unregistered_8f3a@example.test\",\"password\":\"WrongPassword123!\"}\n\n// Response:\nHTTP/1.1 404 Not Found\n{\"error\":\"Account not found\"}",
+      "evidence": "Tested with 2 known-registered addresses (both test accounts created for this engagement) and 2 addresses confirmed unregistered. All 4 were classified correctly on the first request. Median response times were 118 ms and 121 ms respectively, so the status/body difference — not timing — is the disclosure channel.",
+      "impact_bullets": [
+        "An attacker can validate an arbitrary email list against the platform's user base at one request per address.",
+        "Converts an untargeted credential-stuffing campaign into a targeted one, materially raising its success rate.",
+        "Confirms platform membership for individuals, which is itself sensitive where the service implies a commercial or financial relationship.",
+        "Supports targeted phishing that references the victim's genuine account with the platform."
+      ],
+      "attack_scenario": "An attacker obtains a breach corpus, filters it against this endpoint to isolate addresses registered on the platform, and then replays the corresponding leaked passwords only against those confirmed accounts — reducing request volume by orders of magnitude and evading volumetric rate-limit alerting.",
+      "risk_rationale": "Rated High rather than Medium: the endpoint is unauthenticated, requires no prerequisites, is trivially automatable, and the platform holds billing data, so membership disclosure carries confidentiality weight on its own. It is not Critical because it yields no access by itself — a second factor (a valid password) is still required.",
+      "remediation": [
+        "Return one constant response for every authentication failure, regardless of cause — identical HTTP status (401), identical body, and identical headers.",
+        "Perform a dummy password comparison when the account does not exist, so response timing does not become the replacement disclosure channel.",
+        "Apply the same constant-response pattern to POST /api/auth/forgotPassword and to the signup 'email already registered' path.",
+        "Add per-address and per-IP rate limiting on authentication endpoints (for example 5 attempts per address per 15 minutes) with alerting on distributed low-and-slow patterns."
+      ],
+      "defense_in_depth": [
+        "Emit an audit event on repeated failed authentication against distinct addresses from a single source, and alert on the pattern.",
+        "Offer and encourage MFA so that a valid credential pair alone is insufficient for access."
+      ],
+      "retest_criteria": "POST /api/auth/login returns HTTP 401 with a byte-identical body and header set for a registered address with a wrong password, an unregistered address, and a malformed address; median response times across the three cases are within 20 ms; and the same behaviour holds for /api/auth/forgotPassword.",
+      "chains_with": [],
+      "validation": {
+        "verdict": "CONFIRMED",
+        "reproductions": 3,
+        "fresh_session": true,
+        "deterministic": true,
+        "success_rate": "12/12 requests classified correctly",
+        "control_test": "Ran three input classes: registered address (401 'Incorrect password'), unregistered address (404 'Account not found'), and malformed address (400 'Invalid email format'). The registered/unregistered split is stable and independent of the password supplied. Reproduced from a clean client with no cookies and from a second network egress.",
+        "trust_boundary": "Unauthenticated internet caller → the platform's user-membership dataset.",
+        "fp_checks": [
+          "Not a WAF response — both replies carry the application's JSON error envelope and Server header",
+          "Not cached — cache-busting query parameter produced identical behaviour, and no Age or X-Cache header is present",
+          "Not a timing artefact — the disclosure is in the status code and body, confirmed with medians over 10 samples per class",
+          "Verified with 2 known-registered and 2 known-unregistered addresses rather than a single pair"
+        ],
+        "counter_argument": "This could be argued as intended UX — many products deliberately tell users their account does not exist. Refuted on two grounds: the platform holds billing data, so membership is itself sensitive; and the same distinction is present on the password-reset endpoint, where the standard mitigation (constant response) is well established and costs nothing in usability because the flow is email-mediated regardless.",
+        "evidence_file": "evidence/HIGH-001.md"
+      }
+    }
+  ],
+  "observations": [
+    {
+      "title": "Server version banner disclosed on all responses",
+      "severity": "info",
+      "verdict": "Informational",
+      "endpoint": "All responses from api.example.test",
+      "detail": "Responses include Server: nginx/1.24.0. No reachable vulnerable functionality was identified in this version as deployed, so this is recorded as a hardening item rather than a vulnerability. Disable server_tokens.",
+      "caveat": ""
+    },
+    {
+      "title": "Possible outbound request from the webhook URL field",
+      "severity": "info",
+      "verdict": "Potential",
+      "endpoint": "POST /api/settings/webhook",
+      "detail": "Supplying a collaborator URL produced a delayed response consistent with an outbound fetch, but no callback was received and no response content was reflected. Destination control could not be established from the attacker position available during this engagement.",
+      "caveat": "Potential issue identified; manual validation could not conclusively confirm exploitability."
+    }
+  ],
+  "positive_findings": [
+    {
+      "title": "Session invalidated server-side on logout",
+      "detail": "A JWT captured before logout returns 401 on every protected route afterwards, confirming server-side revocation rather than client-side token disposal alone."
+    },
+    {
+      "title": "JWT signature and algorithm validation enforced",
+      "detail": "alg:none, RS256→HS256 confusion, and single-byte signature mutation were all rejected with 401 on every protected route tested."
+    },
+    {
+      "title": "Mass-assignment filtering on user create and update",
+      "detail": "Eleven probes injecting role, isAdmin, verified, balance, and tenant_id were silently stripped; re-reading each object confirmed no field persisted."
+    },
+    {
+      "title": "Cross-account object access correctly denied",
+      "detail": "The two-account authorization matrix was executed across all object endpoints and every verb; each cross-account attempt returned 403 with no data disclosure."
+    },
+    {
+      "title": "TLS 1.3 with HSTS includeSubDomains",
+      "detail": "TLS 1.0 and 1.1 handshakes are rejected; HSTS is served with includeSubDomains and a one-year max-age."
+    }
+  ],
+  "functional_coverage": [
+    {
+      "function": "Registration",
+      "decision": "Not Vulnerable",
+      "note": "Mass assignment stripped; rate limiting present"
+    },
+    {
+      "function": "Login",
+      "decision": "Finding Identified",
+      "note": "HIGH-001 account enumeration"
+    },
+    {
+      "function": "Logout",
+      "decision": "Not Vulnerable",
+      "note": "Server-side revocation confirmed"
+    },
+    {
+      "function": "Password reset",
+      "decision": "Finding Identified",
+      "note": "Shares HIGH-001 root cause; covered in affected_scope"
+    },
+    {
+      "function": "Profile management",
+      "decision": "Not Vulnerable",
+      "note": "Ownership validated on read and write"
+    },
+    {
+      "function": "User management / admin panel",
+      "decision": "Requires Credentials",
+      "note": "No Admin role credentials supplied"
+    },
+    {
+      "function": "Search",
+      "decision": "Not Vulnerable",
+      "note": "Parameterised query; no injection or cross-tenant leakage"
+    },
+    {
+      "function": "File upload",
+      "decision": "Not Applicable",
+      "note": "No upload surface exists in the application"
+    },
+    {
+      "function": "Payments",
+      "decision": "Out of Scope",
+      "note": "Handled by billing.thirdparty.test"
+    },
+    {
+      "function": "API (REST)",
+      "decision": "Tested",
+      "note": "BOLA/BFLA matrix, mass assignment, CORS, rate limiting"
+    },
+    {
+      "function": "SSO / MFA",
+      "decision": "Not Applicable",
+      "note": "Neither is implemented on this deployment"
+    },
+    {
+      "function": "Notifications",
+      "decision": "Not Vulnerable",
+      "note": "No token or PII leakage in email content reviewed"
+    },
+    {
+      "function": "Network / infrastructure exposure",
+      "decision": "Out of Scope",
+      "note": "Target is CDN-fronted; the resolved IP belongs to the CDN, not the client. Origin not identified, so no port exposure was assessed. Replace with a real decision."
+    },
+    {
+      "function": "Horizontal access control (user-to-user)",
+      "decision": "Requires Credentials",
+      "note": "Record this row on every engagement - \"Tested\", \"Requires Credentials\" or \"Not Applicable\". Silence reads as checked-and-clean."
+    }
+  ],
+  "role_matrix": {
+    "roles": [
+      "Anonymous",
+      "User A",
+      "User B"
+    ],
+    "rows": [
+      {
+        "function": "View own profile",
+        "results": [
+          "401 Denied",
+          "200 Allowed",
+          "200 Allowed"
+        ]
+      },
+      {
+        "function": "View other user's profile",
+        "results": [
+          "401 Denied",
+          "403 Denied",
+          "403 Denied"
+        ]
+      },
+      {
+        "function": "Update other user's profile",
+        "results": [
+          "401 Denied",
+          "403 Denied",
+          "403 Denied"
+        ]
+      },
+      {
+        "function": "Delete other user's object",
+        "results": [
+          "401 Denied",
+          "403 Denied",
+          "403 Denied"
+        ]
+      },
+      {
+        "function": "Enumerate account existence",
+        "results": [
+          "ALLOWED — HIGH-001",
+          "ALLOWED — HIGH-001",
+          "ALLOWED — HIGH-001"
+        ]
+      }
+    ]
+  },
+  "remediation": {
+    "priorities": [
+      {
+        "level": "P1",
+        "window": "Within 7 days",
+        "items": [
+          "[HIGH-001] Return a single constant failure response for all authentication failures on /api/auth/login, including a dummy password comparison so timing does not replace the disclosure channel.",
+          "[HIGH-001] Apply the same constant-response pattern to /api/auth/forgotPassword and the signup duplicate-email path."
+        ]
+      },
+      {
+        "level": "P2",
+        "window": "Within 30 days",
+        "items": [
+          "Add per-address and per-IP rate limiting on all authentication endpoints, enforced at the edge rather than in-application.",
+          "Emit and alert on audit events for repeated failed authentication across distinct addresses from a single source."
+        ]
+      },
+      {
+        "level": "P3",
+        "window": "Within 90 days",
+        "items": [
+          "[Hardening] Disable nginx server_tokens and suppress build-version strings in production responses.",
+          "[Defence-in-depth] Offer MFA so that a valid credential pair alone is insufficient for access."
+        ]
+      }
+    ],
+    "quick_wins": [
+      {
+        "ref": "P1 #1",
+        "title": "Constant login failure response",
+        "effort": "1 handler, ~8 lines"
+      },
+      {
+        "ref": "P1 #2",
+        "title": "Same pattern on reset and signup",
+        "effort": "2 handlers, ~12 lines"
+      },
+      {
+        "ref": "P3 #1",
+        "title": "Disable server_tokens",
+        "effort": "nginx config, 1 line"
+      }
+    ],
+    "long_term": [
+      "Adopt a shared authentication-response helper so no future handler can reintroduce a discriminating error path.",
+      "Move rate limiting to the edge (Redis-backed) so it cannot be bypassed by reaching the origin directly."
+    ]
+  },
+  "disclosure": {
+    "intro": "No real customer accounts were modified during this engagement. Two test accounts were created to support the authorization matrix and must be removed from the production dataset.",
+    "modified_accounts": [],
+    "test_accounts": [
+      {
+        "group": "Authorization matrix",
+        "detail": "poc_usera_1755500000@example.test and poc_userb_1755500000@example.test"
+      },
+      {
+        "group": "Enumeration control",
+        "detail": "poc_registered@example.test (created), poc_unregistered_8f3a@example.test (never created — used as the negative control)"
+      }
+    ],
+    "artifacts_to_revoke": [
+      "Delete the three test accounts listed above from the production dataset.",
+      "Invalidate any JWTs issued to those accounts during the assessment window.",
+      "Review access logs for the assessment source IP and confirm no requests fall outside the documented window."
+    ],
+    "authorization_statement": "This security assessment was performed under explicit written authorization from the Example Security Team, dated 2026-08-18. The scope covered api.example.test and app.example.test. No real customer accounts were modified, no customer data was downloaded, no transactions were initiated, and no data was exfiltrated beyond the minimum needed to evidence the finding recorded in this report. All proof-of-concept activity used test accounts created for the engagement and disclosed in this appendix."
+  }
+}

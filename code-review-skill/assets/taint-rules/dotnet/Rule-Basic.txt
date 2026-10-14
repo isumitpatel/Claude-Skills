@@ -1,0 +1,1167 @@
+#Sink
+
+type = Basic
+category = XPATH
+parameters = {'color':1,'colors':{'XPATH':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XPath.XPathDocument : void .ctor(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : System.IO.DirectoryInfo CreateDirectory(System.String)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0]}
+Microsoft.AspNet.Identity.EntityFramework.IdentityDbContext`1 : void .ctor(System.String, bool)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+Microsoft.AspNet.Identity.EntityFramework.IdentityUser`4 : void set_UserName(System.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+Microsoft.AspNet.Identity.EntityFramework.IdentityUser`4 : void set_Email(System.String)
+
+type = Basic
+category = PASS
+parameters = {'color':1,'colors':{'PASS':null},'objectTracker':false,'parameterTrackers':[0]}
+Microsoft.AspNet.Identity.UserManager`2 : void set_PasswordValidator(Microsoft.AspNet.Identity.IIdentityValidator`1<System.String>)
+
+type = Basic
+category = PDF
+parameters = {'color':1,'colors':{'PDF':null},'objectTracker':false,'parameterTrackers':[0]}
+NReco.PdfGenerator.HtmlToPdfConverter : uint8[] GeneratePdf(System.String)
+
+type = Basic
+category = OUTPUT
+parameters = {'color':1,'colors':{'OUTPUT':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.TextWriter : void WriteLine(System.String)
+
+type = Basic
+category = OUTPUT
+parameters = {'color':1,'colors':{'OUTPUT':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.TextWriter : void Write(System.String)
+
+type = Basic
+category = XPATH
+parameters = {'color':1,'colors':{'XPATH':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XPath.XPathDocument : void .ctor(System.String)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Directory : System.IO.DirectoryInfo CreateDirectory(System.String)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0]}
+Microsoft.AspNet.Identity.EntityFramework.IdentityDbContext`1 : void .ctor(System.String, bool)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+Microsoft.AspNet.Identity.EntityFramework.IdentityUser`4 : void set_UserName(System.String)
+
+type = Basic
+category = MAIL
+parameters = {'color':1,'colors':{'MAIL':null},'objectTracker':false,'parameterTrackers':[0]}
+Microsoft.AspNet.Identity.EntityFramework.IdentityUser`4 : void set_Email(System.String)
+
+type = Basic
+category = PASS
+parameters = {'color':1,'colors':{'PASS':null},'objectTracker':false,'parameterTrackers':[0]}
+Microsoft.AspNet.Identity.UserManager`2 : void set_PasswordValidator(Microsoft.AspNet.Identity.IIdentityValidator`1<System.String>)
+
+type = Basic
+category = PDF
+parameters = {'color':1,'colors':{'PDF':null},'objectTracker':false,'parameterTrackers':[0]}
+NReco.PdfGenerator.HtmlToPdfConverter : uint8[] GeneratePdf(System.String)
+
+type = Basic
+category = OUTPUT
+parameters = {'color':1,'colors':{'OUTPUT':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.TextWriter : void WriteLine(System.String)
+
+type = Basic
+category = OUTPUT
+parameters = {'color':1,'colors':{'OUTPUT':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.TextWriter : void Write(System.String)
+
+type = Basic
+category = SQL
+parameters = {'color':1,'colors':{'SQL':null},'objectTracker':false,'parameterTrackers':[0]}
+OutSystems.HubEdition.RuntimePlatform.Db.OSList`1 : void Append(#!0)
+
+type = Basic
+category = FILE
+parameters = {'color':1,'colors':{'FILE':null},'objectTracker':false,'parameterTrackers':[0]}
+System.IO.DirectoryInfo : System.IO.FileSystemInfo[] GetFileSystemInfos(System.String)
+
+type = Basic
+category = NET
+parameters = {'color':1,'colors':{'NET':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Net.Dns : System.Net.IPHostEntry GetHostEntry(System.String)
+
+type = Basic
+category = XSS
+parameters = {'color':1,'colors':{'XSS':null},'objectTracker':false,'parameterTrackers':[0]}
+System.Web.Mvc.MvcHtmlString : System.Web.Mvc.MvcHtmlString Create(System.String)
+
+type = Basic
+category = SSS
+parameters = {'color':1,'colors':{'SSS':null},'objectTracker':false,'parameterTrackers':[0]}
+Newtonsoft.Json.JsonConvert : #!!0 DeserializeObject<#T>(System.String)
+
+#Transform
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Path : System.String GetFileNameWithoutExtension(System.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+System.DateTime : System.String ToString(System.IFormatProvider)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Environment : System.String get_NewLine()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+System.Reflection.ParameterInfo : System.String get_Name()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.DateTime : System.String ToString(System.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Text.Encoding : uint8[] GetBytes(System.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Type : System.String get_FullName()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Reflection.MemberInfo : System.String get_Name() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[0]}
+System.String SerializeObject(System.Object)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Exception get_InnerException()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Exception : System.String get_Message()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Diagnostics.EventLog : System.String get_Source()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Diagnostics.EventLog : System.String get_Log()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.DateTime : int32 get_Year()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Globalization.DateTimeFormatInfo : System.String GetAbbreviatedMonthName(int32)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.String GetAbbreviatedMonthName(int32)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.DateTime : int32 get_Month()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.IO.FileInfo : System.String get_DirectoryName() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+System.Xml.XmlNode : System.String get_Value() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlAttributeCollection : System.Xml.XmlAttribute get_ItemOf(System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+EncryptionDLL.Encryption : System.String Decrypt(System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[1]}
+System.Configuration.ConnectionStringSettings get_Item(System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+System.Collections.Specialized.NameValueCollection get_AppSettings()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Net.Mail.MailAddress : void .ctor(System.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Text.RegularExpressions.Regex : System.String[] Split(System.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.IO.Path : System.String GetFileNameWithoutExtension(System.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+System.DateTime : System.String ToString(System.IFormatProvider)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Environment : System.String get_NewLine()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+System.Reflection.ParameterInfo : System.String get_Name()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.DateTime : System.String ToString(System.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Text.Encoding : uint8[] GetBytes(System.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Type : System.String get_FullName()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Reflection.MemberInfo : System.String get_Name() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[0]}
+System.String SerializeObject(System.Object)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Exception get_InnerException()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Exception : System.String get_Message()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Diagnostics.EventLog : System.String get_Source()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Diagnostics.EventLog : System.String get_Log()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.DateTime : int32 get_Year()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Globalization.DateTimeFormatInfo : System.String GetAbbreviatedMonthName(int32)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.String GetAbbreviatedMonthName(int32)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.DateTime : int32 get_Month()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.IO.FileInfo : System.String get_DirectoryName() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+System.Xml.XmlNode : System.String get_Value() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlAttributeCollection : System.Xml.XmlAttribute get_ItemOf(System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+EncryptionDLL.Encryption : System.String Decrypt(System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Configuration.ConnectionStringSettings get_Item(System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Collections.Specialized.NameValueCollection get_AppSettings()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+Entities.Common.ConfigModelFileImport : System.String get_FilePath() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.IO.FileSystemInfo : System.String get_FullName() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+Entities.Common.ConfigModel : System.String get_StubPath() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.IO.FileSystemInfo : System.String get_Name() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Configuration.ConfigurationManager : System.Object GetSection(System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Data.SqlTypes.SqlString : System.String get_Value() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.IO.DirectoryInfo : System.IO.FileInfo[] GetFiles(System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+Static System.IO.Directory : System.String GetCurrentDirectory() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Configuration.ConnectionStringSettings : System.String get_ConnectionString()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Data.DataColumn : System.String get_ColumnName()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Data.Common.DbParameter : System.String get_ParameterName()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Data.Common.DbParameter : System.Object get_Value()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.String ReadAllText(System.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.IO.StringWriter : void .ctor()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.IO.Directory : System.String GetCurrentDirectory() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+Raqmiyat.Infrastructure.Utils.EncryptDecrypt : System.String Decrypt(System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Data.SqlTypes.SqlString : System.String get_Value()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Security.Cryptography.HashAlgorithm : uint8[] ComputeHash(uint8[]) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[0,1]}
+System.Xml.XPath.XPathNavigator : System.Object Evaluate(System.String, System.Xml.IXmlNamespaceResolver) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Text.RegularExpressions.Capture : System.String get_Value() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.ComponentModel.TypeConverter : System.Object ConvertFromString(System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Web.Script.Serialization.JavaScriptSerializer : #!!0 Deserialize<System.Object>(System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Xml.XPath.XPathItem : System.String get_Value() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0.1]}
+System.Xml.XPath.XPathNavigator : System.String GetAttribute(System.String, System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Xml.XPath.XPathItem : System.String get_Value() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.ComponentModel.TypeConverter : System.Object ConvertFromString(System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+System.Xml.XPath.XPathNavigator : System.String GetAttribute(System.String, System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Web.Configuration.WebConfigurationManager : System.Collections.Specialized.NameValueCollection get_AppSettings() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+System.Text.RegularExpressions.Regex : System.String Replace(System.String, System.String, System.Text.RegularExpressions.MatchEvaluator) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Web.HttpRuntime : System.String get_AppDomainAppPath() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Windows.Forms.Application : System.String get_StartupPath() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1,2]}
+System.Text.RegularExpressions.Regex : System.String Replace(System.String, System.String, System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+Static System.IO.Directory : System.String[] GetFiles(System.String, System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.IO.Path : System.String GetTempFileName() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+System.IO.Directory : System.String[] GetFiles(System.String, System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Windows.Forms.FolderBrowserDialog : System.String get_SelectedPath() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Web.Routing.RouteValueDictionary : System.Object get_Item(System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+PCM.BaseDAL : System.String executeScalar(System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.IO.Path : System.String GetTempPath() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Globalization.CultureInfo : System.String get_Name() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.DirectoryServices.PropertyCollection : System.DirectoryServices.PropertyValueCollection get_Item(System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Web.Security.MembershipUser : System.String get_UserName() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Environment : System.String get_MachineName() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+Sybase.Data.AseClient.AseConnection : System.String get_DriverVersion() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+System.Web.HttpContext : System.Object GetGlobalResourceObject(System.String, System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Text.Encoding : System.Text.Encoding get_UTF8() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Net.Mail.MailAddress : void .ctor(System.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+System.Text.RegularExpressions.Regex : bool IsMatch(System.String, System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Net.Mail.MailMessage : void .ctor() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[2]}
+WebApp.RateCalcService.IRateCalc : System.String CalcLoadPoolOnline(int32, char, System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Globalization.TextInfo : System.String get_ListSeparator() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Text.RegularExpressions.Regex : System.String Replace(System.String, System.Text.RegularExpressions.MatchEvaluator) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.IO.StreamReader OpenText(System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+System.Text.RegularExpressions.Regex : System.String Replace(System.String, System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Xml.XPath.XPathDocument : System.Xml.XPath.XPathNavigator CreateNavigator() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Xml.XmlNode : System.Xml.XPath.XPathNavigator CreateNavigator() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Web.Security.ValidatePasswordEventArgs : System.String get_Password() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Web.Security.MembershipProvider : System.String get_PasswordStrengthRegularExpression() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Uri : System.String get_PathAndQuery() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Web.UI.WebControls.ParameterCollection : System.Collections.Specialized.IOrderedDictionary GetValues(System.Web.HttpContext, System.Web.UI.Control) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Web.UI.WebControls.TreeNode : System.String get_NavigateUrl() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Reflection.Assembly : System.IO.Stream GetManifestResourceStream(System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Web.UI.LiteralControl : System.String get_Text() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Web.SiteMapNode : System.String get_Item(System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Text.RegularExpressions.MatchEvaluator : void .ctor(System.Object, int) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Data.Common.DbCommand : System.Object ExecuteScalar() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Collections.DictionaryEntry : System.Object get_Key() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Configuration.ConnectionStringSettingsCollection : System.Configuration.ConnectionStringSettings get_Item(System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+ETHIX_PCD_Admin.DbContext.IContext : System.Object GetValue(System.String, System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Data.Common.DbProviderFactory : System.Data.Common.DbConnection CreateConnection() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Data.Common.DbConnection : System.Data.Common.DbCommand CreateCommand() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Data.Common.DbDataReader : System.Object get_Item(System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Data.DataRow : System.Object get_Item(int32) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Data.DataRow : System.Object get_Item(System.Data.DataColumn) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Xml.XPath.XPathNavigator : System.String get_OuterXml() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+System.Text.RegularExpressions.Regex : System.String[] Split(System.String, System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Uri : System.String get_AbsoluteUri() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.IO.FileStream OpenRead(System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Collections.Specialized.NameObjectCollectionBase/KeysCollection : System.Collections.IEnumerator GetEnumerator() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Text.RegularExpressions.Regex : System.String Replace(System.String, System.String, System.String, System.Text.RegularExpressions.RegexOptions) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Globalization.NumberFormatInfo : System.String get_CurrencyDecimalSeparator() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Globalization.NumberFormatInfo : System.String get_NegativeSign() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Globalization.NumberFormatInfo : System.String get_NumberDecimalSeparator() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Decimal : System.Decimal Parse(System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Collections.Hashtable : System.Collections.ICollection get_Keys() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Data.IDataRecord : System.Object get_Item(System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Exception : System.Type GetType() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Data.Common.DbDataReader : System.Object GetValue(int32) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Web.UI.WebControls.ListControl : System.String get_SelectedValue() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Web.HttpResponse : System.IO.Stream get_OutputStream() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.IO.File : System.IO.StreamWriter CreateText(System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Xml.XPath.XPathNavigator : System.String get_LocalName() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Net.Dns : System.String GetHostName() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Xml.XPath.XPathNodeIterator : System.Xml.XPath.XPathNavigator get_Current() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XPath.XPathNavigator : System.Xml.XPath.XPathNavigator SelectSingleNode(System.String, System.Xml.IXmlNamespaceResolver) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Principal.IIdentity : System.String get_Name() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Web.SessionState.HttpSessionState : System.String get_SessionID() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Web.SessionState.HttpSessionState : System.Object get_Item(System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Data.OleDb.OleDbConnectionStringBuilder : void .ctor() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Web.UI.WebControls.TableCellCollection : System.Web.UI.WebControls.TableCell get_Item(int32) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Math : System.Decimal Round(System.Decimal, int32) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Decimal : void .ctor(int32) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Decimal : System.String ToString() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Web.Security.Roles : System.String[] GetRolesForUser(System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+ETHIX_PCD_Admin.DbContext.IContext : System.Object Execute(System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Xml.XPath.XPathNavigator : System.String get_InnerXml()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+Microsoft.AspNet.SignalR.Hubs.HubCallerContext : System.String get_ConnectionId()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.DateTime : System.DateTime get_Now()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.DirectoryServices.PropertyValueCollection : System.Object get_Value()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.DateTime : System.DateTime get_Today()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Decimal : System.String ToString(System.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Web.UI.WebControls.TableCell : System.String get_Text()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Data.Common.DbDataReader : int16 GetInt16(int32)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Data.IDataRecord : System.String GetString(int32)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Data.Common.DbConnection : System.String get_ConnectionString()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Security.Cryptography.DeriveBytes : uint8[] GetBytes(int32) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Web.Security.Membership : System.String GeneratePassword(int32, int32) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Collections.Generic.SortedDictionary`2<System.String, System.String> : #!1 get_Item(#!0) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1]}
+System.Text.RegularExpressions.Regex : System.String Replace(System.String, System.String, System.Text.RegularExpressions.MatchEvaluator, System.Text.RegularExpressions.RegexOptions) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Data.DataTable : void .ctor() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Func`3<System.Runtime.CompilerServices.CallSite, System.Object, System.Object> : #!2 Invoke(#!0, #!1) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Data.Common.DbDataReader : System.Object get_Item(int32) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+PCM.BaseDAL : System.Data.DataTable getDataTable(System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+char : char Parse(System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Text.RegularExpressions.Regex : System.String Escape(System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Data.IDataRecord : System.Object get_Item(int32) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Collections.Generic.SortedDictionary`2<System.String, System.String> : #!1 get_Item(#!0) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Collections.Generic.SortedDictionary`2<ETHIX_PCD_Admin.Security.MembershipProviderSqlStatement, System.String> : #!1 get_Item(#!0) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Collections.Generic.SortedDictionary`2<ETHIX_PCD_Admin.Security.RoleProviderSqlStatement, System.String> : #!1 get_Item(#!0) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Linq.Enumerable : #!!0 FirstOrDefault<System.String>(System.Collections.Generic.IEnumerable`1<#!!0>) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Nullable`1<System.Decimal> : #!0 get_Value() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Nullable`1<int16> : #!0 get_Value() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Nullable`1<int32> : #!0 get_Value() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Func`3<System.Runtime.CompilerServices.CallSite, System.Object, int32> : #!2 Invoke(#!0, #!1) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XmlNamespaceManager : void .ctor(System.Xml.XmlNameTable)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Xml.XPath.XPathNavigator : System.Xml.XmlNameTable get_NameTable()
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Xml.XPath.XPathNavigator : System.Object Evaluate(System.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0,1,2]}
+System.Data.DataTable CheckFileBeforImport(System.String, System.String, System.String)
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Exception : System.Exception get_InnerException() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Data.Entity.Core.Objects.ObjectParameter : System.Object get_Value() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Text.RegularExpressions.GroupCollection : System.Text.RegularExpressions.Group get_Item(int32) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Net.IPHostEntry : System.Net.IPAddress[] get_AddressList() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Net.Http.HttpRequestMessage : System.Uri get_RequestUri() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+System.Reflection.PropertyInfo : System.Object GetValue(System.Object, System.Object[]) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Web.HttpRequestBase : System.String get_UserAgent() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Uri : System.String get_OriginalString() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Web.HttpRequestBase : System.Collections.Specialized.NameValueCollection get_ServerVariables() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Data.DataTable : System.Globalization.CultureInfo get_Locale() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Data.DataSet : System.Globalization.CultureInfo get_Locale() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Web.Mvc.ModelError : System.String get_ErrorMessage() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Web.Mvc.SelectListItem : System.String get_Value() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':true,'parameterTrackers':[]}
+System.Reflection.PropertyInfo : System.Object GetValue(System.Object) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Web.HttpRequestBase : System.Collections.Specialized.NameValueCollection get_QueryString() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Data.Entity.Core.Objects.ObjectParameter : System.Object get_Value() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Type : System.Reflection.PropertyInfo GetProperty(System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Web.HttpSessionStateBase : System.Object get_Item(System.String) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+System.Web.Services.Protocols.WebClientProtocol : System.String get_Url() 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[0]}
+System.Runtime.Serialization.SerializationInfo : System.Object GetValue(System.String, System.Type) 
+
+type = Basic
+category = FX
+parameters = {'color':null,'objectTracker':false,'parameterTrackers':[]}
+Newtonsoft.Json.JsonConvert : System.String SerializeObject(System.Object)
+
+#Indirect
+
+#Source
+
+type = Basic
+category = REQUEST
+parameters = {'color':null,'objectMarker':false,'parameterMarkers':[]}
+System.Web.Http.Controllers.ReflectedHttpParameterDescriptor : System.Reflection.ParameterInfo get_ParameterInfo()
+
+type = Basic
+category = INPUT
+parameters = {'color':null,'objectMarker':false,'parameterMarkers':[0]}
+System.Object get_Item(System.String)
