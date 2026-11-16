@@ -1409,3 +1409,1211 @@ did not gate. Slightly lengthens Stage B. No downside on small targets (map is s
   Crit/High as BLOCKING — a Critical without independent reproduction is the exact failure
   the verification gate exists to prevent.
 **Status:** MERGED 2026-10-10 — validate_findings.py: BLOCKING when any Critical/High lacks validation.independent_reproduction; solo detector WARNING merged via AUDIT-20260929-6.
+
+---
+
+## [AUDIT-20261016-1] attack_chains[].steps[].ref fields are not validated against finding IDs — a post-adversary renumbering shipped 10+ wrong cross-references in the kill chain section
+
+**Severity:** Critical
+  (caused wrong cross-references in a client-facing report section: the kill chain shows
+  chain steps labelled "SQLi on corpId" pointing at MEDIUM-001, which is actually the CORS
+  finding. A client engineer following the chain will read the wrong finding. This is the
+  same class as AUDIT-20260821-1 — a renumber left dangling references — but in a section
+  that check does not cover.)
+**Source:** FABeAccess CCD Portal VAPT — discovered during auditor walk of attack_chains refs.
+**Gap:** `validate_findings.py`'s existing referential-integrity check (AUDIT-20260821-1,
+  merged) covers `executive_summary`, `timeline`, `risk_assessment`, `remediation`, and
+  `functional_coverage`. It does NOT cover `attack_chains[].steps[].ref`. So after the
+  adversary downgraded 3 Criticals to High and 2 Highs to Medium — requiring a full ID
+  renumber — the attack_chains refs were not updated and no validator caught it.
+**Evidence:** Grep of `attack_chains[].steps[].ref` in findings.json shows 10+ wrong refs:
+  - Chain "Supply Chain": ref "HIGH-006" labelled "page-source.com" — HIGH-006 is GCIFID, should be HIGH-003
+  - Chain "Supply Chain": ref "MEDIUM-002" labelled "Static nonce" — MEDIUM-002 is Next.js CVEs, should be HIGH-002
+  - Chain "SQLi to Database": ref "MEDIUM-001" labelled "Boolean-blind SQLi" — MEDIUM-001 is CORS, should be HIGH-001
+  - Chain "CORS + JWT": ref "MEDIUM-002" labelled "Static nonce XSS" — should be HIGH-002
+  - Chain "Info Disclosure": ref "MEDIUM-001" labelled "SQLi on corpId" — should be HIGH-001
+  - Chain "CVE Auth Bypass": ref "MEDIUM-001" labelled "Patched BOLA" — should be HIGH-004/005
+  - Chain "Dual Supply-Chain": ref "HIGH-006" labelled "page-source.com" — should be HIGH-003
+  - Chain "Dual Supply-Chain": ref "LOW-006" labelled "AppDynamics RUM" — LOW-006 is Azure AD App ID leak
+  - Chain "Network Proximity": ref "MEDIUM-001" labelled "SQLi" — should be HIGH-001
+  These wrong refs render the report's kill chain section factually incorrect.
+**Proposed change:** `scripts/validate_findings.py` — extend the existing `check_references`
+  function to also scan `attack_chains[].steps[].ref` for every entry. Any ref that does not
+  match a finding ID in `findings[]` is a BLOCKING error (same severity as phantom refs in
+  executive_summary). Additionally: when the adversary or any review causes an ID renumber,
+  add to the correction sweep checklist (validation-protocol.md#correction-sweep) an explicit
+  line: "attack_chains[].steps[].ref — every chain step must point to a finding that still
+  exists under that ID."
+**Risk of this change:** Minimal. The existing check_references infrastructure handles this
+  pattern; extending it to attack_chains is ~10 lines. On engagements with no chains, the
+  check is a no-op. Could false-positive if a chain intentionally references an observation
+  or intel item by a non-finding ID — but the current schema defines `ref` as a finding ID,
+  so this would itself be a schema error.
+**Status:** MERGED — implemented in validate_findings.py: attack_chains steps[].ref validated against finding_ids (BLOCKING error on mismatch)
+
+---
+
+## [AUDIT-20261016-2] PoC auto-generation produces syntactically invalid commands — 8 of 24 findings have non-reproducible PoC fields in the client report
+
+**Severity:** High
+  (a client engineer attempting to reproduce 8 findings from the report will encounter
+  malformed URLs that cannot be executed. This undermines the report's core value proposition:
+  independent reproducibility.)
+**Source:** FABeAccess CCD Portal VAPT — discovered during auditor report-quality check.
+**Gap:** When a finding scaffold is populated hastily (or by template expansion), the `poc`
+  field sometimes receives a concatenation of the host URL and the endpoint/description
+  without a space or proper path separator. The skill's finding scaffold shows `poc` as a
+  required field with a minimum of 40 characters, but `validate_findings.py` only checks
+  length and presence — not whether the content is a syntactically valid command or request.
+**Evidence:** 8 findings have malformed PoC fields where the hostname is concatenated directly
+  with the HTTP method or a description string:
+  - HIGH-005: `curl -sk https://fabeaccess-cert.bankfab.comGET /rcdorch/routings`
+  - MEDIUM-003: `curl -sk https://fabeaccess-cert.bankfab.comALL state-changing endpoints`
+  - MEDIUM-005: `curl -sk https://fabeaccess-cert.bankfab.comSession management`
+  - MEDIUM-008: `curl -sk https://gcnweb-cert.bankfab.comALL pages`
+  - LOW-002: `curl -sk https://fabeaccess-cert.bankfab.comGET /api/health`
+  - LOW-003: `curl -sk https://gcnweb-cert.bankfab.comALL responses`
+  - LOW-005: `curl -sk https://gcnweb-cert.bankfab.comALL pages`
+  - LOW-009: `curl -sk https://fabeaccess-cert.bankfab.comGET /`
+  None of these are executable as written.
+**Proposed change:** `scripts/validate_findings.py` — add a WARNING check on `poc` fields:
+  if the field starts with `curl` or contains `https://`, validate that every URL in the
+  string is syntactically valid (scheme://host/path, no letters directly abutting the
+  hostname without a `/`). Pattern: flag any match of
+  `https?://[a-zA-Z0-9.-]+\.(com|net|org|io|[a-z]{2})[A-Z]` (hostname immediately followed
+  by an uppercase letter, which is never a valid URL). Text: "HIGH-005 poc contains a
+  malformed URL (hostname concatenated with method/text) — not reproducible as written."
+  Also add to `SKILL.md` finding scaffold comment on `poc`: "must be a command or
+  request that executes as-is — if it contains a URL, the URL must be syntactically valid."
+**Risk of this change:** The regex heuristic may false-positive on intentionally odd URLs
+  (e.g., a host whose path starts with a capital letter like `/Login`). Keep as WARNING.
+  On well-formed PoC fields, the check is silent. Adds ~15 lines.
+**Status:** MERGED — implemented in validate_findings.py check_finding(): WARNING when poc contains hostname-concatenated-with-uppercase pattern
+
+---
+
+## [AUDIT-20261016-3] Adversary correction sweep was incomplete — "404 to 401" fix applied in some fields but not all, contradicting the verifier's own evidence in the same report
+
+**Severity:** High
+  (the report simultaneously says an endpoint "now returns 401 (auth added)" in one field
+  and "Endpoint now 404" in another field of the same finding. A client reading both will
+  not know which is true. This is the exact class that PROPOSAL 2026-09-17-C was merged to
+  prevent — a withdrawn or corrected claim surviving in narrative fields the sweep missed.)
+**Source:** FABeAccess CCD Portal VAPT — adversary OPEN ISSUE flagged "CRIT-001 + HIGH-002
+  factual error: findings say 'now 404' but VERIFY-CRIT001-run1.http and
+  VERIFY-HIGH002-run1.http both show 401." Correction was partially applied.
+**Gap:** The adversary's correction sweep instruction (PROPOSAL 2026-09-17-C, merged as
+  validation-protocol.md#correction-sweep) lists the fields to sweep. But the operator
+  corrected `affected_scope` on HIGH-001 to "401" while leaving `counter_argument` on the
+  same finding as "Endpoint now 404". HIGH-004's `affected_scope` and `description` still
+  say "now 404" when the verifier evidence file (VERIFY-HIGH001-run1.http per pre-renumber
+  naming) shows 401. HIGH-005's `affected_scope` says "Now 404" vs verifier 401.
+  The merged correction-sweep rule exists; it was not followed, and no tool enforces it.
+**Evidence:**
+  - HIGH-001 `counter_argument`: "Endpoint now 404 but underlying query vulnerability
+    likely persists." — verifier evidence: 401, not 404.
+  - HIGH-004 `affected_scope`: "Corporate directory data. Now 404." — adversary VERDICTS:
+    "endpoint returns 401 (auth added)".
+  - HIGH-005 `affected_scope`: "UAE bank routing database. Now 404." — adversary VERDICTS:
+    "endpoint returns 401 (auth added)".
+  - HIGH-006 says 404 — this one IS correct per verifier (HIGH-003 original, endpoint removed).
+**Proposed change:** `scripts/validate_findings.py` — when STATE.md VERDICTS exist and
+  contain a factual correction (pattern: "findings say X but evidence shows Y"), scan the
+  corresponding finding in findings.json for the OLD value. If found, emit a BLOCKING error:
+  "HIGH-001 counter_argument still says '404' but VERDICTS corrected this to '401' — the
+  correction sweep is incomplete." This is mechanically detectable because the adversary
+  records both the wrong value and the right one.
+  Alternatively (lighter): add to validation-protocol.md#correction-sweep an explicit
+  checklist step: "After applying each adversary correction, grep the ENTIRE finding object
+  for the old value. Every hit is a field the sweep missed."
+**Risk of this change:** The validator parsing STATE.md VERDICTS for factual corrections is
+  heuristic and fragile (free-text parsing). The lighter alternative (a checklist line) is
+  more robust but depends on the operator following it — which is exactly what failed here.
+  Take the lighter option and accept that some will still be missed; the auditor catches the
+  rest.
+**Status:** PROPOSED
+
+---
+
+## [AUDIT-20261016-4] COVERAGE CHALLENGE has no fallback when vapt-lead is absent — D3 gate item 7 was structurally impossible on this engagement
+
+**Severity:** Medium
+  (the COVERAGE CHALLENGE is a D3 exit gate requirement: "the lead must ask the operator to
+  name three things about this target that were NOT tested." On this engagement no vapt-lead
+  was dispatched. The challenge was recorded as "awaiting vapt-lead at pre-report checkpoint"
+  and never completed. This means the single most human-judgment-dependent quality control
+  in the whole methodology — the one that catches silent omissions no other control can — was
+  skipped because the agent that owns it did not exist.)
+**Source:** FABeAccess CCD Portal VAPT — STATE.md COVERAGE CHALLENGE section reads
+  "(awaiting vapt-lead at pre-report checkpoint)".
+**Gap:** The skill assigns the coverage challenge exclusively to vapt-lead (step 23c item 7
+  and the checkpoint cognition section). When the team is stood up incompletely — vapt-lead
+  missing but vapt-verifier, vapt-adversary and vapt-chain-researcher present — no other
+  agent inherits the challenge. The D3 gate has 7 items; items 1-6 are quantitative and can
+  be checked by any agent or the operator; item 7 is qualitative and requires someone to
+  play devil's advocate. On a no-lead engagement, items 1-6 can pass and item 7 silently
+  does not happen.
+**Evidence:** STATE.md shows 6 agents ran (vapt-recon, operator, vapt-verifier, vapt-adversary,
+  vapt-chain-researcher, plus the operator). No vapt-lead AGENT LOG block exists. COVERAGE
+  CHALLENGE is the only section that is explicitly "awaiting" an agent — every other section
+  was completed by the agents that did run.
+**Proposed change:** `SKILL.md` step 23c item 7 — add a fallback: "If vapt-lead was not
+  dispatched, the operator MUST run the coverage challenge themselves before the D3 gate
+  closes. Record 'Coverage challenge run by operator (no lead dispatched)' and the three
+  named untested surfaces. The challenge is the gate item, not the agent — if the agent is
+  absent, the gate still applies." Also in `scripts/validate_findings.py`: if STATE.md
+  COVERAGE CHALLENGE section is empty or contains "awaiting", warn: "Coverage challenge
+  not completed — D3 gate item 7 is open."
+**Risk of this change:** The operator self-challenging is weaker than a lead challenging
+  the operator (the lead exists because self-review is unreliable). But a self-challenge
+  that names three untested surfaces is strictly better than no challenge at all. The
+  validator parsing STATE.md for a specific section is heuristic — keep as WARNING.
+**Status:** MERGED — implemented in SKILL.md D3 gate item 7 (COVERAGE CHALLENGE fallback for solo engagements)
+
+---
+
+## [AUDIT-20261016-5] TESTING LEDGER had 10 rows for a 50-endpoint engagement — the D3 exit gate's parameter-coverage check was structurally impossible
+
+**Severity:** Medium
+  (the testing ledger is "the ONLY artifact that tracks work attempted vs work completed" per
+  the skill. With 10 rows for ~50 endpoints across 16 mandatory vulnerability classes, the
+  claimed "85% coverage (unauthenticated)" in assets and "10 of 12 phases completed" in
+  coverage is unverifiable. The D3 exit gate's question 1 — "parameter coverage >= 80%?" —
+  cannot be answered because the denominator (parameters available) and the numerator
+  (parameters tested from the ledger) are both absent from the record.)
+**Source:** FABeAccess CCD Portal VAPT — STATE.md TESTING LEDGER has exactly 10 rows.
+  endpoints-inventory.md lists ~50 endpoints across 8 microservices.
+**Gap:** The skill mandates "a tester MUST append a row for every (endpoint x class) it
+  tested, including negatives" (engagement-state.md). This was not done — only findings and
+  a few key tests were logged, not negatives. The result: everything that was tested and
+  found clean is invisible. The skill also says "a claimed coverage number with no ledger
+  entries behind it is treated as zero" — by that standard, this engagement's tested
+  coverage outside the 10 recorded rows is zero.
+  The root cause is that the ledger was created during the mid-engagement restructure (AGENT
+  LOG 10:00 "Created testing ledger from existing work") by backfilling FROM findings, not
+  forward-logging DURING testing. By the time the restructure happened, testing was already
+  15-20% complete per the operator's own estimate, and retroactive ledger population never
+  catches the negatives.
+**Evidence:**
+  - STATE.md TESTING LEDGER: 10 rows, all CANDIDATE (finding-grade results only, no
+    "Not Vuln" rows).
+  - intel/endpoints-inventory.md: ~50 endpoints, ~35 unauthenticated or partially accessible.
+  - 10 rows / (35 endpoints x ~5 applicable classes) = ~6% ledger coverage.
+  - evidence/ contains 37 .http files showing tests that have NO ledger row (e.g.,
+    SQLI-01/02/03 for LOV entityType, SSRF-01, RESET-01/02, A5-omniapprovals — all tested,
+    none in the ledger).
+**Proposed change:** Two changes:
+  1. `SKILL.md` execution loop — add: "The TESTING LEDGER is populated DURING testing, not
+     after. A mid-engagement restructure that backfills from findings will capture positives
+     and miss every negative, which is exactly the coverage the ledger exists to prove."
+  2. `scripts/validate_findings.py` (with `--engagement-dir`) — advisory: if STATE.md
+     TESTING LEDGER row count < (coverage.endpoints_enumerated x 3), warn: "Testing ledger
+     has N rows for M enumerated endpoints — ledger may be incomplete." The multiplier 3 is
+     conservative (not all 16 classes apply to every endpoint) but catches gross
+     under-population like 10 rows for 50 endpoints.
+**Risk of this change:** The validator parsing STATE.md is heuristic. The multiplier is
+  arbitrary and will false-positive on targets with few applicable classes (e.g., a static
+  site with 20 endpoints but only header/config classes applicable). Keep as WARNING. The
+  execution-loop wording is low-risk guidance.
+**Status:** MERGED — implemented in validate_findings.py check_process_artifacts() GAP 2 (testing ledger completeness: ERROR when rows < 30% of endpoints_enumerated)
+
+---
+
+## [AUDIT-20261016-6] browser.py never used on a Next.js SPA — no DOM XSS testing, no runtime endpoint observation, no SPA crawl performed
+
+**Severity:** Medium
+  (the target is a Next.js SPA on both hosts — the exact class of application where browser.py's
+  runtime observation is most valuable and where DOM-based XSS is most likely. MEDIUM-008
+  documents User-Agent reflection in a meta tag and __NEXT_DATA__ — a potential DOM XSS vector
+  that was never tested for execution because browser.py domxss was never run. The skill
+  mandates "browser.py domxss against every sink that reflects URL/query/postMessage data into
+  the DOM" (step 18e). Additionally, step 6a mandates "RUN the app and observe the requests it
+  actually makes" — but no runtime crawl was performed, so the endpoint inventory was built
+  entirely from static extraction and manual curl exploration.)
+**Source:** FABeAccess CCD Portal VAPT — glob of evidence/ shows no browser.py outputs
+  (no .dom.html files, no .png screenshots, no browser-*.json verdict files). grep of
+  STATE.md for "browser.py" returns zero matches.
+**Gap:** The skill mandates browser.py for DOM XSS testing (step 18e), SPA runtime observation
+  (step 6a), and clickjacking testing (implicit via references/browser-testing.md). None of
+  these were performed. The engagement instead relied entirely on curl-based testing, which
+  by definition cannot detect DOM-based XSS (curl does not execute JavaScript) and cannot
+  observe the runtime requests a Next.js SPA makes after hydration.
+  This is not a new gap in the skill text — steps 6a and 18e are clear. It is an execution
+  gap that no validator currently catches.
+**Evidence:**
+  - evidence/ directory: 67 files, zero browser.py outputs (no .dom.html, .png, or
+    browser-*.json files).
+  - MEDIUM-008 (User-Agent reflection): verdict "Confirmed" with encoding bypass not
+    demonstrated — browser.py domxss would have produced a definitive EXECUTED/REFLECTED-ONLY
+    verdict.
+  - endpoints-inventory.md: built from JS bundle extraction + manual curl. Step 6a's gate
+    says "the endpoint table is built primarily from observed runtime traffic" — this was not
+    met.
+  - functional_coverage: no "DOM XSS" row exists.
+**Proposed change:** `scripts/validate_findings.py` — advisory: if any `assets[].note`
+  contains "Next.js" or "SPA" or "React" or "Angular" or "Vue" AND evidence/ contains zero
+  files matching `*.dom.html` or `*domxss*` or `browser-*`, warn: "SPA detected but no
+  browser.py evidence found — DOM XSS testing (step 18e) and runtime endpoint observation
+  (step 6a) may have been skipped." Also add to `functional_coverage` template a mandatory
+  "DOM-based XSS" row for any SPA target.
+**Risk of this change:** The asset-note parsing is brittle (free-text). Could false-positive
+  on a target where browser.py was genuinely inapplicable (server-rendered, no client-side
+  routing). Keep as WARNING. The functional_coverage row is low-risk and makes the coverage
+  decision explicit.
+**Status:** MERGED — implemented in SKILL.md step 18e (SPA gate: browser.py mandatory on SPAs, zero evidence = incomplete) and methodology.md SPA adaptive branch
+
+---
+
+## [AUDIT-20261016-7] Two self-verification regexes are narrower than the valid content they check — false positives in the agent roster and solo-engagement checks
+
+**Severity:** Low
+  (both are false positives, not false negatives — they over-report rather than hide a real
+  gap, so the immediate cost is a misleading WARNING rather than a missed defect. But a
+  validator that cries wolf on a genuinely well-run, multi-agent engagement teaches operators
+  to dismiss its warnings on sight, which is exactly the habit that lets a real gap through
+  later. This is the same failure shape as AUDIT-20260917-1, in a different regex.)
+**Source:** vapt-pipeline, post-report checkpoint, FABeAccess CCD Portal VAPT
+  (IAPP-FAB-FABEACCESS-2026). Found while running the standard toolchain-health step
+  (`verify_skill.py`, then `validate_findings.py --fix`) — both fired a warning that did not
+  survive a root-cause check against the actual files.
+**Gap:** Two independent regexes are narrower than the valid content they are meant to match:
+  1. `scripts/verify_skill.py` line 57: `listed = set(re.findall(r'`(vapt-[a-z]+)`', skill))`.
+     The character class `[a-z]+` excludes the hyphen, so it cannot capture any agent name
+     with a second word. `vapt-chain-researcher` is named in SKILL.md's agent table (with
+     backticks, matching the intended pattern) and in three more places in prose, but the
+     regex only captures `vapt-chain` from it — so the agent is reported as "exists but is
+     not named in SKILL.md" even though it plainly is, every time `verify_skill.py` runs.
+  2. `scripts/validate_findings.py`'s solo-engagement detector (added per AUDIT-20260929-6 +
+     AUDIT-20261008-5): `re.finditer(r"(?:^|\n)\s*(?:AGENT|Actor|Lane)\b[:\s]+(\S+)",
+     state_text)`. This only matches a line that starts (after whitespace only) with the
+     literal word `AGENT`, `Actor`, or `Lane`, followed by `:`/whitespace and one token. A
+     STATE.md that records the team via a `## LANES` section (bullet rows like
+     `- L1 recon-breadth : owner=vapt-recon · ...`) and an `## AGENT LOG` section (entries
+     headed `### <date> · <agent> · <description>`) — both valid, already-documented
+     conventions elsewhere in this same skill — satisfies neither branch of the regex: the
+     section headers are preceded by `#`/`##` (not whitespace), and "LANES"/"L1" don't match
+     `Lane\b`/`AGENT\b` as whole-word literals. A six-agent engagement with a dated log entry
+     for each agent is reported as having "no AGENT/Actor/Lane lines."
+**Evidence:**
+  - `verify_skill.py` output: `[!] agent vapt-chain-researcher exists but is not named in
+    SKILL.md` — while `grep -n "vapt-chain-researcher" SKILL.md` returns 5 hits, including
+    the full agent-dispatch-table row at SKILL.md:1483 with the name in backticks.
+  - `validate_findings.py --fix` output: `[!] team: STATE.md shows no AGENT/Actor/Lane
+    lines... Record a solo_justification...` — while this engagement's STATE.md has
+    `## LANES` (6 lanes, each `owner=vapt-*`) and `## AGENT LOG` with 8 dated entries from 6
+    distinct named agents (operator, vapt-recon, vapt-chain-researcher,
+    independent-reproducer, vapt-adversary, vapt-auditor) — the opposite of solo.
+**Proposed change:**
+  1. `verify_skill.py` line 57 — change `vapt-[a-z]+` to `vapt-[a-z-]+`. One-character fix;
+     the convention of hyphenated multi-word agent slugs is already used elsewhere in the
+     skill, this regex just never accounted for it.
+  2. `validate_findings.py` solo-engagement detector — before falling back to "no agent
+     lines," also check for (a) a `## LANES` section with 2+ distinct `owner=` values, or
+     (b) a `## AGENT LOG` / `### ... · <agent> · ...` section with 2+ distinct agent tokens
+     in the header position. Treat either as first-class evidence of a team, not just the
+     literal `AGENT:`/`Actor:`/`Lane:` line prefix the regex currently requires.
+**Risk of this change:** Both are narrowing-to-correctness fixes with no behavior change for
+  the case each check exists to catch (a genuinely un-rostered agent file, or a genuinely
+  solo/undocumented engagement still fire correctly). The `verify_skill.py` fix cannot
+  introduce a false negative — `[a-z-]+` still only matches lowercase-and-hyphen slugs. The
+  `validate_findings.py` broadening parses more free text (`owner=` values) and could
+  under-fire if a third STATE.md convention emerges later; acceptable because this check is a
+  WARNING, not a blocking gate.
+**Status:** MERGED — (1) verify_skill.py: regex fixed `vapt-[a-z]+` → `vapt-[a-z-]+`; (2) validate_findings.py: solo detector now also parses `owner=` in LANES and `### date · agent ·` in AGENT LOG, plus upgraded to BLOCKING (GAP 17 in check_process_artifacts)
+
+---
+
+## 2026-10-16 — proposals from engagement IAPP-FAB-FABEACCESS-2026 (fabeaccess-cert.bankfab.com)
+
+Six proposals raised by gaps discovered during the FAB Bank FABeAccess CCD module VAPT.
+Target: corporate banking portal (Next.js SPA + API Gateway + F5 BigIP ASM WAF + PostgreSQL/CockroachDB).
+24 findings (0C, 6H, 9M, 9L). Authenticated testing via CIBA OAuth2 flow with custom `Sessionid` header.
+
+### [AUDIT-20261016-1] Auth header discovery must be mandatory before any authenticated testing — custom header wasted 30+ minutes
+
+**Severity:** High
+**Source:** FABeAccess VAPT — the application uses `Sessionid: Bearer <JWT>` instead of the
+standard `Authorization: Bearer <JWT>`. All authenticated requests using `Authorization`
+returned 401 "Invalid token" — identical to expired/missing token errors, making diagnosis
+impossible without examining captured traffic. 30+ minutes wasted before discovering the
+correct header from Burp proxy history.
+**Gap:** The skill mandates JWT testing (methodology.md Phase 07 JWT specifics), credential
+strategy (credential-strategy.md), and even documents required companion headers (engagement
+gate). But nowhere does it say: **before sending your first authenticated request, examine a
+REAL successful authenticated request from the intercepting proxy to discover the exact header
+name, format, and companion headers.** The assumption that `Authorization: Bearer` is the auth
+header is baked into every example and every test script.
+**Evidence:**
+- `memory/feedback_auth-testing-gaps.md` Gap 1: "Always examine a REAL authenticated request
+  from Burp proxy history BEFORE sending authenticated test requests."
+- 30+ minutes of valid tokens sent in wrong header, all returning 401
+- `engagement.json` credentials field initially said "none supplied" even after CIBA was working
+**Proposed change:** Add to SKILL.md Stage D step 15 (Authentication), immediately after
+"If you have no credentials, test the login FORM anyway":
+
+```
+15a. **Auth header discovery — mandatory before any authenticated request.**
+Before sending your FIRST authenticated test request, extract the exact auth mechanism
+from a REAL successful authenticated request in the intercepting proxy:
+- The header NAME carrying the token (not always `Authorization` — apps use `Sessionid`,
+  `X-Auth-Token`, `X-Access-Token`, `Token`, `Api-Key`, custom names)
+- The header VALUE format (`Bearer <jwt>`, `Token <jwt>`, bare token, `Basic <b64>`)
+- ALL companion headers required (CSRF tokens, session cookies, custom flags like `Sys`,
+  `X-Ts-Ajax-Request`)
+- Cookie requirements (F5/WAF session cookies, CSRF cookies, tracking cookies)
+Document in engagement.json under a new `technology.auth_mechanism` object:
+  `{ "header": "Sessionid", "format": "Bearer <JWT>", "companions": [...], "cookies": [...] }`
+Gate: do not send authenticated test requests until this is recorded.
+```
+
+Also add to `references/credential-strategy.md` a new section "Auth mechanism discovery"
+with the procedure and common non-standard header names.
+**Risk of this change:** Adds one mandatory step to authenticated testing. The step is fast
+(examine one proxy request, ~30 seconds) and prevents a class of failure that wastes 30+
+minutes. Net positive even on the first engagement.
+**Status:** MERGED — implemented in SKILL.md step 15a (auth header discovery gate) and credential-strategy.md (auth mechanism discovery section)
+
+### [AUDIT-20261016-2] Session-driven vs param-driven endpoint classification missing — SQLi/IDOR testing wasted on session-driven endpoints
+
+**Severity:** Medium
+**Source:** FABeAccess VAPT — 4 of 6 authenticated endpoints ignore URL parameters entirely
+and read user identity from JWT session claims (`sub`, `gis`). SQLi and IDOR testing on URL
+params was irrelevant for these endpoints — the server never saw the injected values.
+**Gap:** The methodology tests every parameter for injection (step 18c) and every identifier
+for IDOR (step 17b), but never asks: **does this endpoint actually USE this parameter, or does
+it read the value from the session?** On session-driven endpoints, URL-param SQLi is testing
+nothing, and IDOR is structurally impossible (the identifier comes from a signed JWT, not the
+request). No current step catches this.
+**Evidence:**
+- `STATE.md` authenticated SQLi assessment: "4 out of 6 authenticated endpoints returned
+  identical data whether corpId/userId was correct, wrong, or contained quotes. They read
+  the value from JWT sub/gis claims, not the URL."
+- `memory/feedback_auth-testing-gaps.md` Gap 6: "Before running SQLi on a URL param, test if
+  the endpoint USES that param by sending a known-wrong value."
+**Proposed change:** Add to `references/methodology.md` Phase 09 (Input Validation), before
+the injection sweep (step 18c):
+
+```
+### Endpoint parameter classification — mandatory before injection testing
+
+Before testing a parameter for injection, determine if the endpoint actually USES it:
+
+**Differential test:**
+1. Send request with param=VALID_VALUE → record response (baseline)
+2. Send request with param=XXXINVALID_GARBAGE → record response
+3. Compare:
+   - DIFFERENT response = param-driven → proceed with injection testing
+   - IDENTICAL response = session-driven → the endpoint reads from the session
+     (JWT claims, server-side session), not the URL param. Skip injection testing
+     on THIS param (it is untestable from the URL). Document as "session-driven,
+     param ignored" in the testing ledger.
+
+For session-driven endpoints, injection testing must target the SESSION MECHANISM
+instead: JWT claim manipulation, session cookie tampering, or the authentication
+flow that sets the session values.
+
+Record the classification in the testing ledger alongside the injection verdict.
+A "no SQLi found" on a session-driven endpoint is "not tested", not "not vulnerable."
+```
+
+Also add a `param_classification` field to the testing ledger schema: `param-driven` |
+`session-driven` | `mixed` | `unknown`.
+**Risk of this change:** Adds a classification step before injection. Could cause a tester to
+skip param testing too eagerly. Mitigate by requiring the differential test as evidence, not
+just assumption. Small increase in per-endpoint effort (one extra request).
+**Status:** MERGED — implemented in methodology.md Phase 09 (endpoint parameter classification section)
+
+### [AUDIT-20261016-3] Token lifetime management and test batching not addressed — tokens expired mid-test repeatedly
+
+**Severity:** Medium
+**Source:** FABeAccess VAPT — JWT has 5-minute lifetime (exp-iat=300s). First token expired
+while still being analyzed. Subsequent tokens expired mid-test because tests were not batched
+to fit within the token window. No skill guidance exists for short-lived token management.
+**Gap:** methodology.md Phase 07 mentions "Token lifetime — long-lived access tokens (>1h) are
+a real finding" but never addresses the operational challenge of TESTING with short-lived
+tokens. Step 14e addresses client-side encryption harnesses but not auth token management.
+For a 5-minute JWT window, the tester must:
+- Decode and document the lifetime immediately on first capture
+- Pre-script all tests before obtaining a token
+- Execute the batch within the window
+- Have a token-refresh mechanism ready
+None of this is in the skill.
+**Evidence:**
+- `memory/feedback_auth-testing-gaps.md` Gap 2: "Decode JWT immediately on first capture.
+  Document exp - iat as token_lifetime_seconds."
+- Multiple tokens expired during the engagement before tests could complete
+**Proposed change:** Add to SKILL.md Stage D, after step 14e (client-side encryption harness):
+
+```
+14f. **Build a token-management harness when auth tokens are short-lived.**
+If profiling reveals access tokens with lifetime < 10 minutes (JWT exp-iat, or session
+timeout observed empirically), you CANNOT test interactively — the token expires before
+a manual test sequence completes. Build a reusable harness that:
+- Obtains a fresh token (via the discovered auth flow: CIBA, OAuth, login form, refresh token)
+- Immediately executes a pre-scripted batch of tests
+- Handles token refresh mid-batch if needed
+- Logs all results with the token's iat/exp window
+
+**Procedure on first token capture:**
+1. Decode immediately: extract exp, iat, compute lifetime
+2. Record token_lifetime_seconds in engagement.json
+3. If < 600s: write all test requests as a script BEFORE obtaining the next token
+4. Run the script immediately on token acquisition
+5. Save the harness in the engagement directory as scripts/auth-test-batch.py
+
+Gate: if token lifetime < 10 min and you have no working harness, authenticated
+testing is not efficient — you are testing one request per token, which is
+operationally unsustainable for a full parameter sweep.
+```
+**Risk of this change:** Adds operational guidance that is only relevant for short-lived tokens.
+Could be seen as too prescriptive for engagements with long-lived tokens. Keep it conditional
+on lifetime < 10 min. Moderate length increase.
+**Status:** MERGED — implemented in SKILL.md step 14f (token management harness)
+
+### [AUDIT-20261016-4] Intercepting proxy traffic mining not mandated — critical endpoint/header discovery source ignored
+
+**Severity:** High
+**Source:** FABeAccess VAPT — the intercepting proxy (Burp) held 6219 entries of real
+application traffic. This was the ONLY reliable source for:
+- The correct auth header name (`Sessionid` not `Authorization`)
+- All required companion headers (CSRF token, F5 cookies, Sys header)
+- Real authenticated endpoints actually called by the application
+- Token format and lifetime
+- The difference between param-driven and session-driven endpoints
+None of this was obtainable from static analysis, JS bundle extraction, or documentation.
+**Gap:** The skill mandates runtime observation (step 6a: "Drive the app and capture live
+traffic") and mentions "the proxy's HTTP history is a complete runtime endpoint log — mine it"
+but does not have a structured procedure for MINING the proxy history. Step 6a focuses on
+driving the app yourself; it does not address the case where the user/operator is already
+using the application through the proxy and generating traffic.
+**Evidence:**
+- `STATE.md` OPEN ISSUES: "No capture.py evidence — all evidence is narrative markdown"
+- Auth header discovery came from Burp history, not from any skill-mandated step
+- Endpoint classification came from examining Burp traffic patterns
+**Proposed change:** Add to `references/methodology.md` Phase 03, after the runtime
+observation sub-step (6a), a new sub-step:
+
+```
+6b. **Mine the intercepting proxy history — the richest runtime source.**
+If an intercepting proxy is in the channel (Burp, mitmproxy, ZAP), its history
+IS the runtime observation the previous step demands. Before writing the endpoint
+inventory (step 11), pull the COMPLETE proxy history and extract:
+
+1. **Every unique (method, host, path) tuple** — this is the runtime endpoint table
+2. **Auth mechanism** — the exact header name and format on authenticated requests
+   (often NOT Authorization — look for custom headers carrying JWTs/tokens)
+3. **Required companion headers** — every non-standard header present on successful
+   authenticated requests (CSRF, session, WAF cookies, custom flags)
+4. **Response patterns** — which endpoints return data vs auth errors, status codes,
+   response sizes (these reveal param-driven vs session-driven behavior)
+5. **Token lifecycle** — where tokens are issued, refreshed, and how long they live
+
+**Procedure:**
+- Check total count first: get_proxy_http_history(count=1) → read total
+- Pull latest entries: offset = total - 50
+- Filter for in-scope hosts only
+- Export a deduplicated endpoint list to intel/proxy-endpoints.md
+- Cross-reference against the JS-extracted endpoint list — the DELTA is the
+  runtime-only surface that static analysis missed
+
+Gate: if a proxy is in the channel and you did not mine it, the endpoint
+inventory is incomplete by definition — the proxy saw requests the JS harvest
+cannot.
+```
+**Risk of this change:** Assumes an intercepting proxy is available. Not all engagements use
+one (some are API-only with curl). Keep it conditional on proxy presence. Adds a step that is
+high-value when applicable and zero-cost when not.
+**Status:** MERGED — implemented in SKILL.md step 6b (proxy traffic mining)
+
+### [AUDIT-20261016-5] Banking/financial workflow testing branch missing — maker-checker and transaction integrity untested
+
+**Severity:** Medium
+**Source:** FABeAccess VAPT — the crown jewel is "corporate banking customer session +
+money-movement workflow (maker/checker approval chain)" per STATE.md. The skill has no
+banking-specific testing branch. The maker/checker workflow was accessed (details endpoint
+returned data) but never EXERCISED end-to-end. No transaction integrity, double-spend,
+approval bypass, or step-skipping tests were performed.
+**Gap:** Step 19 says "exercise the primary workflow end to end" and step 19a lists
+"parameter tampering, step skipping, race conditions, boundary values, workflow abuse" — but
+these are generic. Banking workflows have specific attack patterns:
+- Maker creates transaction → Checker approves → execution. Can the maker approve their own?
+- Can a checker modify the transaction during approval?
+- Double-submit: submit the same approval twice in parallel
+- Amount tampering between creation and approval
+- Negative/zero amount handling
+- Currency conversion rounding exploitation
+- Maker-checker role separation bypass (same user as both)
+- Bulk approval without individual review
+- Transaction replay after approval
+None of these are in any adaptive branch.
+**Proposed change:** Add a new adaptive branch in `references/methodology.md#adaptive-branches`:
+
+```
+### Banking / financial workflow  ← fires on payment, transfer, approval, or maker-checker flows
+
+**Trigger:** any workflow involving money movement, transaction approval, maker-checker
+separation, or financial authorization.
+
+Understand the workflow:
+  maker creates → (optional intermediate) → checker reviews → checker approves → execution
+  ↓
+Role separation:
+  Can maker approve own transactions? (self-approval bypass)
+  Can checker modify transaction details during approval? (approval tampering)
+  Can one user hold both roles? (role accumulation)
+  Are roles enforced server-side or client-side only?
+  ↓
+Transaction integrity:
+  Tamper amount/currency/recipient between creation and approval
+  Submit negative amounts, zero amounts, amounts exceeding limits
+  Currency conversion rounding (0.005 → round up × 10000 iterations)
+  ↓
+Race conditions:
+  Double-submit approval (parallel requests)
+  Approve + cancel simultaneously
+  Two checkers approve the same transaction concurrently
+  Submit while another session modifies
+  ↓
+Workflow circumvention:
+  Skip the maker step — call the approval endpoint directly
+  Skip the checker step — call the execution endpoint directly
+  Replay a completed approval on a new transaction
+  Reuse an approval token/ID across transactions
+  ↓
+Bulk operations:
+  Bulk approve without reviewing individual items
+  Modify one item in a bulk batch after approval
+  Bulk upload with one invalid + many valid (does the invalid one block all?)
+  ↓
+Limits and thresholds:
+  Transactions just below the approval threshold
+  Split a large transaction into multiple below-threshold ones
+  Change the threshold (if accessible as a setting)
+```
+**Risk of this change:** Adds a domain-specific branch. Could be seen as outside the generic
+web VAPT scope. However, banking is a very common VAPT target, and this branch only fires
+when the trigger is present. Other domain branches (file upload, password reset, SSO) already
+exist at this specificity level.
+**Status:** MERGED — implemented in methodology.md (banking/financial workflow adaptive branch)
+
+### [AUDIT-20261016-6] WAF fingerprinting and per-vendor bypass strategy not structured — F5 BigIP ASM bypass was ad-hoc
+
+**Severity:** Medium
+**Source:** FABeAccess VAPT — F5 BigIP ASM WAF blocks: `()`, `AND`, `OR`, `UNION`, `SELECT`,
+`--`, `#`, `pg_sleep`, `||`, `CASE WHEN` patterns. The WAF fingerprinting and bypass strategy
+was entirely ad-hoc — no structured approach to identify what the WAF blocks, model its rules,
+or systematically find gaps.
+**Gap:** `references/bypass-techniques.md` has excellent generic bypass methodology ("model the
+filter, do not recite a list") and mentions WAF-specific content in Phase 09 step 18b. But:
+1. No WAF FINGERPRINTING procedure — how to identify which WAF product is in use
+2. No per-vendor KNOWN BYPASS patterns — each WAF has known weaknesses
+3. No structured WAF-rule-discovery procedure — how to systematically determine what the WAF
+   blocks (character-level, keyword-level, pattern-level)
+4. The distinction between "WAF blocked it" and "application blocked it" is mentioned (step 18b:
+   "edge block / application validator / genuinely safe sink") but no procedure to distinguish them
+**Evidence:**
+- `STATE.md` TESTING LEDGER: SQLi bypass was trial-and-error against F5 BigIP ASM
+- WAF fingerprinted from `Server: BigIP` header and `TS*` cookies — not from a structured step
+- No evidence of systematic WAF rule discovery (what chars/keywords/patterns are blocked)
+**Proposed change:** Add to `references/bypass-techniques.md`, at the top before the per-class
+sections:
+
+```
+## WAF fingerprinting and rule discovery — do this before any bypass attempt
+
+### Step 1: Identify the WAF product
+Signals (check all, cross-reference):
+- Response headers: Server, X-CDN, X-Powered-By, Via, X-Cache, X-Iinfo, X-Sucuri-ID
+- Cookie names: TS* (F5 BigIP), __cfduid/cf_clearance (Cloudflare), visid_incap_* (Imperva),
+  AWSALB* (AWS WAF/ALB), ak_bmsc (Akamai)
+- Block page signatures: unique HTML/text on 403/406/429 responses
+- Response timing: WAF blocks are typically faster than app-level blocks
+- Header order: WAFs sometimes reorder or add headers
+
+### Step 2: Determine block vs pass boundaries (systematic)
+For each injection class you plan to test:
+1. Send ONE character at a time: ' " ; ( ) | & = < > / \ - + # @ ! * %
+   Record: which chars trigger a block (403/406/reset), which pass
+2. Send keywords one at a time: SELECT, UNION, AND, OR, FROM, WHERE, INSERT,
+   UPDATE, DELETE, DROP, EXEC, SCRIPT, ALERT, ONERROR, IFRAME
+   Record: which keywords trigger a block
+3. Test context sensitivity: does the WAF block the keyword everywhere or only
+   in specific positions (query param, header, body, path)?
+4. Test encoding: URL-encode, double-encode, Unicode, hex, mixed case
+   Record: which encodings bypass the keyword block
+
+### Step 3: Model the WAF rule in one sentence
+"The F5 BigIP ASM blocks [these chars] and [these keywords] in [this context],
+inspects after [single/no] URL-decode, and does NOT inspect [body/headers/cookies]."
+
+### Step 4: Derive the bypass from the model
+- NOT from a public bypass list — from YOUR tested model
+- Change one variable at a time, with a benign control
+- If the WAF is between you and the app, test whether the origin is reachable
+  directly (origin discovery from recon) — a direct-origin request bypasses
+  the entire WAF
+
+### Known vendor weaknesses (starting points, not bypasses):
+- **F5 BigIP ASM**: JSON body often less inspected than query params; encoding
+  chains (double URL-encode, Unicode normalization); parameter pollution across
+  content types; comment injection in SQL keywords
+- **AWS WAF**: rule groups are opt-in — missing rules are common; payload length
+  limits (>8KB may not be inspected); body inspection limited to first 8KB
+- **Cloudflare**: managed rules updated frequently but custom rules often have
+  gaps; Workers can bypass WAF; certain content-types not inspected
+- **Akamai**: Kona Site Defender has different sensitivity levels; JSON key names
+  often not inspected; multipart body handling varies
+- **Imperva**: SecureSphere vs Cloud WAF have different rule sets; certain HTTP
+  methods not inspected; chunked encoding handling varies
+```
+**Risk of this change:** Vendor-specific content ages quickly. Keep it as "starting points"
+not definitive bypasses, and emphasize the model-the-filter approach over the vendor list.
+The structured fingerprinting and rule discovery procedure is the high-value part.
+**Status:** MERGED — implemented in bypass-techniques.md (WAF fingerprinting section) and methodology.md (WAF characterization per-vendor table)
+
+## [AUDIT-20261016-8] No "Auth Mechanism Discovery" step — non-standard auth headers cause wasted effort and wrong test configurations
+
+**Severity:** High
+  (caused authenticated tests to use the wrong header format on this engagement;
+  operator documented 8 process gaps from the delayed discovery)
+**Source:** FABeAccess VAPT — auth header is `Sessionid: Bearer <JWT>`, not `Authorization:
+Bearer <JWT>`. Discovered only after initial report was built, when operator captured CIBA
+login flow via Burp proxy history at ~13:45 on day 2.
+**Gap:** The skill's credential-strategy.md assumes standard OAuth/Bearer/Cookie auth patterns.
+There is no step that mandates capturing the actual auth mechanism from browser traffic before
+beginning authenticated testing. Step 6a mentions "runtime observation" but does not name auth
+header discovery as a specific deliverable.
+**Evidence:** STATE.md agent log ~13:45 entry: "Discovered auth header is `Sessionid: Bearer
+<JWT>` (NOT `Authorization`)." engagement.json credentials field was updated with: "Auth header:
+Sessionid (not Authorization). JWT RS256 lifetime 300s. Required companion headers: Sys,
+X-Ts-Ajax-Request, X-Security-Csrf-Token, TS0135a2b5/028 cookies." memory/feedback_auth-
+testing-gaps.md documents 8 specific process failures from this.
+**Proposed change:** SKILL.md step 6a or new step 6b: "Before authenticated testing, capture
+the actual auth mechanism from browser traffic: (1) auth header name, (2) token format and
+storage location, (3) companion headers (CSRF, custom), (4) token lifetime and refresh, (5)
+required cookies. Record in engagement.json `credentials` field. This step is mandatory even
+when the standard Bearer/Cookie pattern seems obvious — enterprise apps routinely use
+non-standard header names."
+Also: references/credential-strategy.md, new section "Auth Mechanism Discovery" with the
+specific checklist.
+**Risk of this change:** Adds ~5 lines to SKILL.md and a short section to credential-strategy.md.
+Minimal bloat. Could create a false sense that auth discovery is always complex; on most targets
+it is `Authorization: Bearer`. The risk is low because the step is cheap (one Burp proxy capture)
+and the failure mode it prevents is expensive (all authenticated tests misconfigured).
+**Status:** MERGED — duplicate of AUDIT-20261016-1; already implemented in SKILL.md step 15a, step 6b, and credential-strategy.md auth mechanism discovery section
+
+## [AUDIT-20261016-9] No banking/financial-specific business logic test cases — crown jewel workflow untested on a banking portal
+
+**Severity:** High
+  (the engagement's stated crown jewel, "money-movement workflow (maker/checker approval chain)",
+  was never exercised. The most valuable surface on the target went entirely untested.)
+**Source:** FABeAccess VAPT — functional_coverage shows maker/checker "Tested" but only for
+SQLi on corpId and generic endpoint probing. The actual approval workflow (create check ->
+submit for approval -> approve -> execute) was never exercised even after CIBA auth was obtained.
+**Gap:** Step 19a lists generic business-logic tests (parameter tampering, step skipping, race
+conditions). But for a financial application, transaction integrity, double-spend, maker-checker
+bypass, negative amounts, and workflow state manipulation are standard test cases that the skill
+does not name. The generic list does not prompt an operator to test the financial workflow
+specifically.
+**Evidence:** functional_coverage "Maker/Checker Approvals" row: "Auth tested: maker/checker/
+details (200 with data, INPUT VALIDATION on corpId), workflow/getWorkflow (500 broken). SQLi
+negative. Session-driven." Payment Processing: "Not Accessible — No payment endpoints accessible
+even with auth." The approval workflow itself — the thing the application exists to do — was
+never driven through its states.
+**Proposed change:** references/methodology.md#adaptive-branches: new "Banking / Financial
+Application" branch with 10 mandatory tests: transaction amount tampering, duplicate submission,
+maker-checker bypass, workflow step skip, currency manipulation, batch operation abuse, reference
+number prediction, approval state manipulation, multi-session race, partial transaction rollback.
+Trigger: "target handles money movement, approvals, payments, or financial instruments."
+**Risk of this change:** Adds a specialized branch that only fires on financial targets. Could
+lead to scope creep if the operator applies it too broadly. The trigger condition should be
+narrow. On non-financial targets the branch is invisible. Adds ~30 lines to methodology.md.
+**Status:** MERGED — duplicate of AUDIT-20261016-5; already implemented in methodology.md banking/financial workflow adaptive branch
+
+## [AUDIT-20261016-10] Temporal findings have no structured documentation protocol — mid-assessment endpoint changes caused factual errors in the report
+
+**Severity:** Medium
+  (three findings in the shipped report say "404" where evidence shows "401"; the adversary
+  caught it but the operator's correction sweep was incomplete)
+**Source:** FABeAccess VAPT — rcdorch endpoints changed from 200 to 401/404 during the
+assessment window. HIGH-004 steps_to_reproduce says "now 404" while evidence/verify-HIGH001.md
+and verify-HIGH002.md independently show 401. The pipeline agent confirmed these errors are
+live in the built report (OPEN ISSUES: "BLOCKING — AUDIT-20261016-3 confirmed still unapplied").
+**Gap:** The skill has no protocol for documenting endpoint state changes during an assessment.
+No structured "before/after" evidence pair is required. No warning against ambiguous language
+like "now 404" without specifying exactly which status code was observed and when.
+**Evidence:** OPEN ISSUES in STATE.md: "CRIT-001 + HIGH-002 factual error: findings say 'now
+404' but VERIFY-CRIT001-run1.http and VERIFY-HIGH002-run1.http both show 401." Also: "HIGH-004
+Credentials:true claim contradicted by evidence."
+**Proposed change:** SKILL.md execution loop: add after "Log every candidate": "When an endpoint
+changes state during the assessment: (1) immediately capture the new state via capture.py as
+evidence/<ID>-post-change.http, (2) record the exact timestamp, (3) in the finding add
+state_before and state_after fields with status codes and evidence paths, (4) never use
+imprecise language like 'now 404' — specify the exact code with evidence. A temporal finding
+without a before/after evidence pair is an unverifiable claim."
+**Risk of this change:** Adds ~10 lines to the execution loop. Could create extra work when
+endpoints flap rapidly. The protocol should handle "observed multiple times in different states"
+gracefully. Low risk overall — the failure mode it prevents (factual errors in the report) is
+more expensive than the documentation overhead.
+**Status:** MERGED — implemented in SKILL.md execution loop (temporal findings protocol) and validation-protocol.md Gate 7b (temporal finding integrity)
+
+## [AUDIT-20261016-11] candidates.json dismissed array empty despite multiple "not vulnerable" verdicts — negative results are unauditable
+
+**Severity:** Medium
+  (a "not vulnerable" verdict with no dismissed candidate behind it is indistinguishable from
+  "not tested" — the auditor cannot verify coverage claims)
+**Source:** FABeAccess VAPT — candidates.json `dismissed` array is empty `[]`. STATE.md records
+"SSRF (NOT vuln)" with evidence/SSRF-01-entitytype-url.http. Authenticated SQLi sweep found
+"ZERO new SQL injection vulnerabilities" across ~10 endpoints. None of these negative results
+appear in candidates.json.
+**Gap:** The skill says candidates.json holds "everything you looked at, which is what makes a
+'Not Vulnerable' verdict auditable" (SKILL.md line 1591). Step 23c-Q5 says "every candidate
+must have a triage decision." But there is no enforcement that negative test results produce
+dismissed candidates. The validate_findings.py script does not check dismissed array content.
+**Evidence:** candidates.json: `"dismissed": []`. phase_log phase 8: "SSRF (NOT vuln)".
+STATE.md agent log ~13:45: "ALL unauthenticated endpoints on both hosts — all NOT injectable."
+These are at least 15 negative verdicts with no corresponding dismissed candidates.
+**Proposed change:** SKILL.md execution loop: after "Log every candidate to candidates.json":
+add "Also log negative results as dismissed candidates with bypass_attempts, so 'Not
+Vulnerable' is auditable. A class with no candidate (promoted or dismissed) is an untested
+class." validate_findings.py: add a WARNING when candidates.json dismissed is empty on an
+engagement with more than 3 findings.
+**Risk of this change:** Increases the bookkeeping burden during testing. On a large engagement
+with hundreds of parameters, logging every negative result is expensive. Mitigate by allowing
+class-level dismissed entries rather than requiring per-parameter entries.
+**Status:** MERGED — implemented in SKILL.md execution loop (dismissed candidate logging mandate)
+
+## [AUDIT-20261016-12] No mandatory capture.py evidence enforcement for High/Critical findings — narrative evidence accepted where .http transcripts are required
+
+**Severity:** Medium
+  (the nine-gate requirement for "exact request and response in evidence/" is not mechanically
+  enforced; 3 High findings have no .http capture of the original vulnerable state)
+**Source:** FABeAccess VAPT — HIGH-004/005/006 (BOLA findings) evidence is narrative markdown
+(evidence/bola-rcdorch.md) with no .http transcript of the original 200 response. The adversary
+noted: "no original response capture exists; 85KB size claim is unverified."
+**Gap:** Gate 7 says "Raw evidence stored — the exact request and response in evidence/." But
+validate_findings.py only checks that evidence_file exists or is "N/A" — it does not verify
+the file is an .http transcript rather than a narrative summary.
+**Evidence:** evidence/bola-rcdorch.md is a 3507-byte narrative file. The original 200 response
+that proves the BOLA was never captured as .http evidence.
+**Proposed change:** validate_findings.py: for High and Critical findings, check that
+evidence_file ends in .http. If it ends in .md or is "N/A", emit a BLOCKING error for Critical
+and a WARNING for High. Exception: findings with status "Partially Fixed" where the original
+state is no longer reproducible — these should have an explicit note.
+**Risk of this change:** Temporal findings genuinely cannot produce .http evidence for the
+original state if it changed before capture. Also, some absence-class findings (like "no CSRF
+tokens") show a normal response. The check should differentiate exploitation-class from
+absence-class findings.
+**Status:** MERGED — implemented in validation-protocol.md Gate 7 (evidence enforcement for Critical/High) and Gate 7b (temporal finding integrity)
+
+## [AUDIT-20261016-13] WebSocket surface declared in CSP but never tested — skill has no WSS testing step
+
+**Severity:** Low
+  (the CSP includes ws:/wss: directives indicating WebSocket support, but no WebSocket testing
+  was performed. On this engagement no WebSocket traffic was observed, so impact may be zero.)
+**Source:** FABeAccess VAPT — CSP connect-src includes `ws: wss:` on gcnweb-cert.
+No WebSocket endpoints were probed. WSTG-CLNT-10 (WebSocket security) was not tested.
+**Gap:** The skill's Phase 12 (API Security) and the WSTG/API checklist do not include
+WebSocket-specific test cases.
+**Evidence:** CSP from evidence/CSP-01-wildcard-login.http: connect-src includes `ws: wss:`.
+No evidence/* files test WebSocket endpoints.
+**Proposed change:** references/methodology.md#phase-12: add "WebSocket Surface" subsection.
+When CSP declares ws:/wss: or runtime traffic shows WebSocket upgrades: (1) identify ws
+endpoints, (2) test auth on upgrade, (3) test origin validation, (4) test message injection,
+(5) test CSWSH. If no ws traffic observed despite CSP declaration: note as "declared but not
+observed."
+**Risk of this change:** Adds a subsection that fires rarely. Most web applications do not
+use WebSockets. Minimal bloat. The trigger is specific enough to avoid false activation.
+**Status:** MERGED — implemented in methodology.md Phase 12 (WebSocket testing subsection)
+
+## [AUDIT-20261016-14] Browser storage (localStorage/sessionStorage) never inspected on SPA — JWT storage location unknown, affects session finding severity
+
+**Severity:** Low
+  (the engagement could not determine where JWTs are stored client-side, which affects the
+  severity assessment of CORS and session findings)
+**Source:** FABeAccess VAPT — Next.js SPA on both hosts. MEDIUM-005 (no logout) and the CORS
+chain analysis both depend on understanding where JWTs are stored. The storage location was
+never verified.
+**Gap:** The skill's Phase 07 covers cookie attributes but does not name localStorage/
+sessionStorage/IndexedDB inspection as a mandatory step for SPAs.
+**Evidence:** No evidence/* file inspects browser storage. MEDIUM-005 does not say where tokens
+are stored. The CORS chain assumes JWT can be stolen via XSS but does not verify the storage
+mechanism makes this possible.
+**Proposed change:** references/methodology.md#phase-07: add "SPA Session Storage Inspection"
+subsection. After cookie attribute check: inspect localStorage, sessionStorage, IndexedDB for
+tokens, PII, and sensitive data. Verify persistence after logout. Record storage location in
+the JWT/session finding.
+**Risk of this change:** Requires browser.py execution or manual DevTools inspection. Adds ~8
+lines to methodology.md. Low risk.
+**Status:** MERGED — implemented in methodology.md Phase 07 (browser storage inspection subsection)
+
+## [AUDIT-20261105-1] verify_skill.py reads a per-engagement artifact path in SKILL.md prose as a broken skill-internal link
+
+**Severity:** Low
+  (a false-positive ERROR in the skill's own integrity gate — not a client-facing defect, but
+  it means `verify_skill.py`'s "blocking for the skill" signal is currently wrong and would be
+  ignored or misdiagnosed by whoever runs it next)
+**Source:** mizmiz VAPT engagement, final pipeline checkpoint (vapt-pipeline agent),
+2026-11-05. `python scripts/verify_skill.py` reported:
+`BROKEN REFERENCE: scripts/auth-test-batch.py does not exist (referenced by SKILL.md)`.
+
+**What's actually there:** SKILL.md step 14f ("Build a token-management harness when auth
+tokens are short-lived") instructs, in prose: *"(5) save the harness as
+`scripts/auth-test-batch.py` in the engagement directory."* This is a naming convention for a
+per-**engagement** deliverable (the harness the tester builds for that specific target), not a
+pointer to a file that should exist inside the skill's own `scripts/` directory. The mizmiz
+engagement built an equivalent harness under different names
+(`scripts/auth_harness.py`, `scripts/crypto_harness.py` in the engagement directory) — a
+legitimate methodology variation, not a defect — and `verify_skill.py` still flags the SKILL.md
+sentence itself as a broken link because its reference scanner appears to treat any
+`scripts/...`-shaped token in prose as a skill-internal path.
+
+**Impact:** Every future run of `verify_skill.py` against this skill will show one ERROR that
+is not fixable (the file is never meant to exist in the skill repo) and not actually broken.
+An operator who sees "ERRORS (1)" every single time will eventually stop reading the error
+line carefully — exactly the alarm-fatigue failure mode this skill's integrity gate exists to
+prevent.
+
+**Proposed fix (pick one):**
+1. Reword SKILL.md step 14f(5) to avoid a bare `scripts/<name>.py`-shaped token, e.g. *"save
+   the harness in the engagement's own `scripts/` directory (not this skill's `scripts/`)"* —
+   removes the false match without changing methodology.
+2. Teach `verify_skill.py`'s reference scanner to skip `scripts/...`-shaped tokens that appear
+   inside a sentence containing "engagement directory" / "engagement's own" — more general,
+   catches future instances of the same pattern.
+
+**Risk of this change:** Cosmetic/detector-only; does not change any tested methodology. Low
+risk either way.
+**Status:** OPEN — raised by vapt-pipeline, 2026-11-05
+
+---
+
+## [AUDIT-20261105-1] Adversary DOWNGRADE/NEEDS-EVIDENCE verdicts must be resolved before report delivery
+
+**Severity:** Critical
+  (caused two findings with disputed evidence/severity to ship in a client deliverable)
+**Source:** Mizmiz VAPT (IAPP-MIZMIZ-VAPT-2026-001) — adversary review produced NEEDS-EVIDENCE on CRITICAL-001 and DOWNGRADE-to-High on CRITICAL-002. Neither verdict was actioned. Report delivered with both as Critical.
+**Gap:** The skill mandates `vapt-adversary` dispatch and records VERDICTS in STATE.md, but Stage E exit gate only checks that VERDICTS *exist* — not that DOWNGRADE/REJECT/NEEDS-EVIDENCE verdicts have been *resolved*. An adversary that says "this evidence is broken" is currently equivalent to an adversary that says "UPHELD" in terms of what the gate lets through.
+**Evidence:** STATE.md VERDICTS section: `CRITICAL-001 | NEEDS-EVIDENCE | adversary` and `CRITICAL-002 | DOWNGRADE High | adversary`. Report ships both as Critical. findings.json counter_argument field records the adversary objections but no resolution. pipeline-health-report.json blocking_for_report lists both.
+**Proposed change:** In SKILL.md Stage E exit gate (after the Mandatory Agent Dispatch Gate table), add:
+
+```
+**Adversary resolution gate.** For every VERDICTS entry that is NOT `UPHELD`:
+- DOWNGRADE → finding severity adjusted to the adversary's recommendation, OR
+  the lead records a written override with specific evidence addressing the
+  adversary's objection. The override and the adversary's objection both appear
+  in the finding's validation.counter_argument field.
+- NEEDS-EVIDENCE → the cited evidence gap is filled with new testing, OR the
+  finding is removed/downgraded to observation. A finding that the adversary
+  says lacks evidence cannot ship as Confirmed.
+- REJECT → the finding is removed from findings.json and moved to observations
+  or closed_without_finding with the adversary's reasoning.
+
+No finding with an unresolved non-UPHELD adversary verdict proceeds to Stage F.
+```
+
+**Risk of this change:** Adds a blocking gate that could delay report delivery if adversary raises late objections. Mitigation: the lead can override with documented reasoning — the gate requires resolution, not agreement. In this engagement, the adversary was correct on both counts (pipeline report confirms evidence gaps), so the gate would have improved the deliverable.
+**Status:** MERGED 2026-11-05 — adversary resolution gate added to SKILL.md Stage E exit gate
+
+---
+
+## [AUDIT-20261105-2] browser.py SPA gate must be mechanically enforced at D3, not just documented
+
+**Severity:** Critical
+  (React SPA engagement with zero DOM testing — entire client-side attack surface untested)
+**Source:** Mizmiz VAPT — target is a React SPA (Vite build, 24 lazy-loaded chunks). ZERO browser.py evidence files in the entire engagement (no PNG, no .dom.html, no domxss JSON). The skill already says "A SPA engagement with zero browser.py evidence files is an incomplete assessment" (step 18e) but this was not caught by any gate.
+**Gap:** The SPA gate in step 18e is a prose statement ("non-negotiable") with no mechanical enforcement. Step 23c (D3 coverage gate) checks parameter coverage, class verdicts, anomalies, and coverage challenge — but does not check for browser.py evidence when the target is an SPA. A prose instruction that says "mandatory" but has no gate that blocks on its absence is advice, not a gate.
+**Evidence:** `ls evidence/ | grep -iE "browser|domxss|crawl|render|\.png$|\.dom\."` returns zero results. Target technology recorded as "React SPA (Vite build, lazy-loaded route chunks)" in engagement.json. DISMISSED-002 (stored XSS) tested only via HTTP — no DOM rendering check.
+**Proposed change:** In step 23c (D3 coverage gate), add check 8:
+
+```
+8. **SPA browser gate (when technology.frontend contains SPA/React/Angular/Vue/
+   Next/Nuxt/Svelte).** At least one `browser.py domxss` evidence file AND at
+   least one `browser.py render` or `browser.py crawl` evidence file must exist
+   in `evidence/`. If zero: Stage D continues with browser.py dispatch. A SPA
+   engagement cannot pass D3 without DOM testing evidence.
+```
+
+Also add to `validate_findings.py`: when `engagement.technology.frontend` matches an SPA framework, warn if zero `browser-*` or `domxss-*` files exist in `evidence/`.
+
+**Risk of this change:** Requires browser.py (Playwright/Chromium) to be available, which may fail in some CI/sandboxed environments. Mitigation: the check should degrade to a WARNING (not blocking) when browser.py itself is not installable, with a mandatory `scope.limitations` entry recording the gap. The SPA gate already exists as prose — this proposal only makes it mechanical.
+**Status:** MERGED 2026-11-05 — check 8 added to SKILL.md D3 gate; SPA gate added to validate_findings.py check_process_artifacts
+
+---
+
+## [AUDIT-20261105-3] --skip-gate in build_report.py delegate defeats the entire validation pipeline
+
+**Severity:** Critical
+  (report delivered while validation gate reported FAILED with 2 blocking violations)
+**Source:** Mizmiz VAPT — scripts/build_report.py in the engagement directory hardcodes `--skip-gate`, causing every report build to bypass Phase 13 validation. pipeline-health-report.json confirms: "build_report.py delegate runs with --skip-gate, so every build bypasses the Phase 13 gate that currently FAILS."
+**Gap:** The skill provides an escape hatch (`--skip-gate`) for development but does not prohibit its use in production engagements. The delegate script in the engagement directory hardcodes it. There is no check in the audit trail that records whether the gate was skipped.
+**Evidence:** engagement scripts/build_report.py delegates to the skill's builder with --skip-gate. pipeline-health-report.json `validate_findings.py` check: "Gate result FAILED: 2 blocking, 5 warnings." findings.json `coverage.validation_status: "PASSED"` — FALSE.
+**Proposed change:**
+1. In SKILL.md step 30, add: "`--skip-gate` is for development/debugging only. If used in a delivered engagement, the report cover and `scope.limitations` must state 'Validation gate bypassed — findings may contain unresolved issues.' The auditor treats any `--skip-gate` usage in a delivered report as a Critical process finding."
+2. In `scripts/build_report.py`, add: when `--skip-gate` is used, inject a visible banner at the top of the HTML report: "DRAFT — validation gate bypassed" and set `coverage.validation_status` to `"BYPASSED"` in the output metadata.
+3. In `validate_findings.py`, add: when the report HTML exists and is newer than findings.json AND the validation gate failed, output "REPORT STALE OR GATE-SKIPPED" as a blocking violation.
+
+**Risk of this change:** Removes an escape hatch that is genuinely useful during iterative development. Mitigation: the change does not remove --skip-gate; it makes its use visible (banner, metadata) and auditable. Development builds still work; production deliverables are marked.
+**Status:** MERGED 2026-11-05 — --skip-gate rule strengthened in SKILL.md Stage F; removed from engagement build_report.py
+
+---
+
+## [AUDIT-20261105-4] D3 coverage gate must block on zero open anomalies — not just document it
+
+**Severity:** Critical
+  (7 unresolved anomalies at report delivery, including 2 with financial impact potential)
+**Source:** Mizmiz VAPT — ANO-01 through ANO-07 ALL listed as UNRESOLVED/UNTESTED/CANDIDATE in STATE.md at the time of report delivery. D3 gate check 4 says "Zero open anomalies" but the gate was not enforced. ANO-04 (wallet race condition = UNTESTED, not disproven) and ANO-06 (gift price tampering = UNRESOLVED) have potential Critical-class financial impact.
+**Gap:** D3 gate check 4 is already in the skill (step 23c). The gap is enforcement — the gate was bypassed along with `--skip-gate` on the report builder. The anomaly protocol worked (anomalies were logged, hypotheses recorded), but the resolution step was skipped. This is an execution gap compounded by the --skip-gate tooling gap (AUDIT-20261105-3).
+**Evidence:** STATE.md ANOMALIES section: 7 entries, all UNRESOLVED/UNTESTED/CANDIDATE. TRACKER.json D3_gate: "status: completed, notes: All candidates triaged, 12 dismissed" — does not mention anomaly resolution. pipeline-health-report.json: "13 unresolved anomaly markers in STATE.md."
+**Proposed change:** In `validate_findings.py`, add a check: parse STATE.md for `## ANOMALIES` section, count entries not marked as `RESOLVED` or `could not resolve because`. If count > 0, emit a BLOCKING violation: "N unresolved anomalies in STATE.md — D3 gate check 4 fails." This makes the anomaly gate mechanical, not just prose.
+
+**Risk of this change:** Requires validate_findings.py to parse STATE.md (currently it only reads findings.json). Adds a cross-file dependency. Mitigation: the parse is simple (regex for `### ANO-` blocks + check for `RESOLVED` or `could not resolve`). The alternative — leaving anomaly resolution as prose — has now demonstrably failed on a production engagement.
+**Status:** MERGED 2026-11-05 — anomaly resolution check upgraded to BLOCKING in validate_findings.py (regex for ### ANO- blocks + RESOLVED check)
+
+---
+
+## [AUDIT-20261105-5] IDOR testing must include a self-query control before cross-user claims
+
+**Severity:** High
+  (HIGH-002 false positive shipped to verifier because tester did not compare with own-user baseline)
+**Source:** Mizmiz VAPT — Tester queried /user/makhfi/status?userId=<s2-UUID> as s1, received data, and reported it as cross-user IDOR. The endpoint ignores the userId parameter and always returns the authenticated user's own data. A self-query (userId=<s1-UUID>) would have shown identical data, instantly disproving the IDOR.
+**Gap:** Step 17b mandates "Own-object + other-user's-object + neighbouring-ID + different-type-ID" but does not explicitly require comparing the cross-user result against the own-user baseline. The implicit assumption is that the tester knows the difference between their own data and someone else's — but on privacy-focused features (Makhfi), the data structure is unfamiliar and the tester may not recognize their own data.
+**Evidence:** evidence/verifier-HIGH-002.json: 4-cell cross-query matrix proves endpoint ignores userId. evidence/idor-makhfi-status.json: original test where s1 data (MAKHFI5TROY) was misidentified as s2 cross-user data.
+**Proposed change:** In step 17b, after "test another principal's identifier (horizontal)", add:
+
+```
+**Mandatory IDOR control: before claiming cross-user access, query YOUR OWN
+identifier with the same request structure.** Compare the cross-user response
+against your own-user response field by field. If both return identical data
+(especially on object fields like usernames, subscription IDs, or display names),
+the endpoint likely ignores the identifier parameter and returns session-scoped
+data. This control catches the most common IDOR false positive: a parameter that
+is accepted but not processed.
+```
+
+**Risk of this change:** Adds one sentence to step 17b. Minimal skill bloat. The verifier's 4-cell matrix method is more thorough, but a simple self-query comparison catches 80% of this false positive class with one extra request.
+**Status:** MERGED 2026-11-05 — mandatory IDOR self-query control added to SKILL.md step 17b
+
+---
+
+## [AUDIT-20261105-6] Network-layer and DNS-estate coverage must be a required functional_coverage row
+
+**Severity:** High
+  (AWS infrastructure with ALB, S3, CloudFront, IVS entirely unexamined at network layer)
+**Source:** Mizmiz VAPT — Zero port scanning. No network-exposure artifact. No DNS enumeration. No subdomain sweep. functional_coverage records "Network / Infrastructure Exposure: Out of Scope" with note "Web application assessment — network/infrastructure testing excluded per scope." But scope.in_scope includes both hosts, and the scope pattern is "host + chained" which authorizes probing chained infrastructure.
+**Gap:** The skill has step 4c ("Look below HTTP") and step 14a (N/A budget reallocation), but functional_coverage can record "Out of Scope" without triggering any gate check. The coverage accounting section lists many required rows but "Network Layer" is not one of them. A tester can write "Out of Scope" and no validator objects.
+**Evidence:** functional_coverage row "Network / Infrastructure Exposure: Out of Scope." No port scan artifacts. No DNS/subdomain artifacts. No intel/00-summary.md. Pipeline report: "No phase-02 hostname sweep, port scan or path-scan artifacts in intel/."
+**Proposed change:** In COVERAGE ACCOUNTING, add to the functional_coverage required rows:
+
+```
+"Network / DNS Exposure" — mandatory row. Decision must be one of:
+- Tested (with intel/<host>/phase-03-network-exposure.md reference)
+- Not Tested (reason: CDN-fronted / cloud-managed / operator declined)
+- Out of Scope (only when scope explicitly excludes infrastructure)
+A "Not Tested" or "Out of Scope" decision on this row triggers a warning in
+validate_findings.py when the target resolves to non-CDN infrastructure.
+```
+
+Also add to `validate_findings.py`: if no functional_coverage row contains "Network" or "DNS" or "Infrastructure", emit a warning.
+
+**Risk of this change:** Forces a conscious decision about network testing on every engagement. For CDN-fronted targets (like this one, partially), the decision is legitimately "Not Tested (CDN-fronted)" — but it must be recorded, not silently omitted. On shared hosting / direct-origin targets, this would catch the exact gap this engagement demonstrates.
+**Status:** MERGED 2026-11-05 — Network/DNS Exposure mandatory row added to SKILL.md COVERAGE ACCOUNTING; validate_findings.py already had network/infrastructure row warning
+
+---
+
+## [AUDIT-20261105-7] Injection parameter coverage ratio must be recorded and gated mechanically
+
+**Severity:** High
+  (4/50+ writable parameters tested = 8% coverage while "no injection found" verdict issued)
+**Source:** Mizmiz VAPT — Input validation testing covered only bio and fullName fields on POST /user/user/profile. DISMISSED-001 through DISMISSED-006 all test the same 2-4 parameters. STATE.md checkpoint says "Only bio/fullName tested (4 params out of estimated 50+ writable params)." functional_coverage says "Input Validation (Injection): Not Vulnerable."
+**Gap:** Step 18c already says "a 'no injection found' verdict is only valid with a recorded tested-vs-available parameter count." But validate_findings.py does not enforce this. The parameter coverage ledger in COVERAGE ACCOUNTING is described but has no mechanical check. A tester who tests 4 parameters and writes "Not Vulnerable" passes every current gate.
+**Evidence:** DISMISSED-001 through DISMISSED-006: all test bio/fullName on /user/user/profile. No other parameters tested for injection. functional_coverage "Input Validation (Injection): Not Vulnerable" with no parameter count. TESTING LEDGER has 1 row for injection: "Profile bio | bio | SQLi/XSS/SSTI | Injection | NOT VULN".
+**Proposed change:** In `validate_findings.py`, add a check when functional_coverage contains "Injection: Not Vulnerable" or "Injection: Tested":
+1. Count DISMISSED entries with class="Injection" — extract unique endpoints.
+2. Compare against endpoints_enumerated from coverage.
+3. If unique-injection-tested-endpoints / endpoints_enumerated < 0.3 (30%), emit WARNING: "Injection tested on N of M endpoints (X%). Step 18c requires recorded tested-vs-available count."
+
+This does not block — it warns — because some endpoints genuinely have no injectable parameters. But the warning surfaces the gap for the auditor and lead.
+
+**Risk of this change:** May produce false warnings on targets where most endpoints are read-only GETs with no injectable parameters. Mitigation: the threshold is 30% (low), and it is a warning not a blocker. The tester can annotate the warning with "N endpoints have no writable parameters — effective coverage is X/Y."
+**Status:** MERGED 2026-11-05 — injection ratio check added to validate_findings.py check_process_artifacts; step 18c threshold qualification added to SKILL.md
+
+---
+
+## [AUDIT-20261105-8] WebSocket event authorization testing must have a coverage artifact
+
+**Severity:** Medium
+  (60+ WebSocket events with ~90% untested for authorization while "Tested" verdict issued)
+**Source:** Mizmiz VAPT — Target has 2 WebSocket endpoints (socket/, gameplay-socket/) with 60+ event types including moderation events (ban, mute, add:moderator, delete:moderator). 37 WebSocket evidence files cover basic auth testing (connection-level: no-token, valid-token, invalid-token, wrong-origin). Event-level authorization testing was NOT performed. functional_coverage says "WebSocket Security: Tested ... representative sample tested."
+**Gap:** The skill's adaptive branch for WebSocket mentions event authorization but does not mandate a coverage artifact. A tester can test connection-level auth (which is trivial) and report "Tested" without testing event-level authorization (which is where the bugs are).
+**Evidence:** STATE.md: "WebSocket event authorization is ~90% untested (60+ events)." Evidence files WS-01 through WS-10 test connection auth only. LIVE-TC11 files test some moderation endpoints via HTTP but not via WebSocket events. Functional_coverage: "WebSocket Security: Tested ... Full event-by-event authorization testing was not exhaustive."
+**Proposed change:** In `references/methodology.md` WebSocket section (or in SKILL.md step 21 under API security), add:
+
+```
+**WebSocket event coverage artifact.** For targets with WebSocket endpoints,
+produce intel/phase-12-websocket-events.md listing:
+- Every distinct event type observed or extracted from JS
+- For each event: tested for connection-auth / event-auth / cross-user / no-auth
+- Verdict per event
+
+A functional_coverage "WebSocket Security: Tested" verdict is only valid when
+this artifact exists and covers >= 80% of discovered event types. Connection-level
+auth testing alone does not satisfy the coverage requirement.
+```
+
+**Risk of this change:** WebSocket event enumeration can be labor-intensive (60+ events in this case). The 80% threshold may force testing of low-value events. Mitigation: the tester can mark low-value events as "N/A — read-only broadcast" with a reason. The artifact forces the conscious decision, not the testing of every event.
+**Status:** MERGED 2026-11-05 — WebSocket event coverage artifact requirement added to SKILL.md COVERAGE ACCOUNTING
+
+---
+
+## [AUDIT-20261105-9] STATE.md TASK GRAPH and LANES must be updated during testing, not just at setup
+
+**Severity:** Medium
+  (entire STATE.md coordination structure stale — TASK GRAPH, LANES, BUDGET all show initial values at report delivery)
+**Source:** Mizmiz VAPT — TASK GRAPH shows T02-T16 as ready/blocked (never updated to completed). LANES show status=ready/blocked. BUDGET shows spent=0 for all lanes. OWNERSHIP shows expired timestamps. Only 3 AGENT LOG entries exist (lead, verifier, adversary) — no tester AGENT LOG entries despite extensive testing.
+**Gap:** The skill's engagement-state.md reference defines STATE.md structure and update rules, but there is no gate that checks STATE.md was kept current. The pipeline agent checks STATE.md health at the end but cannot distinguish "never updated" from "correctly shows all complete." A STATE.md that was set up at Stage A and never touched again until Stage F looks identical to one that was maintained — except the AGENT LOG and task status fields are stale.
+**Evidence:** STATE.md TASK GRAPH: all tasks ready/blocked. LANES: all ready/blocked. BUDGET: all spent=0. pipeline-health-report.json: "TASK GRAPH shows T02-T16 ready/blocked, LANES ready/blocked, BUDGET spent=0, OWNERSHIP expired... none updated after testing."
+**Proposed change:** In `validate_findings.py` or `vapt-pipeline`, add a consistency check:
+1. If TRACKER.json shows `D_test: completed` but STATE.md TASK GRAPH has zero tasks marked `done` or `completed`, emit WARNING: "TASK GRAPH not updated during testing — coordination trail is unreliable."
+2. If AGENT LOG has zero tester entries but findings exist, emit WARNING: "No tester AGENT LOG entries — testing trail is reconstructed, not contemporaneous."
+
+**Risk of this change:** Adds STATE.md parsing to the pipeline check. Low risk — the check is advisory (WARNING), not blocking. The real risk is that enforcing STATE.md updates adds overhead during fast-paced testing. Mitigation: the minimum update is one line per task completion ("T02: done") — the overhead is negligible compared to the audit trail value.
+**Status:** MERGED 2026-11-05 — TASK GRAPH staleness and tester AGENT LOG checks added to validate_findings.py
+
+---
+
+## [AUDIT-20261105-10] Primary business workflow must be named and tracked as a D3 gate check
+
+**Severity:** Medium
+  (live streaming + gifting = the platform's raison d'etre, exercised only at surface level)
+**Source:** Mizmiz VAPT — Target is a "TikTok-like live video streaming platform." The primary business workflow is: user goes live -> viewers join -> viewers send gifts (coins) -> streamer receives diamonds -> cash out via PayPal. This workflow was NEVER exercised end-to-end for business logic testing. Live streaming was tested for some IDOR (LIVE-TC series) but not for business logic (price tampering, race conditions, step skipping). Wallet race condition (ANO-04) explicitly UNTESTED.
+**Gap:** Step 19 says "exercise the primary workflow end to end — This is not optional." Step 4 says "Write down what the application is for in one sentence." The skill connects these conceptually but D3 gate (step 23c) does not check that the named workflow was actually exercised. A tester can name the workflow at Stage A and never test it, and no gate catches the gap.
+**Evidence:** STATE.md OBJECTIVE names the crown jewel ("wallet/gifting financial operations"). CHECKPOINT COGNITION §6 ranks "Wallet Gift Race Condition" as HIGH priority. ANO-04: "race test FAILED due to token expiry, NOT a valid negative result." ANO-06: "Gift price tampering — need comparison with catalog price." Both UNRESOLVED at delivery.
+**Proposed change:** In step 23c (D3 coverage gate), add check 9:
+
+```
+9. **Was the primary business workflow exercised end-to-end?** The workflow
+   named at step 4 must have TESTING LEDGER rows covering: (a) the happy path
+   completed, (b) price/quantity/ID tampering, (c) step skipping,
+   (d) race condition test (or explicit "could not test because X").
+   Testing login, registration and profile management is not testing the
+   application — it is testing the doorway.
+```
+
+**Risk of this change:** Subjective — "primary business workflow" requires judgment to identify. Some targets have ambiguous workflows. Mitigation: the workflow was already named at step 4. The gate only checks that what was named was also tested. If the tester named the wrong workflow, that is a step 4 failure, not a step 23c false positive.
+**Status:** MERGED 2026-11-05 — check 9 (primary workflow gate) added to SKILL.md D3 coverage gate step 23c
+
+---
+
+## [AUDIT-20261105-11] engagement.json must not be left as an unfilled template when findings.json has data
+
+**Severity:** Low
+  (engagement.json shows phases_done=0, endpoints=0, hosts_tested=0 while findings.json has 12/12 phases and 76 endpoints)
+**Source:** Mizmiz VAPT — engagement.json has `phase_log: []`, `coverage.phases_done: 0`, `coverage.endpoints_enumerated: 0`, `assets: []`, `reallocation: ""`. findings.json has the real values. The report builder reads findings.json so the report is unaffected, but any tool reading engagement.json sees zero coverage.
+**Gap:** Step 2 says "Seed engagement.json from the template" but no step says "keep engagement.json current." The two-file architecture (engagement.json for scope/metadata, findings.json for findings and coverage) creates a sync hazard. Pipeline report identified this but it was not resolved.
+**Evidence:** pipeline-health-report.json: "engagement.json is an unfilled template: phase_log=[], coverage all 0 ... findings.json holds the real values."
+**Proposed change:** In `validate_findings.py`, add: if engagement.json exists and `coverage.phases_done == 0` while findings.json has findings, emit WARNING: "engagement.json coverage not populated — stale template." This is a reminder, not a blocker.
+
+Alternatively, consider deprecating the coverage fields in engagement.json and making findings.json the single source of truth for all coverage data (it already is in practice).
+
+**Risk of this change:** Minimal. The warning is advisory. The larger question (single vs dual source of truth) is an architectural decision beyond this proposal's scope.
+**Status:** MERGED 2026-11-05 — engagement.json staleness warning added to validate_findings.py
+
+---
+
+## [AUDIT-20261105-12] Negative controls must be evidenced for recon steps, not assumed
+
+**Severity:** Medium
+  (no NXDOMAIN / closed-port / random-404 controls recorded for any enumeration step)
+**Source:** Mizmiz VAPT — Step 4b mandates "3 random names NXDOMAIN before a hostname sweep counts; >=1 closed port before any OPEN does; a random path 404 before a directory scan does." Zero negative control evidence exists. Pipeline report: "no NXDOMAIN / closed-port / random-404 control to verify; 'no X found' claims for these steps cannot be checked from artifacts."
+**Gap:** Step 4b describes the requirement but validate_findings.py does not check for it. The pipeline agent checks and reports it as a WARNING but the warning has no teeth — it does not block the gate. On a target with wildcard DNS (GoDaddy wildcard cert was noted), every hostname "resolves" and any sweep result is void.
+**Evidence:** GoDaddy wildcard cert on *.mizmiz.com noted in STATE.md. Zero negative control artifacts. Pipeline report: "No phase-02 hostname sweep, port scan or path-scan artifacts in intel/."
+**Proposed change:** In `validate_findings.py`, add: if intel/ directory exists and contains hostname-sweep or path-scan results, check for a companion negative-control file (e.g., `intel/<host>/negative-controls.json` with NXDOMAIN/closed-port/404 entries). If results exist without controls, emit WARNING: "Enumeration results without negative controls — results may be void (wildcard/catch-all)."
+
+Also in step 4b, add: "Record negative controls in `intel/<host>/negative-controls.json`. Without this file, downstream tools cannot distinguish real results from wildcard responses."
+
+**Risk of this change:** Adds a file to create during recon. Marginal overhead. The real risk is that recon.sh would need updating to produce this file automatically — that is a script change, not a skill change, and should be proposed to the script maintainer separately.
+**Status:** MERGED 2026-11-05 — negative controls recording requirement added to SKILL.md step 4b
+
+---
+
+## PROP-013 — Automatic candidate promotion for VULNERABLE evidence — closing the finding gap
+
+**Severity:** Process — Critical
+**Source:** IAPP-MIZMIZ-VAPT-2026-001 engagement retrospective
+**Gap:** The engagement collected 1041 evidence files and produced 37 VULNERABLE verdicts, yet
+only 16 findings were created — a 43% promotion rate. Over half of all confirmed-vulnerable
+evidence never became a candidate, let alone a finding. The gap has five root causes:
+(1) no automatic candidate creation when evidence reaches verdict=VULNERABLE; the operator must
+manually create each candidate, and under time pressure many are silently dropped;
+(2) no-auth sweep evidence showing HTTP 200 OK on protected endpoints does not auto-generate
+candidates with category `missing-authentication`;
+(3) header and configuration analysis results (missing security headers, misconfigurations)
+remain as evidence-only observations and are never promoted to findings at appropriate severity;
+(4) PLAUSIBLE evidence is silently dismissed instead of being moved to observations with a
+retest caveat;
+(5) IDOR/BOLA findings across multiple endpoints are grouped too aggressively — 10 distinct
+IDOR endpoints with different data types and operations were collapsed into 1 finding, hiding
+the true scope of the access-control failure.
+**Evidence:**
+- 1041 evidence files produced during the engagement
+- 37 evidence files with verdict=VULNERABLE
+- 16 findings created in findings.json
+- 43% promotion rate (16/37) — 21 confirmed-vulnerable evidence items never became findings
+- No-auth sweep: multiple endpoints returned HTTP 200 OK without authentication; no candidates
+  generated for the class `missing-authentication`
+- Header findings: security header analysis completed but results stayed in evidence/ with no
+  corresponding candidates or findings
+- PLAUSIBLE evidence: items with verdict=PLAUSIBLE silently dropped — no observation, no retest
+  note, no dismissed entry
+- IDOR grouping: 10 IDOR endpoints exposing different data types (user profiles, streams,
+  wallets, moderation actions) collapsed into a single finding, misrepresenting the scope
+**Proposed change:** Add five rules to `SKILL.md` in the candidate triage / D3 gate / execution
+loop sections:
+
+1. **Auto-candidate for VULNERABLE evidence.** Every evidence file with verdict=VULNERABLE MUST
+   generate a candidate entry in `candidates.json`. The operator MUST NOT skip this step. If the
+   execution loop produces a VULNERABLE verdict, the next action is writing the candidate — not
+   continuing to the next test. This is the mechanical form of "nothing confirmed-vulnerable is
+   silently dropped."
+
+2. **No-auth sweep → candidate.** No-auth sweep evidence showing HTTP 200 OK on an endpoint
+   that should require authentication MUST each generate a separate candidate with category
+   `missing-authentication`. A batch of 200-OK no-auth results is not one finding — each
+   endpoint may expose different data and carry different impact.
+
+3. **Header/config findings promotion.** Security header analysis results (missing headers,
+   misconfigurations such as missing `Strict-Transport-Security`, `X-Content-Type-Options`,
+   `Content-Security-Policy`, or permissive CORS) MUST generate findings at appropriate severity,
+   not remain as evidence-only observations. An evidence file that documents a security gap is
+   not a finding until it enters `candidates.json` and clears the gate.
+
+4. **PLAUSIBLE → observations.** Evidence with verdict=PLAUSIBLE MUST be moved to the
+   `observations` array in `findings.json` with a retest caveat ("could not confirm
+   exploitability within the testing window — retest recommended"), never silently dismissed.
+   A PLAUSIBLE verdict is not a negative — it is an unfinished test that the client should know
+   about.
+
+5. **Individual IDOR/BOLA reporting.** IDOR/BOLA findings across multiple endpoints MUST be
+   reported individually when endpoints expose different data or perform different operations.
+   Grouping is only permitted for truly identical behaviour on the same data type (e.g., three
+   `/users/{id}` variants that all return the same user-profile JSON). Ten endpoints exposing
+   user data, stream data, wallet balances, and moderation controls are ten findings, not one —
+   the severity, impact, and remediation differ for each.
+
+**Risk of this change:**
+- **False positive inflation.** Mandatory candidate creation for every VULNERABLE verdict could
+  increase the candidate count substantially. On a target with many low-severity header issues,
+  this could produce a large number of Low findings that dilute the report's signal. Mitigation:
+  the nine-gate pipeline, verifier, and adversary still filter — the rule adds candidates, not
+  findings. Also, header findings can be legitimately grouped by class (all missing headers in
+  one finding) as long as each header type is named.
+- **Report bloat from individual IDOR reporting.** Reporting 10 IDOR endpoints individually
+  increases report length. Mitigation: the report builder can group them visually under a
+  "Broken Access Control" heading while keeping them as separate findings for severity and
+  remediation tracking. The alternative — one finding that says "IDOR exists somewhere" — is
+  worse for the client.
+- **PLAUSIBLE → observations creates unverified entries.** An observation the client cannot act
+  on (no PoC, no confirmed exploit) has limited value. Mitigation: the retest caveat makes the
+  status explicit. An observation is better than silence — silence means the tester never looked.
+**Status:** PROPOSED

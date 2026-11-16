@@ -54,7 +54,7 @@ for p in glob.glob(os.path.join(ROOT, 'scripts', '*')):
 
 # ---- 3. agent roster: SKILL.md table vs files on disk --------------------
 skill = read(os.path.join(ROOT, 'SKILL.md'))
-listed = set(re.findall(r'`(vapt-[a-z]+)`', skill))
+listed = set(re.findall(r'`(vapt-[a-z-]+)`', skill))
 on_disk = {os.path.basename(a)[:-3] for a in agent_files}
 for a in sorted(on_disk - listed):
     warns.append(f'agent {a} exists but is not named in SKILL.md')

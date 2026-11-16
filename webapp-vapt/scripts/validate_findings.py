@@ -17,6 +17,7 @@ Exit codes:
 """
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -300,6 +301,55 @@ def check_finding(f, idx, rep, seen_ids):
         rep.warn(where, "validation.fp_checks missing — record which "
                  "false-positive checks were applied (Gate 6)")
 
+    # --- GAP 1: state-change verification for write/mutation findings ---
+    desc_lower = (f.get("description") or "").lower()
+    title_lower = (f.get("title") or "").lower()
+    state_change_keywords = ("state change", "deactivat", "modif", "escalat",
+                             "role change", "mass assign", "privilege", "delet",
+                             "updat", "write", "mutation")
+    is_state_change = any(kw in desc_lower or kw in title_lower
+                          for kw in state_change_keywords)
+    if is_state_change:
+        scv = v.get("state_change_verified")
+        if scv is None:
+            rep.err(where, "write/mutation finding must set "
+                    "validation.state_change_verified (true/false)")
+        elif scv is True:
+            if not v.get("state_before_evidence"):
+                rep.err(where, "state_change_verified=true but "
+                        "state_before_evidence is empty — cite the "
+                        "evidence file showing the before-state")
+            if not v.get("state_after_evidence"):
+                rep.err(where, "state_change_verified=true but "
+                        "state_after_evidence is empty — cite the "
+                        "evidence file showing the after-state")
+        elif scv is False:
+            adv_verdict = (v.get("adversary_verdict") or "").upper()
+            if adv_verdict == "NEEDS-EVIDENCE":
+                rep.warn(where, "state_change_verified=false but adversary "
+                         "verdict is NEEDS-EVIDENCE — finding ships with "
+                         "caveat. Re-test recommended for next engagement")
+            else:
+                rep.err(where, "state_change_verified=false — a write/mutation "
+                        "finding without demonstrated before/after state cannot "
+                        "ship. Re-test or downgrade to NEEDS-EVIDENCE")
+
+    # --- GAP 7: candidate_id traceability ---
+    if not f.get("candidate_id"):
+        rep.warn(where, "candidate_id missing — every finding must trace "
+                 "to a CAND-NNN in candidates.json")
+
+    # --- GAP 2: IDOR cross-account control matrix ---
+    is_idor = any(kw in desc_lower or kw in title_lower
+                  for kw in ("idor", "insecure direct object",
+                             "broken access control", "unauthorized access"))
+    if is_idor:
+        ct = (v.get("control_test") or "").lower()
+        if not any(kw in ct for kw in ("matrix", "cross-account", "cross-user",
+                                       "two user", "2x2", "own-user", "other-user")):
+            rep.warn(where, "IDOR finding should have a cross-account control "
+                     "matrix (2x2 minimum) in validation.control_test")
+
     # --- content quality ---
     steps = f.get("steps_to_reproduce")
     if isinstance(steps, list) and len(steps) < 2:
@@ -309,6 +359,23 @@ def check_finding(f, idx, rep, seen_ids):
     if len(poc.strip()) < 40:
         rep.err(where, "poc is too thin to reproduce — include the actual "
                        "request and the observed response")
+    else:
+        if re.search(
+                r"https?://[a-zA-Z0-9._-]+\.[a-z]{2,}[A-Z]", poc):
+            rep.warn(where, "poc contains a malformed URL (hostname concatenated "
+                            "with method/text without a path separator) — not "
+                            "reproducible as written")
+        # Check for actual HTTP content vs narration/summaries
+        has_http_method = bool(re.search(
+            r"^(GET|POST|PUT|PATCH|DELETE|OPTIONS|HEAD)\s+/", poc, re.MULTILINE))
+        has_http_response = bool(re.search(
+            r"^HTTP/[12]\.[012]\s+\d{3}", poc, re.MULTILINE))
+        if not has_http_method and not has_http_response:
+            rep.warn(where,
+                     "poc appears to be a summary/narration — must contain "
+                     "the ACTUAL HTTP request (e.g. 'POST /api/...') and "
+                     "response (e.g. 'HTTP/1.1 200 OK'). See PoC format rule "
+                     "in SKILL.md")
 
     rc = f.get("retest_criteria") or ""
     if len(rc.strip()) < 30:
@@ -320,14 +387,22 @@ def check_finding(f, idx, rep, seen_ids):
         rep.warn(where, "affected_scope missing — state whether sibling "
                         "endpoints share the root cause")
     if not f.get("risk_rationale"):
-        rep.warn(where, "risk_rationale missing — justify the assigned severity")
+        if sev in ("critical", "high", "medium"):
+            rep.err(where, "risk_rationale REQUIRED for Critical/High/Medium — "
+                           "justify the assigned severity band")
+        else:
+            rep.warn(where, "risk_rationale missing — justify the assigned severity")
     if not f.get("owasp_top10"):
         rep.warn(where, "owasp_top10 missing — map to OWASP Top 10 category")
     if not f.get("wstg"):
         rep.warn(where, "wstg missing — map to WSTG test ID")
     if not f.get("attack_scenario"):
-        rep.warn(where, "attack_scenario missing — describe the realistic "
-                        "attack path (rendered in the report)")
+        if sev in ("critical", "high", "medium"):
+            rep.err(where, "attack_scenario REQUIRED for Critical/High/Medium — "
+                           "describe the realistic attack path (rendered in report)")
+        else:
+            rep.warn(where, "attack_scenario missing — describe the realistic "
+                            "attack path (rendered in the report)")
 
     # --- param_location ---
     pl = f.get("param_location")
@@ -710,6 +785,452 @@ def check_disclosure(data, rep):
                 "accounts were modified but no cleanup artifacts are listed")
 
 
+def check_manifest(rep, base):
+    """Verify evidence chain integrity via MANIFEST.sha256."""
+    manifest = base / "evidence" / "MANIFEST.sha256"
+    if not manifest.is_file():
+        evidence_dir = base / "evidence"
+        if evidence_dir.is_dir() and any(evidence_dir.iterdir()):
+            rep.warn("evidence/MANIFEST.sha256",
+                     "manifest not found but evidence files exist — "
+                     "evidence chain has no tamper detection. "
+                     "Re-capture or generate manifest for existing files.")
+        return
+
+    mismatches = []
+    missing = []
+    verified = 0
+    try:
+        for line in manifest.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            parts = line.split("  ", 3)
+            if len(parts) < 2:
+                continue
+            expected_hash, filename = parts[0], parts[1]
+            filepath = base / "evidence" / filename
+            if not filepath.is_file():
+                missing.append(filename)
+                continue
+            actual_hash = hashlib.sha256(filepath.read_bytes()).hexdigest()
+            if actual_hash != expected_hash:
+                mismatches.append(filename)
+            else:
+                verified += 1
+    except OSError:
+        rep.warn("evidence/MANIFEST.sha256", "could not read manifest file")
+        return
+
+    if mismatches:
+        rep.err("evidence/MANIFEST.sha256",
+                f"HASH MISMATCH — {len(mismatches)} evidence file(s) modified "
+                f"after capture: {', '.join(mismatches)}. Evidence chain is "
+                f"broken. Investigate before proceeding.")
+    if missing:
+        rep.warn("evidence/MANIFEST.sha256",
+                 f"{len(missing)} file(s) in manifest not found on disk: "
+                 f"{', '.join(missing)}")
+    if verified > 0 and not mismatches:
+        print(f"  MANIFEST: {verified} evidence file(s) verified, "
+              f"chain intact.")
+
+
+def check_process_artifacts(data, rep, base):
+    """Validate process artifacts beyond findings.json.
+
+    These checks enforce the skill's process mandates that were previously
+    documentation-only. Without them, an operator can skip testing ledger,
+    candidates pipeline, coverage challenge, browser.py on SPAs, etc. and
+    the validator still passes.
+    """
+
+    # --- Evidence chain cryptographic integrity ---
+    check_manifest(rep, base)
+
+    # --- GAP 1: candidates.json validation ---
+    cand_path = base / "candidates.json"
+    if cand_path.is_file():
+        try:
+            cand = json.loads(cand_path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            cand = None
+        if isinstance(cand, dict):
+            dismissed = cand.get("dismissed") or []
+            candidates = cand.get("candidates") or []
+            findings_count = len(data.get("findings") or [])
+            if findings_count > 3 and len(dismissed) == 0:
+                rep.err("candidates.json",
+                        "dismissed array is empty despite "
+                        f"{findings_count} findings — negative test results "
+                        "(SSRF not vuln, SQLi not vuln, etc.) must be logged "
+                        "as dismissed candidates so 'Not Vulnerable' is "
+                        "auditable. An empty dismissed array means the "
+                        "auditor cannot verify what was tested and found clean.")
+            elif 0 < len(dismissed) < 5 and findings_count > 3:
+                rep.warn("candidates.json",
+                         f"only {len(dismissed)} dismissed candidates for "
+                         f"{findings_count} findings — expected at least "
+                         f"SQLi, XSS, SSTI, CSRF, CORS, path traversal, "
+                         f"command injection to be logged as negative results")
+            # Validate dismissed entry structure
+            for di, d in enumerate(dismissed):
+                dw = f"candidates.json dismissed[{di}]"
+                if not d.get("id"):
+                    rep.warn(dw, "missing id (expected DISMISSED-NNN)")
+                if not d.get("reason"):
+                    rep.err(dw, "missing reason — dismissed entry must explain "
+                                "what was tested and why it's not vulnerable")
+            untriaged = [c for c in candidates
+                         if not c.get("disposition") and not c.get("triage")]
+            if untriaged:
+                rep.err("candidates.json",
+                        f"{len(untriaged)} candidate(s) have no triage "
+                        f"decision (disposition/triage field). Stage D3 gate "
+                        f"question 5 requires every candidate to be triaged.")
+    elif (data.get("findings") or []):
+        rep.warn("candidates.json",
+                 "file not found in engagement directory — the candidate "
+                 "pipeline is unauditable without it")
+
+    # --- GAP 2 + 3 + 11 + 13: STATE.md process checks ---
+    state_path = base / "STATE.md"
+    if state_path.is_file():
+        try:
+            state_text = state_path.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            state_text = ""
+
+        # Testing Ledger completeness
+        ledger_match = re.findall(
+            r"^\|[^|]+\|[^|]+\|[^|]+\|[^|]+\|",
+            state_text, re.MULTILINE)
+        ledger_rows = max(0, len(ledger_match) - 1)  # subtract header
+        ep_count = (data.get("coverage") or {}).get("endpoints_enumerated", 0)
+        if isinstance(ep_count, int) and ep_count > 10 and ledger_rows < ep_count * 0.3:
+            rep.err("STATE.md (TESTING LEDGER)",
+                    f"only {ledger_rows} testing ledger rows for "
+                    f"{ep_count} enumerated endpoints. The ledger is the "
+                    f"ONLY artifact proving testing happened. Stage D3 gate "
+                    f"requires parameter coverage >= 80%.")
+
+        # Anomalies ledger resolution (AUDIT-20261105-4: upgraded to BLOCKING)
+        if re.search(r"ANOMAL", state_text, re.I):
+            ano_section = state_text[state_text.lower().find("anomal"):]
+            ano_entries = re.findall(r"###\s+(ANO-\d+)", ano_section)
+            unresolved = []
+            for ano_id in ano_entries:
+                # Find the block for this anomaly (stop at next ### or ##)
+                pattern = re.compile(
+                    rf"###\s+{re.escape(ano_id)}.*?(?=###\s|##\s[^#]|\Z)",
+                    re.DOTALL)
+                m = pattern.search(ano_section)
+                if m:
+                    block = m.group(0).lower()
+                    # Must match actual resolution, not "unresolved"
+                    is_resolved = bool(re.search(
+                        r"(?<![un])resolved|(?:^|\W)closed(?:\W|$)|"
+                        r"disproved|false.positive|"
+                        r"could not resolve because|"
+                        r"promoted to .+(?:CRITICAL|HIGH|MEDIUM|LOW)-\d{3}",
+                        block))
+                    if not is_resolved:
+                        unresolved.append(ano_id)
+            if unresolved:
+                rep.err("STATE.md (ANOMALIES)",
+                        f"{len(unresolved)} unresolved anomaly(ies): "
+                        f"{', '.join(unresolved)}. D3 gate check 4 — zero "
+                        f"open anomalies required before report delivery. "
+                        f"Resolve each or mark 'could not resolve because X'.")
+
+        # Coverage Challenge answered
+        if "COVERAGE CHALLENGE" in state_text:
+            cc_section = state_text[state_text.find("COVERAGE CHALLENGE"):]
+            if re.search(r"awaiting|not performed|pending|TBD", cc_section[:300], re.I):
+                rep.err("STATE.md (COVERAGE CHALLENGE)",
+                        "coverage challenge not completed. D3 gate item 7 — "
+                        "name three things NOT tested and justify each. "
+                        "Solo engagements must self-administer this.")
+
+        # Checkpoint cognition entries
+        cognition_count = len(re.findall(r"CHECKPOINT COGNITION|cognition", state_text, re.I))
+        findings_count = len(data.get("findings") or [])
+        if findings_count > 5 and cognition_count == 0:
+            rep.warn("STATE.md (CHECKPOINT COGNITION)",
+                     "no checkpoint cognition entries found. The lead's "
+                     "7-question strategic loop must run at EVERY checkpoint.")
+
+        # AUDIT-20261105-9 — TASK GRAPH staleness check
+        if re.search(r"TASK GRAPH", state_text):
+            done_tasks = len(re.findall(
+                r"status\s*=\s*done|status\s*=\s*completed",
+                state_text, re.I))
+            if done_tasks == 0 and findings_count > 0:
+                rep.warn("STATE.md (TASK GRAPH)",
+                         "TASK GRAPH has zero tasks marked done/completed "
+                         "but findings exist. Coordination trail is "
+                         "unreliable — update TASK GRAPH during testing, "
+                         "not just at setup.")
+        if findings_count > 0:
+            tester_logs = len(re.findall(
+                r"vapt-tester.*(?:DISPATCHED|completed|done)",
+                state_text, re.I))
+            if tester_logs == 0:
+                rep.warn("STATE.md (AGENT LOG)",
+                         "no tester AGENT LOG entries but findings exist. "
+                         "Testing trail is reconstructed, not contemporaneous.")
+
+        # Mandatory agent dispatch check
+        crit_high = [f for f in (data.get("findings") or [])
+                     if (f.get("severity") or "").lower() in ("critical", "high")]
+        if crit_high:
+            has_reproduction = bool(re.search(r"REPRODUCTION", state_text))
+            has_verdicts = bool(re.search(r"VERDICTS?", state_text))
+            has_dispatch_log = bool(re.search(
+                r"AGENT DISPATCH LOG|vapt-verifier.*DISPATCHED|vapt-adversary.*DISPATCHED",
+                state_text, re.I))
+            if not has_reproduction and not has_dispatch_log:
+                rep.err("STATE.md (AGENT DISPATCH)",
+                        f"{len(crit_high)} Critical/High finding(s) but no "
+                        f"REPRODUCTION entry and no agent dispatch log. "
+                        f"vapt-verifier must independently reproduce every "
+                        f"Critical/High before the report. See Mandatory "
+                        f"Agent Dispatch Gate in SKILL.md.")
+            if not has_verdicts and not has_dispatch_log:
+                rep.err("STATE.md (AGENT DISPATCH)",
+                        f"{len(crit_high)} Critical/High finding(s) but no "
+                        f"VERDICTS entry and no agent dispatch log. "
+                        f"vapt-adversary must review every Critical/High "
+                        f"before the report. See Mandatory Agent Dispatch "
+                        f"Gate in SKILL.md.")
+        if findings_count > 0:
+            has_pipeline = bool(re.search(
+                r"vapt-pipeline.*DISPATCHED|PIPELINE.*CHECK|pipeline.*health",
+                state_text, re.I))
+            if not has_pipeline:
+                rep.warn("STATE.md (AGENT DISPATCH)",
+                         "no vapt-pipeline dispatch recorded. Pipeline "
+                         "health check should run before the report build.")
+            has_chain = bool(re.search(
+                r"vapt-chain-researcher.*DISPATCHED|CHAIN.*RESEARCH|attack.chain.*analysis",
+                state_text, re.I))
+            if not has_chain and findings_count > 2:
+                rep.warn("STATE.md (AGENT DISPATCH)",
+                         "no vapt-chain-researcher dispatch recorded. "
+                         "Chain research identifies multi-finding attack "
+                         "paths that individual testing phases miss.")
+
+    elif (data.get("findings") or []):
+        rep.warn("STATE.md",
+                 "file not found — process artifacts are unverifiable")
+
+    # --- GAP 5: SPA gate — browser.py evidence ---
+    tech_text = ""
+    for f in (data.get("findings") or []):
+        tech_text += " " + (f.get("technical_details") or "")
+        tech_text += " " + (f.get("title") or "")
+    for o in (data.get("observations") or []):
+        tech_text += " " + (o.get("detail") or "")
+        tech_text += " " + (o.get("title") or "")
+    tech_text = tech_text.lower()
+    is_spa = bool(re.search(
+        r"next\.?js|react|angular|vue\.?js|nuxt|svelte|spa|single.page.app",
+        tech_text))
+    if is_spa:
+        evidence_dir = base / "evidence"
+        browser_evidence = []
+        if evidence_dir.is_dir():
+            for ef in evidence_dir.iterdir():
+                name = ef.name.lower()
+                if any(x in name for x in ("domxss", "dom-xss", "crawl",
+                                           "render", "browser", "shot")):
+                    browser_evidence.append(ef.name)
+        if not browser_evidence:
+            rep.err("SPA gate (step 18e)",
+                    "target is a SPA (React/Angular/Vue/Next.js detected) but "
+                    "ZERO browser.py evidence files found in evidence/. "
+                    "DOM-based XSS, runtime endpoint observation, and SPA "
+                    "crawl are non-negotiable on SPAs. Run browser.py domxss, "
+                    "crawl, and render before building the report.")
+
+    # --- GAP 7: Auth header discovery gate ---
+    eng = data.get("engagement") or {}
+    tech = eng.get("technology") or eng.get("credentials") or {}
+    has_auth_findings = any(
+        (f.get("severity") or "").lower() in ("critical", "high", "medium")
+        and re.search(r"auth|session|token|jwt|cookie", (f.get("title") or "").lower())
+        for f in (data.get("findings") or []))
+    if has_auth_findings or any(
+            fc.get("decision") == "Tested" for fc in (data.get("functional_coverage") or [])
+            if "auth" in (fc.get("function") or "").lower()):
+        auth_mech = tech.get("auth_mechanism") or tech.get("auth_header") or ""
+        if not auth_mech and not isinstance(tech, str):
+            rep.warn("engagement.technology.auth_mechanism",
+                     "authenticated testing was performed but auth mechanism "
+                     "is not recorded. Step 15a — extract header name, format, "
+                     "companions, cookies from proxy traffic BEFORE testing.")
+
+    # --- GAP 6: Client-side encryption harness ---
+    has_crypto = bool(re.search(
+        r"encrypt|aes|rsa|cipher|crypto|obfuscat|sign.*request|hmac",
+        tech_text))
+    if has_crypto:
+        harness_recorded = bool(re.search(
+            r"harness|decrypt|replay.tool|encryption.bypass",
+            tech_text))
+        if not harness_recorded:
+            rep.warn("encryption harness (step 14e)",
+                     "client-side encryption detected in findings/observations "
+                     "but no encryption harness is documented. Without a "
+                     "working harness, every injection and parameter-tampering "
+                     "test result is void.")
+
+    # --- GAP 16: N/A budget reallocation (upgrade to BLOCKING) ---
+    log = data.get("phase_log") or []
+    na_phases = [p for p in log
+                 if str(p.get("status", "")).strip().lower().startswith("not applicable")]
+    if len(na_phases) >= 2:
+        limits = " ".join(((data.get("scope") or {}).get("limitations") or [])).lower()
+        if not re.search(r"reallocat|redirect|instead spent|budget", limits):
+            rep.err("phase_log (N/A reallocation)",
+                    f"{len(na_phases)} phases are Not Applicable but "
+                    f"scope.limitations records no reallocation. BLOCKING — "
+                    f"N/A is freed budget. Record where that effort went.")
+
+    # --- GAP 17: Solo justification (upgrade to BLOCKING) ---
+    if state_path.is_file() and not (eng.get("solo_justification") or ""):
+        try:
+            st = state_path.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            st = ""
+        actors = set()
+        for m in re.finditer(r"(?:^|\n)\s*(?:AGENT|Actor|Lane)\b[:\s]+(\S+)", st):
+            actors.add(m.group(1).lower())
+        for m in re.finditer(r"owner=(vapt-[a-z-]+|operator)", st, re.I):
+            actors.add(m.group(1).lower())
+        for m in re.finditer(r"###\s+\d[^·]*·\s*(vapt-[a-z-]+|operator)\s*·", st):
+            actors.add(m.group(1).lower())
+        if len(actors) <= 1 and len(data.get("findings") or []) > 5:
+            rep.err("team (step 0)",
+                    f"solo engagement with {len(data.get('findings') or [])} "
+                    f"findings and no solo_justification. 'Run as a company' "
+                    f"is the DEFAULT. Record solo_justification in "
+                    f"engagement.json or dispatch the full agent team.")
+
+    # --- GAP 8: Mandatory session depth checks ---
+    fcov = data.get("functional_coverage") or []
+    fn_text = " ".join((r.get("function") or "") + " " + (r.get("note") or "")
+                       for r in fcov).lower()
+    session_tests = ["fixation", "logout", "concurrent", "token validation"]
+    if any("session" in (r.get("function") or "").lower() for r in fcov):
+        missing_session = [t for t in session_tests
+                           if t not in fn_text]
+        if len(missing_session) >= 3:
+            rep.warn("functional_coverage (step 16a)",
+                     f"session management row exists but {len(missing_session)} "
+                     f"of 4 mandatory depth checks not documented: "
+                     f"{', '.join(missing_session)}. Each is a recorded "
+                     f"decision, not optional.")
+
+    # --- GAP 6 (new): Evidence file existence check ---
+    evidence_dir = base / "evidence"
+    for f in (data.get("findings") or []):
+        v = f.get("validation") or {}
+        ef = v.get("evidence_file") or ""
+        if ef:
+            for ef_part in ef.split(","):
+                ef_part = ef_part.strip()
+                if ef_part:
+                    ef_path = base / ef_part
+                    if not ef_path.is_file():
+                        rep.warn(f"findings ({f.get('id', '?')})",
+                                 f"evidence_file '{ef_part}' not found on disk "
+                                 f"— broken evidence chain")
+                    elif ef_path.stat().st_size < 100:
+                        rep.warn(f"findings ({f.get('id', '?')})",
+                                 f"evidence_file '{ef_part}' is under 100 bytes "
+                                 f"— likely a stub or failed capture")
+
+    # --- AUDIT-20261105-7: Injection coverage ratio ---
+    fcov = data.get("functional_coverage") or []
+    injection_fc = [r for r in fcov
+                    if re.search(r"inject|input.valid", (r.get("function") or "").lower())]
+    if injection_fc:
+        inj_decision = (injection_fc[0].get("decision") or "").lower()
+        if inj_decision in ("not vulnerable", "tested"):
+            cand_path = base / "candidates.json"
+            inj_endpoints = set()
+            if cand_path.is_file():
+                try:
+                    cand = json.loads(cand_path.read_text(encoding="utf-8"))
+                    for d in (cand.get("dismissed") or []):
+                        cls = (d.get("class") or d.get("category") or "").lower()
+                        if "inject" in cls or "xss" in cls or "sqli" in cls or "ssti" in cls:
+                            ep = d.get("endpoint") or d.get("url") or ""
+                            if ep:
+                                inj_endpoints.add(ep.split("?")[0])
+                except (json.JSONDecodeError, OSError):
+                    pass
+            cov = data.get("coverage") or {}
+            ep_count = cov.get("endpoints_enumerated", 0)
+            if isinstance(ep_count, int) and ep_count > 10 and len(inj_endpoints) > 0:
+                ratio = len(inj_endpoints) / ep_count
+                if ratio < 0.3:
+                    rep.warn("functional_coverage (injection ratio)",
+                             f"Injection tested on {len(inj_endpoints)} of "
+                             f"{ep_count} endpoints ({ratio:.0%}). Step 18c "
+                             f"requires a recorded tested-vs-available parameter "
+                             f"count. A <30% ratio with a 'Not Vulnerable' "
+                             f"verdict is unsupported.")
+
+    # --- AUDIT-20261105-11: engagement.json staleness ---
+    eng_path = base / "engagement.json"
+    if eng_path.is_file() and (data.get("findings") or []):
+        try:
+            eng_data = json.loads(eng_path.read_text(encoding="utf-8"))
+            eng_cov = eng_data.get("coverage") or {}
+            if eng_cov.get("phases_done", -1) == 0:
+                rep.warn("engagement.json (staleness)",
+                         "engagement.json has coverage.phases_done=0 while "
+                         "findings.json has findings. engagement.json is an "
+                         "unfilled template — populate it or adopt findings.json "
+                         "as the single source of truth for coverage data.")
+        except (json.JSONDecodeError, OSError):
+            pass
+
+    # --- Report timestamp circular dependency fix (GAP 9) ---
+    report_dir = base / "report"
+    if report_dir.is_dir():
+        report_files = list(report_dir.glob("*.html"))
+        if report_files:
+            newest_report = max(report_files, key=lambda p: p.stat().st_mtime)
+            fj_path = base / "findings.json"
+            findings_mtime = fj_path.stat().st_mtime if fj_path.is_file() else 0
+            if newest_report.stat().st_mtime < findings_mtime:
+                # Only BLOCK if there are OTHER blocking violations too
+                if rep.errors:
+                    rep.err(f"{newest_report.relative_to(base)}",
+                            f"report HTML is older than findings.json "
+                            f"(report: {time.strftime('%H:%M', time.localtime(newest_report.stat().st_mtime))}, "
+                            f"findings: {time.strftime('%H:%M', time.localtime(findings_mtime))}) "
+                            f"— rebuild before delivery")
+                else:
+                    rep.warn(f"{newest_report.relative_to(base)}",
+                             f"report HTML is older than findings.json "
+                             f"— rebuild before delivery (downgraded from blocking "
+                             f"to avoid circular dependency when this is the only issue)")
+
+    # --- Stale report check (GAP 4) ---
+    root_reports = list(base.glob("*.html"))
+    if root_reports and report_dir.is_dir():
+        for rr in root_reports:
+            if rr.name.startswith("IAPP-") or rr.name.startswith("iapp-"):
+                rep.warn(f"{rr.name}",
+                         "stale report HTML in engagement root directory — "
+                         "deliverable should be in report/ only. Remove or move "
+                         "this file to avoid sending the wrong version")
+
+
 def autofix(data):
     """Repair only what is MECHANICALLY DERIVABLE from data already present.
 
@@ -900,6 +1421,9 @@ def main():
     check_report_sections(data, rep)
     check_disclosure(data, rep)
 
+    base = path.parent
+    check_process_artifacts(data, rep, base)
+
     # cross-reference chains_with
     for f in findings:
         for ref in f.get("chains_with") or []:
@@ -934,6 +1458,17 @@ def main():
                         f"phantom id, usually left by a late-add renumber that "
                         f"did not update this section")
 
+    # AUDIT-20261016-1: attack_chains steps[].ref must point at a real finding.
+    for chain in (data.get("attack_chains") or []):
+        chain_name = chain.get("name") or chain.get("title") or "unnamed"
+        for step in (chain.get("steps") or []):
+            ref = step.get("ref") or ""
+            if ref and ref not in finding_ids:
+                rep.err(f"attack_chains ({chain_name})",
+                        f"step ref '{ref}' does not match any finding ID — "
+                        f"usually a dangling reference from a post-adversary "
+                        f"renumber. Check the correction sweep.")
+
     # Every finding rated High or above should appear in the at-a-glance list,
     # or an executive reader sees a different severity picture than the summary.
     glance_ids = scan_ids(data.get("executive_summary", {}).get("at_a_glance"))
@@ -946,7 +1481,6 @@ def main():
 
     # Every finding's evidence_file should point at a path that exists relative
     # to the findings file, so a reviewer opening the folder finds the capture.
-    base = path.parent
     for f in findings:
         ef = (f.get("validation") or {}).get("evidence_file", "")
         first = ef.split(",")[0].strip().split(" ")[0] if ef else ""
@@ -969,17 +1503,10 @@ def main():
                              f"screenshot '{sp}' does not exist — report will "
                              f"show a missing-image placeholder")
 
-    # AUDIT-20260929-8 — report HTML older than findings.json is a stale deliverable.
-    report_dir = base / "report"
-    if report_dir.is_dir():
-        fj_mtime = path.stat().st_mtime
-        for html in report_dir.glob("*.html"):
-            if html.stat().st_mtime < fj_mtime:
-                rep.err(f"report/{html.name}",
-                        f"report HTML is older than findings.json "
-                        f"(report: {time.strftime('%H:%M', time.localtime(html.stat().st_mtime))}, "
-                        f"findings: {time.strftime('%H:%M', time.localtime(fj_mtime))}) "
-                        f"— rebuild before delivery")
+    # AUDIT-20260929-8 — report HTML older than findings.json.
+    # Moved to check_process_artifacts with GAP 9 circular dependency fix:
+    # downgraded from BLOCKING to WARNING when it's the only issue, since the
+    # build itself resolves it. The check in check_process_artifacts is authoritative.
 
     # AUDIT-20260929-9 — on small all-Low reports, every finding should be in at_a_glance.
     if not any((f.get("severity") or "").lower() in ("critical", "high") for f in findings):
@@ -993,19 +1520,8 @@ def main():
                          f"the executive glance IS the finding list.")
 
     # AUDIT-20260929-6 + AUDIT-20261008-5 — solo engagement detector.
-    state_md = base / "STATE.md"
-    ej = data.get("engagement") or data.get("metadata") or {}
-    solo_just = ej.get("solo_justification") or ""
-    if state_md.is_file() and not solo_just:
-        state_text = state_md.read_text(encoding="utf-8", errors="replace")
-        actors = set()
-        for m in re.finditer(r"(?:^|\n)\s*(?:AGENT|Actor|Lane)\b[:\s]+(\S+)", state_text):
-            actors.add(m.group(1).lower())
-        if len(actors) <= 1:
-            rep.warn("team",
-                     f"STATE.md shows {'1 actor (' + next(iter(actors)) + ')' if actors else 'no AGENT/Actor/Lane lines'} "
-                     f"— 'run as a company' is the default (SKILL.md step 0). Record "
-                     f"a solo_justification in engagement.json or stand up the team.")
+    # Superseded by check_process_artifacts() GAP 17 which upgrades this to
+    # BLOCKING when findings > 5. Kept as comment for audit trail.
 
     # AUDIT-20261008-5 — Critical/High independent reproduction is enforced
     # via validation.reproductions >= 2 AND validation.fresh_session == true

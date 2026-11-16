@@ -212,6 +212,10 @@ page — the single most useful thing to know before attacking that site's authe
 |---|---|
 | WPScan (`wpscan.com/plugin/<slug>/`, `/wordpress/<ver>/`) | Best WordPress coverage. The API needs a token; the public pages do not |
 | NVD (`services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch=`) | No key needed. Keyword search is noisy — confirm with `?cveId=` for the ranges |
+| GitHub Advisory Database (`github.com/advisories`) | Ecosystem-aware — covers npm, PyPI, Maven, RubyGems, Composer, Go |
+| OSV (`api.osv.dev/v1/query`) | Cross-ecosystem aggregator; accepts package name + version directly |
+| Exploit-DB (`exploit-db.com`) | Confirms public exploit availability — escalates triage priority |
+| CISA KEV (`cisa.gov/known-exploited-vulnerabilities-catalog`) | Actively exploited = CRITICAL triage regardless of CVSS |
 | Patchstack, Wordfence Intelligence | Frequently carry WordPress issues before a CVE is assigned |
 
 **One source is not enough, and this is not a theoretical caution.** An NVD keyword search for
@@ -247,6 +251,546 @@ by a bypass fixed in 1.7.3 — reasoning that "any version below 1.7.3, includin
 is backwards. Where a published technique exists, run it. Five requests settled that one, and
 the same run corrected an attribution: the 401 on the users endpoint came from the plugin, not
 from WordPress core, which means the protection disappears if the plugin is deactivated.
+
+---
+
+## Container & orchestration exposure
+
+**Scope note:** Kubernetes and container infrastructure is typically OUT of scope for web
+application VAPT. When discovered during reconnaissance, record as attack surface and report
+as an informational finding. Test actively only when the engagement scope explicitly includes
+infrastructure.
+
+### Tells
+
+| Signal | Meaning |
+|--------|---------|
+| Port 6443 / 8443 open | Kubernetes API server |
+| Port 10250 / 10255 open | kubelet API (10255 = read-only, deprecated but still found) |
+| Port 2379 / 2380 open | etcd (cluster state store — extremely sensitive) |
+| Port 8001 open | kubectl proxy |
+| Port 30000-32767 open | NodePort services |
+| `Server: openresty` + `/dashboard/` path | Kubernetes Dashboard |
+| Response headers containing `kubernetes`, `k8s`, `kubectl` | Cluster tooling exposed |
+| Port 2375 / 2376 open | Docker daemon socket (unauthenticated = full host control) |
+| Port 5000 open | Container registry (Docker Registry, Harbor, Nexus) |
+
+### First probes (only if infrastructure is in scope)
+
+```
+GET /api                       → API server discovery (version, no auth required)
+GET /api/v1/namespaces         → namespace enumeration (tests RBAC)
+GET https://host:10250/pods    → kubelet pod listing (unauthenticated kubelet)
+GET https://host:10255/pods    → read-only kubelet
+GET /v2/_catalog               → container registry image listing
+GET /dashboard/                → Kubernetes Dashboard (auth-less?)
+curl https://host:2379/v2/keys/  → etcd key listing (extremely sensitive)
+```
+
+### Negative controls
+
+- 401/403 on `/api/v1/namespaces` → RBAC enforced (expected)
+- Port 10255 closed → read-only kubelet disabled (good)
+- etcd requires client certificate → properly configured
+- Docker socket not exposed / requires TLS client cert → properly configured
+
+### Reporting
+
+If infrastructure exposure is discovered but **out of scope**, record it as:
+- Severity: **Informational** (out of scope — document the attack surface)
+- Recommendation: "Restrict [service] to internal network, enforce mTLS/RBAC"
+
+If infrastructure is **in scope** and unauthenticated access confirmed:
+- Docker socket unauthenticated: **Critical** (full host compromise)
+- etcd unauthenticated: **Critical** (cluster secrets)
+- kubelet unauthenticated: **High** (pod control)
+- API server unauthenticated namespace listing: **High** (cluster enumeration)
+- Registry anonymous pull: **Medium** (image/secret exposure)
+- Dashboard without auth: **High** (cluster control)
+
+---
+
+## CI/CD pipeline exposure
+
+**Scope note:** CI/CD exposure is part of OWASP A03:2025 (broadened to include supply chain).
+Discovery through the web application surface is always in scope. Active testing of CI/CD
+infrastructure requires confirmation that it falls within the engagement scope.
+
+### Tells (discoverable from the web application)
+
+| Signal | Meaning |
+|--------|---------|
+| `/.git/config` returns 200 | Full repo URL, branch names, remote origin exposed |
+| `/.git/HEAD` returns 200 | Current branch reference — confirms `.git` exposure |
+| `*.js.map` files served | Source maps — full source code including build configuration |
+| `X-Jenkins` or `X-Hudson` response headers | Jenkins instance behind the same host / load balancer |
+| `/jenkins/`, `/ci/`, `/gitlab/`, `/bamboo/` discoverable | CI interface on a path prefix |
+| `<!-- Build: pipeline-123 -->` in HTML | Build version strings leak pipeline identifiers |
+| `process.env.CI`, `GITHUB_TOKEN`, `JENKINS_URL` in JS bundles | Environment variable leakage at build time |
+| GitHub Actions workflow files in public repos | `.github/workflows/*.yml` — review for injection points |
+
+### First probes
+
+```
+GET /.git/config               → repo URL, CI remote (if exposed, full git dump possible)
+GET /.git/HEAD                 → branch reference (confirms .git exposure)
+GET /jenkins/script            → Groovy console (RCE if unauthenticated)
+GET /jenkins/api/json          → build info disclosure
+GET /-/health  or  /explore    → GitLab public instance detection
+GET /repository/               → Nexus/Artifactory anonymous access
+GET /artifactory/api/system/version  → Artifactory version disclosure
+```
+For every JS bundle: check whether `<bundle-url>.map` is served.
+
+### Source-map and JS-bundle review
+
+When a `.js.map` file is accessible, it contains the complete pre-minified source. Look for:
+- API keys, tokens, secrets baked in at build time
+- Internal API endpoint URLs not visible in production
+- Build-time environment variables (`process.env.*`)
+- Comments referencing internal infrastructure, credentials, staging URLs
+
+### GitHub Actions injection patterns (source review)
+
+When the target organisation's repo is public or you have read access:
+
+```yaml
+# UNSAFE — user-controlled input directly in a run step
+- run: echo "${{ github.event.issue.title }}"          # → injection via issue title
+- run: echo "${{ github.event.pull_request.title }}"   # → injection via PR title
+- run: echo "${{ github.event.comment.body }}"         # → injection via comment
+
+# UNSAFE — pull_request_target with checkout of PR HEAD
+on: pull_request_target
+steps:
+  - uses: actions/checkout@v4
+    with:
+      ref: ${{ github.event.pull_request.head.sha }}   # → code execution in privileged context
+
+# SAFE — same expressions inside with: (passed as env, not shell-expanded)
+- uses: some-action@v1
+  with:
+    title: ${{ github.event.issue.title }}             # → OK, not shell-interpreted
+```
+Self-hosted runners with persistent filesystem → cross-workflow data leakage.
+
+### CI log secret leakage
+
+Build logs commonly contain secrets the masking rules missed:
+- `/jenkins/job/<name>/lastBuild/console` — console output
+- GitLab CI job logs (public pipelines on public repos)
+- GitHub Actions run logs (`/actions/runs/<id>/logs`)
+- Artifact downloads (may contain `.env`, config with secrets, deploy keys)
+
+### Negative controls
+
+- `/.git/` returns 403 or 404 → properly configured (web server blocks dotfiles)
+- Jenkins requires authentication on all endpoints → properly configured
+- No `.js.map` files served → build strips source maps
+- Workflow files use `${{ }}` only inside `with:` (safe), never in `run:` (unsafe)
+- Public CI pipelines show no unmasked secrets in logs
+
+### Reporting
+
+| Finding | Severity |
+|---------|----------|
+| `.git` directory exposed | **High** — full source code access |
+| Jenkins unauthenticated Groovy console | **Critical** — remote code execution |
+| Source map exposure | **Medium** — source code disclosure |
+| CI secret in JS bundle | **High** — credential leakage |
+| GitHub Actions injection in public workflow | **High** — supply chain compromise |
+| Build version / pipeline ID in HTML comments | **Low** — information disclosure |
+| CI/CD infrastructure detected, not in scope | **Informational** — attack surface noted |
+
+---
+
+## Django / Flask
+
+**Tells:** `csrfmiddlewaretoken` in form bodies, `Set-Cookie: csrftoken=` +
+`Set-Cookie: sessionid=`, `X-Frame-Options: DENY` (Django default, not SAMEORIGIN),
+Django-style debug page with yellow background and traceback, `Server: WSGIServer` or
+`Server: gunicorn`, `/admin/` redirect to `/admin/login/`, `Content-Type: text/html;
+charset=utf-8` (Django default charset declaration).
+
+### First probes
+```
+/admin/                        -> Django admin panel — try default, check if exposed
+/admin/login/                  -> confirm admin exists, check for username enum in error
+/static/                       -> directory listing? (DEBUG=True often enables it)
+/?format=api                   -> DRF browsable API — schema + endpoint list
+/api/?format=api               -> DRF alternate path
+/api/schema/                   -> OpenAPI schema exposure
+/__debug__/                    -> Django Debug Toolbar (DjDT) — SQL queries, settings, signals
+/silk/                         -> Django Silk profiler — request history with SQL
+/.env                          -> environment file exposure
+/settings.py                   -> direct settings file access (misconfigured static serving)
+```
+**DRF browsable API is the highest-value single request on a Django REST target.** It lists
+every registered endpoint with allowed methods, field names, and often includes example
+payloads. Test every listed endpoint unauthenticated, then authenticated with each role.
+
+### Negative controls
+- `/admin/` returns 404 (removed from URLs) vs 302 (exists, login-gated) vs 200 (open admin)
+- Error pages: Django debug page (yellow, `DEBUG=True`) vs generic 500 (production)
+- `csrfmiddlewaretoken` present = Django CSRF active; test enforcement by omitting it
+
+---
+
+## Spring Boot
+
+**Tells:** `Whitelabel Error Page` on unhandled paths, JSON error body with `timestamp`,
+`status`, `error`, `path` keys, `X-Application-Context` header, `Set-Cookie: JSESSIONID`,
+Tomcat default `Server` header, `/error` returning structured JSON.
+
+### First probes
+```
+/actuator                      -> actuator index — lists all enabled endpoints
+/actuator/env                  -> environment variables, config properties, API keys
+/actuator/health               -> health checks, database names, broker URLs
+/actuator/heapdump             -> JVM heap dump — credentials, session data in memory
+/actuator/mappings             -> every request mapping (controller → URL)
+/actuator/configprops          -> all configuration properties with values
+/actuator/beans                -> all Spring beans — reveals internal architecture
+/actuator/loggers              -> read/write log levels (POST to enable DEBUG remotely)
+/actuator/threaddump           -> thread state, can reveal query strings and headers
+/h2-console/                   -> H2 in-memory database console (default enabled in dev)
+/swagger-ui.html               -> Swagger UI — full API documentation
+/swagger-ui/index.html         -> Swagger UI alternate path
+/v2/api-docs                   -> Swagger 2 JSON spec
+/v3/api-docs                   -> OpenAPI 3 JSON spec
+/jolokia                       -> JMX over HTTP — read/invoke MBeans
+/env                           -> Spring Cloud Config endpoint (pre-Boot 2.x)
+```
+**`/actuator/heapdump` is the crown jewel.** A downloadable JVM heap contains session tokens,
+database credentials, API keys, and encryption secrets in cleartext. If accessible
+unauthenticated, it is Critical.
+
+### SpEL injection
+If error pages reflect input parameters, test Spring Expression Language injection:
+`${7*7}` in a query param or path variable — if the response contains `49`, SpEL is
+evaluated. Follow with `${T(java.lang.Runtime).getRuntime().exec('id')}` pattern but
+**use DNS-only OOB** (nslookup to collaborator), never destructive commands.
+
+### Negative controls
+- `/actuator` returns 404 (not on classpath) vs 401 (protected) vs 200 (exposed)
+- `/actuator/env` 404 vs `{"message":"Sensitive"}` (masked) vs full values (exposed)
+
+---
+
+## .NET / ASP.NET
+
+**Tells:** `X-AspNet-Version` header, `X-Powered-By: ASP.NET`, `__VIEWSTATE` hidden field,
+`.aspx`/`.asmx`/`.ashx` extensions, `Server: Microsoft-IIS/10.0`, `Set-Cookie: .AspNetCore.`
+or `ASP.NET_SessionId`, `X-SourceFiles` header (debug mode).
+
+### First probes
+```
+/web.config                    -> direct download (IIS short-name or misconfigured handler)
+/Web.config                    -> case variation
+/elmah.axd                     -> ELMAH error log — stack traces, SQL, request data
+/trace.axd                     -> ASP.NET request tracing — full request/response history
+/swagger/                      -> Swashbuckle API docs
+/swagger/v1/swagger.json       -> OpenAPI spec
+/_blazor                       -> Blazor SignalR endpoint
+/Identity/Account/Login        -> ASP.NET Identity default auth
+/_framework/blazor.boot.json   -> Blazor assembly list (DLL names = class names)
+/Telerik.Web.UI.WebResource.axd -> Telerik UI handler (CVE-2017-9248 and later)
+/WebResource.axd               -> embedded resource handler — version fingerprinting
+/ScriptResource.axd            -> ASP.NET AJAX script handler
+```
+
+### ViewState testing
+1. Check if `__VIEWSTATE` has MAC validation: tamper one byte, submit — if the app returns
+   a `Validation of viewstate MAC failed` error, MAC is enforced (good).
+2. If no error on tampered ViewState, MAC is disabled — test deserialization:
+   `ysoserial.net` DNS-only payload in the ViewState field.
+3. Check `__VIEWSTATEGENERATOR` value — it is the hash of the page path, useful for crafting
+   valid ViewState in white-box scenarios.
+
+### Negative controls
+- Custom error page vs default IIS `<!DOCTYPE html PUBLIC` yellow error
+- `<customErrors mode="Off">` = stack traces exposed vs `mode="On"` = generic errors
+- `X-AspNet-Version` present = version disclosure vs removed (hardened)
+
+---
+
+## Ruby on Rails
+
+**Tells:** `X-Request-Id` header with UUID format, `Set-Cookie: _appname_session=`,
+`X-Runtime` header (request processing time in seconds), `/rails/info/routes` accessible
+in development, `ActionController::RoutingError` in 404 pages.
+
+### First probes
+```
+/rails/info/routes             -> all defined routes (dev mode only)
+/rails/info/properties         -> Ruby/Rails/environment info
+/rails/mailers                 -> mailer previews (dev mode)
+/rails/conductor/              -> Action Mailbox conductor (if enabled)
+/assets/                       -> Sprockets asset pipeline — source maps
+/.bundle/config                -> Bundler configuration
+/Gemfile                       -> dependency list
+/Gemfile.lock                  -> dependency versions with exact gems
+/config/database.yml           -> database configuration
+/config/secrets.yml            -> secret_key_base (pre-Rails 5.2)
+/config/master.key             -> master key for credentials (Rails 5.2+)
+```
+### Mass assignment
+Rails uses strong parameters (`params.require(:user).permit(:name, :email)`). Test by
+sending extra fields in JSON/form body — `role`, `admin`, `is_admin`, `account_type`.
+If the app does not use `permit`, all fields are assignable.
+
+### Negative controls
+- `/rails/info/routes` returns 404 (production) vs route listing (development/staging exposed)
+- Error pages: `ActionController::RoutingError` with backtrace vs generic 404
+- `X-Runtime` precision — high precision (6+ decimals) suggests development mode
+
+---
+
+## Laravel
+
+**Tells:** `Set-Cookie: laravel_session=`, `Set-Cookie: XSRF-TOKEN=` (encrypted),
+`X-Powered-By: PHP/8.x` with Laravel-style exception page (Ignition), `APP_NAME` in
+page title, `MethodNotAllowedHttpException` in error responses.
+
+### First probes
+```
+/.env                          -> environment file — DB creds, APP_KEY, mail creds, API keys
+/.env.backup                   -> backup of .env
+/.env.production               -> production environment overrides
+/telescope                     -> Laravel Telescope — requests, queries, logs, mail, dumps
+/telescope/requests            -> full request/response history
+/horizon                       -> Laravel Horizon — Redis queue dashboard
+/horizon/api/stats             -> queue statistics
+/_ignition/health-check        -> Ignition debug tool presence
+/_ignition/execute-solution     -> Ignition RCE (CVE-2021-3129, if old version)
+/storage/logs/laravel.log      -> application log — stack traces, SQL, secrets
+/storage/framework/sessions/   -> session file directory listing
+/api/                          -> default API route group
+/sanctum/csrf-cookie           -> Laravel Sanctum CSRF initialization
+/nova/login                    -> Laravel Nova admin panel
+/admin                         -> common custom admin path
+```
+**`.env` is the crown jewel.** It contains `APP_KEY` (used for encryption/signing —
+possession enables session forgery and RCE via deserialization), database credentials,
+SMTP credentials, third-party API keys, and cloud storage secrets.
+
+### Negative controls
+- `/.env` returns 403 (web server blocks dotfiles) vs 404 vs 200 (exposed)
+- Error pages: Ignition debug page (interactive, `APP_DEBUG=true`) vs generic 500
+- `XSRF-TOKEN` cookie — double-submit CSRF; test by omitting `X-XSRF-TOKEN` header
+
+---
+
+## Express / Node.js
+
+**Tells:** `X-Powered-By: Express` header, npm-style JSON error `{"error": {"message":
+"..."}}`, `ETag` with weak validator prefix `W/"`, `RangeError` or `TypeError` stack
+traces showing `/node_modules/` paths.
+
+### First probes
+```
+/package.json                  -> dependency list with versions
+/package-lock.json             -> full dependency tree with integrity hashes
+/node_modules/                 -> directory listing of installed packages
+/.npmrc                        -> npm configuration — registry tokens
+/*.js.map                      -> source maps — full original source code
+/graphql                       -> GraphQL introspection (if framework used)
+/.git/config                   -> git configuration
+/Procfile                      -> Heroku process file — reveals entry point
+```
+### Prototype pollution
+Send JSON body with prototype-manipulating keys:
+```json
+{"__proto__": {"isAdmin": true}}
+{"constructor": {"prototype": {"isAdmin": true}}}
+```
+If a subsequent request shows `isAdmin: true` on the user object, server-side prototype
+pollution is confirmed. Test on non-production or synthetic data only.
+
+### Path traversal via path.join
+Node.js `path.join('/uploads', userInput)` with `userInput = '../../../etc/passwd'` resolves
+to `/etc/passwd`. Test with `..%2F` and `..%5C` URL-encoded variants.
+
+### Negative controls
+- `X-Powered-By: Express` present vs removed (`app.disable('x-powered-by')`)
+- Error format: Express default stack trace vs custom error handler
+- Source maps: `.js.map` 200 vs 404 (production build stripped maps)
+
+---
+
+## Mobile API backend
+
+When a web API also serves mobile clients (Android/iOS), these additional checks apply.
+The web VAPT covers the API surface; full binary/runtime mobile testing is a separate
+engagement (MASVS/MASTG). This playbook catches what is testable from the API side.
+
+### Tells
+
+```
+User-Agent patterns:    okhttp/  ·  Alamofire/  ·  Dart/  ·  CFNetwork/  ·  Mobile Safari
+Custom headers:         X-Device-Id  ·  X-App-Version  ·  X-Platform  ·  X-Build-Number
+API versioning paths:   /api/v1/  ·  /api/v2/  ·  /v1/  (older versions may still be live)
+Body encryption:        AES-GCM, custom client-side encryption (Enc-Gcm header, opaque payloads)
+Binary protocols:       Content-Type: application/protobuf  ·  application/msgpack  ·  application/bson
+Push endpoints:         /device/register  ·  /push/token  ·  /fcm/  ·  /apns/
+App-specific OAuth:     redirect_uri with a custom URI scheme (myapp://callback)
+Deep link files:        /.well-known/assetlinks.json (Android)  ·  /.well-known/apple-app-site-association (iOS)
+```
+
+### First probes
+
+**API version enumeration.** If the current version is `/v3/`, probe `/v1/` and `/v2/`. Older
+versions often have weaker auth, no rate limits, extra response fields, or deprecated
+endpoints still routed to the same backend. A `/v1/user/profile` returning more fields
+than `/v3/user/profile` is a data-exposure finding on the legacy path.
+
+**Device attestation bypass.** Strip `X-Device-Id`, `X-App-Version`, `X-Platform` and any
+other app-specific headers. If the API responds normally without them, device attestation
+is absent — the API trusts any HTTP client. Report as defense-in-depth deficiency.
+
+**PKCE enforcement.** In the OAuth flow, attempt the token exchange *without* a
+`code_verifier`. If the server returns a token, PKCE is not enforced and auth-code
+interception via a malicious app on the same device is viable.
+
+**Push notification token abuse.** If a push-token registration endpoint exists, test:
+(a) register an arbitrary FCM/APNs token for your own userId — does it accept any token?
+(b) register YOUR token with ANOTHER user's userId — if accepted, you receive their push
+notifications (PII leakage + impersonation vector).
+
+**Deep link / universal link misconfiguration.** Fetch `/.well-known/assetlinks.json` and
+`/.well-known/apple-app-site-association`. Check: wildcard package names, overly broad
+path patterns, missing SHA-256 certificate fingerprint, HTTP instead of HTTPS. A
+misconfigured file allows a malicious app to claim the domain's deep links.
+
+**Encryption key extraction.** If the API uses client-side encryption (AES-GCM, custom
+cipher), check whether the key is retrievable from: (a) a public config/init endpoint
+(like `/user/user/config` returning the AES key), (b) the JS bundle (search for hex key
+patterns), (c) hardcoded in source maps (`.js.map`). A key obtainable without
+authentication defeats the encryption entirely.
+
+**Old API version authorization.** If `/v1/` is alive, replay an IDOR or privilege-escalation
+test against it. Legacy versions often lack authorization fixes shipped in newer versions.
+
+### Negative controls
+
+- API rejects requests without valid `X-Device-Id` → attestation enforced
+- OAuth token exchange fails without `code_verifier` → PKCE enforced
+- `/v1/` and `/v2/` return `404` or `410 Gone` → legacy properly decommissioned
+- Push token registration requires matching authenticated session → binding enforced
+- `/.well-known/assetlinks.json` has specific package name + SHA-256 → properly configured
+
+### Severity guidance
+
+| Finding | Typical severity |
+|---------|-----------------|
+| Encryption key in public config/JS | High |
+| Old API version with weaker auth/authz | Medium–High |
+| Push notification token hijack (cross-user) | Medium |
+| PKCE not enforced | Medium |
+| Deep link misconfiguration | Medium |
+| No device attestation (defense-in-depth) | Low–Medium |
+| API version information disclosure | Low |
+
+### Cross-skill handoff
+
+For full mobile app testing (binary analysis, runtime instrumentation, cert pinning bypass,
+local storage, IPC, Frida hooking), hand off to:
+- `android-reverse-engineering` skill — APK/XAPK decompilation, Retrofit/OkHttp endpoint
+  extraction, hardcoded secrets, call-flow tracing
+- `ios-reverse-engineering` skill — IPA analysis, Objective-C/Swift method tracing
+
+These are separate engagement types under OWASP MASVS/MASTG methodology.
+
+---
+
+## API Gateway & Service Mesh
+
+When a reverse proxy, API gateway or service mesh sits between the client and the
+application, test the **gap** between them — the security decision made at one layer that
+the other layer does not enforce.
+
+### Gateway identification tells
+
+| Signal | Platform |
+|--------|----------|
+| `X-Kong-*` headers, `Server: kong` | Kong |
+| `X-Traefik-*` headers, `/dashboard/` admin | Traefik |
+| `x-envoy-upstream-service-time`, `server: envoy`, `/server_info` | Envoy |
+| `x-amzn-RequestId`, `x-amz-apigw-id` | AWS API Gateway |
+| `Ocp-Apim-Subscription-Key`, `Ocp-Apim-Trace` | Azure APIM |
+| `X-Goog-*` headers | Google Cloud API Gateway / Apigee |
+
+### Common bypass patterns
+
+**Rate-limit layer mismatch.** The gateway enforces rate limits, the backend does not.
+Bypass: send requests that reach the backend through a path the gateway does not meter
+(WebSocket upgrade, gRPC-Web, a `/internal/` path prefix, direct-to-origin if origin IP
+is known). Negative control: confirm the gateway rate limit fires on the metered path.
+
+**Auth trust boundary.** The gateway authenticates; the backend trusts any request that
+arrives on the internal network. Bypass: strip the `Authorization` header and add
+`X-Forwarded-For: 127.0.0.1` or the gateway's internal IP. If the backend responds as
+authenticated, the trust model is broken.
+
+**Path normalisation disagreement.** The gateway blocks `/admin`; the backend normalises
+`/admin/../admin`, `/Admin`, `/admin/`, `//admin`, `/admin;x` to the same handler.
+Test each variant. Negative control: a truly non-existent path returns 404.
+
+**Header injection.** Gateway-trusted headers (`X-Forwarded-For`, `X-Real-IP`,
+`X-Forwarded-Host`, `X-Original-URL`) accepted from the client. The gateway should
+overwrite, not append. Test by sending a spoofed value and checking whether the
+application honours it.
+
+**WebSocket upgrade bypass.** The gateway's HTTP policy does not apply to upgraded
+WebSocket connections. After upgrade, send payloads the HTTP policy would have blocked.
+
+**gRPC-Web bypass.** The gateway inspects HTTP/JSON but not `application/grpc-web`
+payloads. Send a gRPC-Web request carrying the same operation the HTTP path blocks.
+
+### Service mesh checks
+
+- **mTLS enforcement:** Is every service-to-service call encrypted and authenticated, or
+  do some sidecars accept plain HTTP? Test by sending an HTTP request to the service port
+  directly (if reachable).
+- **Authorization policy consistency:** The mesh policy allows `GET` but the application
+  also accepts `POST` on the same path. Test method override.
+- **Sidecar bypass:** If the application port is reachable without traversing the sidecar
+  (direct pod IP, localhost from a shared namespace), the mesh policy is decorative.
+
+### Negative controls
+
+- Gateway rate limit fires consistently on the expected path
+- Stripping auth headers results in 401 at the backend
+- Path normalisation variants all resolve to the same access-control decision
+- `X-Forwarded-*` headers from the client are overwritten, not appended
+- WebSocket and gRPC-Web traffic is subject to the same policy as HTTP
+
+---
+
+## Post-Quantum Cryptographic Readiness
+
+**When to assess:** TLS 1.3 deployments, long-lived secrets (certificates > 2 years,
+stored encryption keys), regulated industries (finance, healthcare, government), or when
+the client requests a PQ readiness review.
+
+### What to check
+
+- **PQ-hybrid key exchange:** Does the TLS handshake offer `X25519MLKEM768` or another
+  hybrid PQ cipher suite? Check with `openssl s_client` or Wireshark ClientHello.
+- **ML-KEM-768 / ML-KEM-1024:** Are key encapsulation mechanisms supported for key
+  agreement? Look for `kem` in supported groups.
+- **ML-DSA / SLH-DSA signatures:** Are post-quantum signature algorithms used for
+  certificates or code signing?
+- **Harvest-now-decrypt-later exposure:** Are long-lived encrypted secrets (database
+  backups, encrypted config, stored credentials) protected only by classical algorithms?
+  If so, note the risk of future quantum decryption.
+- **Crypto agility:** Can the system switch algorithms without a full re-deployment?
+
+### Scope note
+
+This is **observational and advisory** — severity is **Informational** unless the client
+explicitly requests a PQ readiness assessment, in which case score based on the gap
+between current state and the client's stated PQ migration timeline.
 
 ---
 

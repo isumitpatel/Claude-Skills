@@ -4,6 +4,16 @@ Read the relevant phase section immediately before executing that phase. Every t
 
 Manual-first at all times. Automation may assist with discovery, enumeration, repetitive requests, parameter identification, and technology fingerprinting — never with confirmation.
 
+### Batched testing (all phases)
+
+When the same test pattern applies to multiple endpoints (e.g., missing auth on 20 endpoints,
+IDOR on 15 user-data endpoints), test the first 3 endpoints with full methodology, then apply
+the proven pattern to the rest with abbreviated reasoning. Promote any endpoint that behaves
+differently to full methodology. Record: `batched: 3 full + N fast, M promoted`.
+
+This is a speed optimisation, not a coverage reduction — the coverage gate counts every
+endpoint, and a batched endpoint with no finding is still "tested."
+
 ---
 
 <a id="phase-01"></a>
@@ -270,6 +280,29 @@ own authentication and authorization decision like any other endpoint.
 
 Do not rely exclusively on automated crawling. Walk the application manually, exercising each workflow while watching the request stream.
 
+### Subdomain takeover check
+For every discovered hostname (CT enumeration, DNS brute-force, JS-bundle references) that
+returns NXDOMAIN, SERVFAIL, or a dangling CNAME to a decommissioned service (S3, Heroku,
+GitHub Pages, Azure, Shopify, Fastly, Pantheon, Unbounce, etc.):
+1. Resolve the CNAME chain — is the terminal target a provider that allows user-controlled
+   registration under that name?
+2. If yes, verify the claim is unclaimed (provider-specific: `aws s3 ls`, HTTP 404 with
+   provider branding, `NoSuchBucket`, Heroku "no such app").
+3. Do NOT actually claim it — document the dangling record and the provider, that is the
+   finding. Claiming it changes DNS state for a domain you do not own.
+4. Record non-takeover-vulnerable dangling CNAMEs too — they are a DNS hygiene observation.
+
+### Cloud storage enumeration
+When the technology profile identifies a cloud provider (AWS, Azure, GCP):
+1. S3: derive candidate bucket names from the target domain, org name, and environment
+   (`<target>`, `<target>-assets`, `<target>-staging`, `<target>-backup`, `<target>-uploads`).
+   Test with anonymous `HEAD` / `GET` / `ListBucket`. Do not write or delete.
+2. Azure Blob: `<account>.blob.core.windows.net/<container>` — test anonymous container
+   listing and blob access.
+3. GCP: `storage.googleapis.com/<bucket>` — same anonymous listing test.
+4. Lambda/Function URLs: check for `*.lambda-url.*.on.aws` patterns in JS bundles or DNS.
+5. API Gateway stages: test `/{stage}/` path variations (`/prod/`, `/staging/`, `/dev/`).
+
 ---
 
 <a id="phase-04"></a>
@@ -292,6 +325,102 @@ If you cannot establish all four, it is at best an **Informational / Hardening**
 
 ### Also look for
 Exposed debug functionality · default configurations · default credentials on identified products · framework-specific weak spots (Express error handler, Django DEBUG, Rails routes, Spring Actuator, Next.js `/_next/`, `.env`, `.git`, `/actuator/env`, `/debug/pprof`).
+
+<a id="component-cve-pipeline"></a>
+### Component-CVE Pipeline (Phase 04 extension)
+
+Every technology identified in Phase 04 feeds the CVE pipeline. This is not a scanner — it is
+a researcher's workflow: fingerprint → lookup → triage → verify → chain.
+
+#### Step 1 — Deep Fingerprinting
+
+For every component identified, extract the EXACT version:
+
+| Source | How |
+|--------|-----|
+| HTTP headers | `Server:`, `X-Powered-By:`, `X-AspNet-Version:`, `X-Generator:` |
+| HTML meta/comments | `<meta name="generator">`, `<!-- WordPress 6.x -->`, build hashes |
+| JS bundle metadata | `__webpack_public_path__`, `process.env.VERSION`, source maps (`*.map`) |
+| Error pages | Stack traces, framework default errors, debug pages |
+| API responses | `/api/version`, `/api/health`, `/api/status`, `/actuator/info` |
+| Package manifests | `package.json` (if exposed), `composer.json`, `Gemfile.lock`, `requirements.txt` |
+| CSS/JS file hashes | Compare file hash against known version databases |
+| Favicon hash | Shodan-style favicon hash → product identification |
+| NTLM leak | Send Type 1 NTLM → Type 2 response leaks internal hostname, OS version, domain |
+| Certificate fields | `CN=`, `O=`, issuer chain → product identification |
+
+**Every component gets a version range:** exact version > major.minor > product-only. A
+product with no version is still worth a CVE lookup — check for vulnerabilities that affect
+ALL versions or that have a trivially identifiable PoC endpoint.
+
+#### Step 2 — CVE Lookup Strategy
+
+For each versioned component, query:
+
+1. **NVD/CVE** — `https://services.nvd.nist.gov/rest/json/cves/2.0?cpeName=cpe:2.3:a:<vendor>:<product>:<version>`
+   (or keyword search if CPE unknown)
+2. **GitHub Advisory Database** — `https://github.com/advisories?query=<product>+<version>`
+3. **OSV (Open Source Vulnerabilities)** — `https://api.osv.dev/v1/query` with package ecosystem + version
+4. **Exploit-DB** — known exploit availability check
+5. **CISA KEV (Known Exploited Vulnerabilities)** — is this CVE actively exploited?
+
+**Priority order for triage:**
+1. CISA KEV entries (actively exploited) → CRITICAL priority
+2. CVSS 9.0+ with public exploit → CRITICAL
+3. CVSS 7.0+ with public exploit → HIGH
+4. CVSS 7.0+ without exploit → MEDIUM (verify reachability)
+5. CVSS < 7.0 → LOW (note in observations unless exploitable in context)
+
+#### Step 3 — CVE Verification (not just lookup)
+
+A CVE lookup is NOT a finding. Verification is mandatory:
+
+1. **Version confirmation** — Is the fingerprinted version actually in the affected range?
+   (version strings lie — `X-Powered-By: Express` doesn't say which Express)
+2. **Reachability** — Is the vulnerable endpoint/function reachable from the attacker's position?
+   (a deserialisation CVE matters only if the deserialisation endpoint is exposed)
+3. **Exploit attempt** — Use the CVE's PoC (from advisory, Exploit-DB, or nuclei template) to
+   confirm exploitability. For RCE CVEs: DNS-only verification (Burp Collaborator/interactsh).
+4. **Mitigation check** — Is a WAF, reverse proxy, or configuration blocking the exploit path?
+5. **Context assessment** — What's the ACTUAL impact in THIS deployment?
+   (a local privilege escalation CVE on a container with no shell access = different severity)
+
+**A CVE finding requires:** confirmed version in affected range + reachable vulnerable endpoint
++ successful or demonstrably-possible exploitation. Without all three = Observation with retest
+recommendation.
+
+#### Step 4 — CVE Chain Analysis
+
+Single CVEs are the start, not the end. Look for chains:
+
+- **Info disclosure + Auth bypass** — version leak (Informational) enables targeted CVE (Critical)
+- **SSRF + Internal CVE** — SSRF reaches internal service running vulnerable version
+- **File read + Deserialization** — LFI reads serialized session → known deserialization CVE
+- **Path traversal + Config leak** — traversal reads config with credentials → authenticated CVE
+
+Chain findings get their own finding with `chain_components` listing the CVEs involved and the
+combined impact.
+
+#### Step 5 — Novel Vulnerability Discovery (research mindset)
+
+The pipeline above catches KNOWN CVEs. This step looks for vulnerabilities that have no CVE
+yet — the ones worth reporting as original findings.
+
+After completing Steps 1-4, apply the security research mindset
+(`advanced-techniques.md#security-research-mindset`) to every component identified in Phase 04:
+
+1. **Hypothesise from architecture** — Given this component's role (auth server, file processor,
+   API gateway, message queue), what design assumptions MUST it make? Test each assumption.
+2. **Variant analysis** — Every vulnerability found in Steps 1-4 is a signal about the
+   development team's blind spot. Search for the SAME root cause pattern in every other
+   component.
+3. **Negative-space analysis** — What security control is ABSENT from this component that
+   similar components normally have? The absence itself is the finding signal.
+4. **20-minute deep-dive** — Pick the highest-value feature. Observe for 20 minutes without
+   testing. Write 3-5 hypotheses. Then probe.
+
+Novel findings follow the same candidate → Phase 13 → finding flow. They are flagged with
+`discovery_type: novel` (vs `discovery_type: known_cve`) in the finding metadata.
 
 ---
 
@@ -505,6 +634,21 @@ Login · signup · logout · password reset · forgot password · account recove
 - Refresh-token rotation, reuse detection, revocation
 - `kid` header injection (path traversal / SQLi in key lookup)
 
+### Browser storage inspection (mandatory for SPAs)
+For any SPA or JS-heavy application, inspect client-side storage after authentication:
+1. **localStorage** — enumerate all keys and values. Look for: JWTs, refresh tokens, API keys,
+   PII, role/permission data, session identifiers.
+2. **sessionStorage** — same sweep. Note which data survives tab close vs not.
+3. **IndexedDB** — list all databases and object stores. Check for cached API responses
+   containing sensitive data.
+4. **Test persistence after logout:** does the application clear storage on logout? If tokens
+   remain in localStorage after "logout," that is a finding that compounds any no-logout
+   finding (MEDIUM-005 pattern). If role/permission data remains, it tells an attacker what
+   the application checked client-side.
+5. **Test cross-tab access:** open a second tab — can it read the first tab's tokens? (Same
+   origin, so yes — but the question is whether the application assumes tab isolation.)
+6. Record in the testing ledger: where tokens are stored, what persists, what survives logout.
+
 ---
 
 <a id="phase-08"></a>
@@ -573,6 +717,29 @@ was never extended to the other 456 operations is an incomplete finding, not a c
 
 <a id="phase-09"></a>
 ## PHASE 09 — Input Validation Testing
+
+### Endpoint parameter classification — before injection testing
+
+Before testing a parameter for injection, determine if the endpoint actually USES it:
+
+1. Send request with `param=VALID_VALUE` → record response (baseline)
+2. Send request with `param=XXXINVALID_GARBAGE` → record response
+3. Compare:
+   - **Different response** → param-driven. Proceed with injection testing.
+   - **Identical response** → session-driven. The endpoint reads from the session (JWT claims,
+     server-side session), not the URL param. Skip injection testing on THIS param. Document as
+     `session-driven, param ignored` in the testing ledger.
+
+For session-driven endpoints, injection testing must target the **session mechanism** instead:
+JWT claim manipulation, session cookie tampering, or the auth flow that sets session values.
+
+A "no SQLi found" on a session-driven endpoint is "not tested", not "not vulnerable". Record
+`param_classification: session-driven | param-driven | mixed | unknown` in the testing ledger.
+
+*This classification exists because an engagement tested URL-param SQLi on 6 authenticated
+endpoints, 4 of which returned identical data regardless of the param value — they read user
+identity from JWT `sub`/`gis` claims, never the URL. Every "not injectable" on those 4 was
+really "not tested" — the server never saw the injected value.*
 
 ### Injection points
 Query parameters · POST body (form, JSON, XML) · path parameters · headers (`User-Agent`, `Referer`, `X-Forwarded-For`, custom) · cookies · file names · file contents · multipart fields · GraphQL variables · WebSocket messages · webhooks · imported files (CSV/XLSX/XML/JSON).
@@ -644,6 +811,49 @@ Prove server-side request initiation using a controlled collaborator or an in-sc
 
 ### Path traversal / LFI
 One harmless canonical file (`/etc/hostname`, `web.config` header line) is sufficient proof. Do not harvest secrets.
+
+### Host header injection
+Test on every endpoint, especially those behind reverse proxies (common: AWS API Gateway,
+F5, nginx, Cloudflare, Azure Front Door):
+1. **Password-reset poisoning:** inject `Host: evil.com` or `X-Forwarded-Host: evil.com` on
+   the password-reset request. If the reset link uses the injected host, that is a High.
+2. **Web cache poisoning:** inject `Host: evil.com` and check if the response is cached with
+   the poisoned content (check `X-Cache`, `Age`, `CF-Cache-Status` headers).
+3. **Routing manipulation:** send `Host: internal-service` — does the reverse proxy route to
+   an internal backend? Test with internal hostnames discovered during recon.
+4. **SSRF via Host:** on multi-layer architectures, `Host:` tampering may cause the front-end
+   proxy to fetch from an attacker-controlled server.
+5. Also test: `X-Forwarded-Host`, `X-Host`, `X-Forwarded-Server`, `X-Original-URL`,
+   `X-Rewrite-URL`, absolute URL in the request line (`GET http://evil.com/ HTTP/1.1`).
+
+### HTTP request smuggling / desync
+Applicable whenever two or more HTTP parsers sit in the request path (CDN → WAF → app server,
+API gateway → reverse proxy → backend). On this architecture class:
+1. **Detect via timing differential:** send a CL:TE or TE:CL probe with a short timeout.
+   Compare response time against a control (normal request). A consistent delta (>2s) on the
+   probe vs control across 3+ samples indicates desync.
+2. **CL:TE probe:** `Transfer-Encoding: chunked` + `Content-Length` mismatch — the front-end
+   reads CL, the back-end reads TE (or vice versa).
+3. **TE:TE obfuscation:** `Transfer-Encoding: chunked`, `Transfer-Encoding: x`, tab/space
+   variations, capitalization — does one parser accept and another reject?
+4. **HTTP/2 downgrade:** if the front-end speaks HTTP/2 but the back-end HTTP/1.1, `h2c`
+   smuggling via `CONNECT` or pseudo-header injection is possible.
+5. **Stop at detection.** Do not poison other users' requests. The timing differential is
+   sufficient evidence; a full queue-poisoning PoC is destructive and unnecessary.
+6. Record: which layers are in the path, probe vs control timing medians, exact headers used.
+
+### Logging and monitoring validation (OWASP A09)
+1. **Log injection:** send payloads in User-Agent, Referer, and logged parameters that would
+   break structured logs: newlines (`%0d%0a`), ANSI escape sequences, format strings (`%s%n`),
+   JSON/XML metacharacters. If they appear unsanitized in application logs (error responses
+   sometimes echo the raw log entry), that is a finding.
+2. **Audit trail tampering:** if the application exposes an activity/audit log to the user,
+   check whether you can modify or delete entries via the API. Check whether your own test
+   activity appears (or is conspicuously absent).
+3. **Detection test:** after running the assessment's injection attempts, note whether any
+   response changed behaviour (rate limiting triggered, IP blocked, WAF rules tightened).
+   Document the observation either way — "no detection observed across N injection attempts"
+   is an A09 observation.
 
 ---
 
@@ -782,6 +992,26 @@ own right (if it needs no credentials) and the authoritative map for the rest of
 Test each catalogued endpoint's authentication individually — a catalogue that is anonymous
 does not imply its endpoints are, and vice versa.
 
+### WebSocket testing
+When the CSP includes `ws:` or `wss:` directives, or WebSocket endpoints are discovered in JS
+bundles or runtime traffic:
+1. **Identify endpoints:** grep JS bundles for `new WebSocket(`, `socket.io`, `ws://`, `wss://`.
+   Check CSP `connect-src` for `ws:` directives. Monitor runtime traffic for `101 Switching
+   Protocols` responses.
+2. **Authentication on upgrade:** does the `Upgrade: websocket` request require a session
+   cookie or token? Send the upgrade without credentials — if it succeeds, that is a finding.
+3. **Origin validation:** send the upgrade with `Origin: https://evil.com`. If the server
+   accepts, Cross-Site WebSocket Hijacking (CSWSH) is possible — a High when the socket
+   carries authenticated data.
+4. **Message injection:** send unexpected message types (binary when text expected, oversized
+   frames, malformed JSON). Check for error disclosure, crashes, or injection into downstream
+   processing.
+5. **Authorization per message:** if the socket carries multi-tenant data, can client A receive
+   client B's messages by subscribing to their channel/room?
+6. **If no WebSocket traffic observed** despite CSP declaration: record as "WebSocket declared
+   in CSP but not observed in runtime — may indicate unused/future feature or internal-only
+   transport." This is an informational observation, not a finding.
+
 ---
 
 <a id="phase-13"></a>
@@ -883,6 +1113,55 @@ What OWNS this site?  (hosting account · cloud tenancy · CI/CD · registrar ·
 ```
 
 Full detail for each line: `references/recon-methodology.md`.
+
+### Banking / financial workflow  ← fires on payment, transfer, approval, or maker-checker flows
+
+**Trigger:** any workflow involving money movement, transaction approval, maker-checker
+separation, or financial authorization.
+
+```
+Understand the workflow:
+  maker creates → (optional intermediate) → checker reviews → checker approves → execution
+  ↓
+Role separation:
+  Can maker approve own transactions? (self-approval bypass)
+  Can checker modify transaction details during approval? (approval tampering)
+  Can one user hold both roles? (role accumulation)
+  Are roles enforced server-side or client-side only?
+  ↓
+Transaction integrity:
+  Tamper amount/currency/recipient between creation and approval
+  Submit negative amounts, zero amounts, amounts exceeding limits
+  Currency conversion rounding (0.005 → round up × 10000 iterations)
+  ↓
+Race conditions:
+  Double-submit approval (parallel requests)
+  Approve + cancel simultaneously
+  Two checkers approve the same transaction concurrently
+  Submit while another session modifies
+  ↓
+Workflow circumvention:
+  Skip the maker step — call the approval endpoint directly
+  Skip the checker step — call the execution endpoint directly
+  Replay a completed approval on a new transaction
+  Reuse an approval token/ID across transactions
+  ↓
+Bulk operations:
+  Bulk approve without reviewing individual items
+  Modify one item in a bulk batch after approval
+  Bulk upload with one invalid + many valid (does the invalid one block all?)
+  ↓
+Limits and thresholds:
+  Transactions just below the approval threshold
+  Split a large transaction into multiple below-threshold ones
+  Change the threshold (if accessible as a setting)
+```
+
+*This branch exists because an engagement against a corporate banking portal identified the
+maker/checker approval chain as the crown jewel, accessed the details endpoint with
+authentication, but never exercised the workflow end-to-end — no transaction integrity,
+double-spend, approval bypass, or step-skipping tests were performed. The generic business-logic
+tests (step 19a) do not name the banking-specific patterns where the highest-value findings live.*
 
 ### File upload
 ```
@@ -1112,7 +1391,32 @@ Price manipulation (client-supplied amount)
 Introspection → auth on the endpoint → object-level auth → field-level auth
 → Query depth → query complexity → aliasing/batching abuse
 → Sensitive fields → unauthenticated mutations → error verbosity
+→ Subscription testing (see below)
 ```
+
+#### GraphQL Subscriptions
+
+When the target supports GraphQL subscriptions (WebSocket-based real-time events), test
+for cross-tenant and authorization failures on the subscription layer. Subscriptions often
+have weaker authorization than queries/mutations because they are implemented separately.
+
+**Test via WebSocket:** Connect to the GraphQL WebSocket endpoint (typically `ws://` or
+`wss://` on the same path as the HTTP endpoint). Send `connection_init` with auth payload,
+then `subscribe` messages.
+
+| Test | Method | Finding if |
+|------|--------|------------|
+| **Cross-tenant subscription** | Subscribe to events for another tenant's resource IDs (e.g., `orderCreated(tenantId: "other")`) | Events from another tenant arrive |
+| **Unauthenticated subscription** | Send `connection_init` without credentials, then subscribe to a protected event type | Subscription accepted and events arrive |
+| **Filter bypass** | Subscribe with wildcard filter (`*`), empty filter, or omitted filter parameter | Events beyond the intended scope arrive |
+| **Unlimited subscriptions** | Open 50+ concurrent subscriptions on the same connection | No rate limit or connection cap — resource exhaustion risk |
+| **Data exposure via subscription** | Subscribe to an event, then compare the event payload fields against the equivalent query response | Subscription event exposes fields the query would not return |
+
+**Negative controls:**
+- Subscription with another tenant's ID returns an error or no events
+- `connection_init` without auth is rejected at the WebSocket handshake
+- A wildcard or empty filter is rejected or scoped to the authenticated user
+- Connection drops or errors after a reasonable subscription count
 
 ### SSO / OAuth / OIDC
 ```
@@ -1341,3 +1645,31 @@ Key exchange design → session ID entropy and reuse
 → Session binding and expiry manipulation
 → Downgrade to plaintext path
 ```
+
+### SPA / client-side application testing
+**Trigger:** target is a React, Angular, Vue, Next.js, Nuxt, SvelteKit, or any framework
+that renders routes client-side and talks to a separate API backend.
+
+SPAs have an attack surface that server-rendered apps do not:
+
+1. **Client-side route guard bypass:** navigate directly to protected routes (`/admin`,
+   `/dashboard`, `/settings`) without authentication. If the page renders (even briefly)
+   before redirecting, the route guard is client-only and the API must enforce access.
+2. **Client-side auth check bypass:** if the SPA checks `localStorage.getItem('token')` or
+   a JS variable to decide what to render, set a fake value and observe — does the API
+   actually enforce auth, or does the SPA gate suffice?
+3. **API response manipulation:** intercept an API response that carries role/permission data
+   and change it (e.g., `"role":"user"` → `"role":"admin"`). If the SPA renders admin UI,
+   test whether the admin API endpoints also accept the user's token.
+4. **Source map exposure:** check for `.js.map` files alongside every JS bundle. If present,
+   they leak the full source tree — variable names, internal comments, API URLs, config.
+   `curl -sI <bundle-url>.map` — a 200 is a finding.
+5. **Build artifact exposure:** Next.js `/_next/static/`, `/_next/data/`; React
+   `/static/js/`; Vue `/js/`. Check for debug builds, embedded environment variables
+   (`NEXT_PUBLIC_*`, `REACT_APP_*`), API keys in config chunks.
+6. **DOM-based vulnerabilities:** `browser.py domxss` is mandatory (step 18e). Also check:
+   `postMessage` handlers that trust `event.origin` without validation, `innerHTML` sinks
+   fed from URL fragments or query parameters, `eval()` / `Function()` with user input.
+7. **Service workers:** check `/sw.js`, `/service-worker.js`. A hijacked service worker
+   intercepts all subsequent requests. Check scope, update mechanism, and whether
+   registration is restricted to same-origin.

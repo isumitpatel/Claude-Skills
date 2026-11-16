@@ -183,6 +183,112 @@ before the report is built.
 
 ---
 
+## Dynamic task spawning — when a finding opens new surface
+
+When a Critical or High finding is confirmed, the lead evaluates whether it **unlocks new
+attack surface** that the original task graph did not cover. If it does, a new task node is
+spawned immediately — it does not wait for the current phase to complete.
+
+### Spawning rules
+
+1. **Trigger:** A confirmed Critical/High candidate whose exploitation reveals a new endpoint,
+   role, host, or application layer not already in the task graph.
+2. **Evaluate:** Does the new surface have its own authorization boundary, its own data, or its
+   own functionality? If yes, it warrants its own task node.
+3. **Spawn:** Add a new node to `TASK GRAPH` with these fields:
+   ```
+   - T<id> <task> : needs=<parent finding id> · spawned_by=<finding that unlocked it>
+     · surface=<new host/path/layer> · reason=<what the finding revealed>
+     · owner=<agent> · status=ready
+   ```
+4. **Dispatch:** The lead assigns the new node to a tester lane immediately, provided the lane
+   does not collide with a running lane. Do not queue it behind the current phase — the
+   finding already proved the surface exists and is reachable.
+
+### Examples
+
+- **IDOR finding unlocks admin panel:** An IDOR on `/api/users/{id}` returns an admin user's
+  record including an admin dashboard URL → spawn `T<n> admin-panel-testing` with
+  `spawned_by=IDOR-001`, `surface=/admin/*`.
+- **Auth bypass reveals internal API:** A broken auth check on `/api/v2/` exposes an internal
+  microservice → spawn `T<n> internal-api-testing` with `spawned_by=AUTH-003`,
+  `surface=/internal/api/*`.
+- **SSRF reaches cloud metadata:** An SSRF on a file-fetch endpoint reaches `169.254.169.254`
+  → spawn `T<n> cloud-metadata-assessment` (scope confirmation required first).
+
+### Constraints
+
+- Spawned tasks still obey `scope.allow` — a discovered host needs a scope decision before
+  testing.
+- The adversary VETO applies to spawned tasks the same way it does to any other task.
+- The spawning finding must have passed the verification gate before spawned tasks run on
+  the assumption that the surface is real.
+
+---
+
+## Parallel lane dispatch (turbo mode)
+
+When `pace: turbo` is set in `engagement.json`:
+
+1. Phases 01-04 run sequentially (dependency chain: each phase feeds the next).
+2. After Phase 04, the lead creates 4 parallel lanes:
+   - **Lane A:** AuthN + AuthZ (phases 05-06) — credential-dependent, grouped
+   - **Lane B:** Session + Input Validation (phases 07-08) — can run alongside A
+   - **Lane C:** Error Handling + Crypto + Business Logic (phases 09-11) — application-depth
+   - **Lane D:** API / GraphQL / WebSocket (phase 12) — independent surface
+3. Each lane gets a dedicated tester agent.
+4. Lane completion triggers D2 (completeness sweep) for that lane.
+5. All lanes complete → D3 (coverage gate) runs ONCE across all findings.
+6. Phase 13 (validation) runs after D3, as normal.
+
+### Lane isolation rules
+
+- Each lane writes to its own section in STATE.md (LANES block, L1-L4).
+- Each lane appends candidates to `candidates.json` atomically — no read-modify-write race.
+- Each lane uses its own account when multiple accounts are available.
+- No lane modifies evidence written by another lane.
+- Anomalies discovered by one lane are posted to MAILBOX for the lead to route.
+
+### Normal mode
+
+When `pace: normal` (the default), the lead still MAY dispatch parallel lanes wherever the
+surface allows, but checkpoint cognition runs between every phase rather than once at the end.
+The speed discipline in SKILL.md applies to both modes; turbo mode codifies the maximum
+parallelism.
+
+---
+
+## Engagement quality metrics
+
+Post-engagement, `vapt-auditor` collects these metrics to measure assessment thoroughness.
+They are recorded in the AGENT LOG and feed into `PROPOSALS.md` if any metric falls below
+acceptable thresholds.
+
+| Metric | Formula | Acceptable |
+|--------|---------|------------|
+| **Coverage %** | endpoints tested / endpoints discovered | ≥ 90% |
+| **Injection coverage %** | parameters tested for injection / injectable parameters available | ≥ 85% |
+| **Finding density** | confirmed findings / endpoints tested | — (informational, no threshold) |
+| **FP rate** | adversary-rejected candidates / total candidates promoted | < 15% |
+| **Chain rate** | chain findings / total findings | — (informational) |
+| **Browser testing ratio** | browser.py evidence files / total evidence files | ≥ 20% for SPA targets |
+| **Phase completion** | phases with explicit decisions / 13 | = 100% |
+
+### Collection
+
+The auditor reads `STATE.md` (TESTING LEDGER, VERDICTS, AGENT LOG), `findings.json`,
+`candidates.json`, and `evidence/` to derive each metric. Timestamps from AGENT LOG blocks
+give phase completion times. The auditor reports metrics in its AGENT LOG block and flags
+any metric below threshold as an OPEN ISSUE.
+
+### Purpose
+
+These are retrospective quality signals, not real-time gates. A low coverage % does not block
+the report — it tells the auditor and the lead where assurance is thin, and feeds proposals
+to extend the skill or the next engagement's scope.
+
+---
+
 ## Coordination directives
 
 Four signals, written to `DIRECTIVES`. They are how agents influence each other's actions

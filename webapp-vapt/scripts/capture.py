@@ -28,6 +28,7 @@ host is refused with exit code 3 — do not work around it; widen scope only wit
 """
 
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -234,6 +235,13 @@ def main():
         + "\n"
     )
     out.write_text(transcript, encoding="utf-8")
+
+    # Append to MANIFEST.sha256 for evidence chain integrity
+    file_hash = hashlib.sha256(out.read_bytes()).hexdigest()
+    manifest = ev_dir / "MANIFEST.sha256"
+    ts = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    with open(manifest, "a", encoding="utf-8") as mf:
+        mf.write(f"{file_hash}  {out.name}  {ts}  operator\n")
 
     print(f"CAPTURED  {out}")
     print(f"  HTTP {code}  {len(body)} bytes  {dt} ms")

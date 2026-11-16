@@ -110,7 +110,8 @@ Run the applicable checklist below. Record `validation.fp_checks` as a list of w
 
 ### Gate 7 — Evidence captured and sanitized
 - Exact request (method, path, headers that matter, body) and exact response (status, relevant headers, body excerpt).
-- Stored in `evidence/<finding-id>.md`.
+- Stored in `evidence/<finding-id>.md` or `evidence/<finding-id>.http` (`.http` preferred for
+  Critical/High — it is the raw capture from `capture.py`, not a narrative write-up).
 - **Sanitized**: no full credentials, no full tokens (`eyJ...REDACTED`), no API keys, no real customer PII beyond a masked field proving exposure, no unrelated records.
 - Sufficient for a third party to reproduce without contacting you.
 - **The evidence file must contain the exact string the finding claims** — the Set-Cookie line,
@@ -119,6 +120,29 @@ Run the applicable checklist below. Record `validation.fp_checks` as a list of w
   for the finding's distinctive claim before promoting. A `Confirmed` finding whose evidence
   file does not contain its central assertion is the most dangerous false positive — it passed
   every gate except the one nobody ran.
+
+**Evidence enforcement for Critical/High findings:**
+- A Critical or High finding with `evidence_file: "N/A"` or pointing to a narrative `.md`
+  instead of a `.http` capture is a **BLOCKING** validation failure. The narrative describes
+  what you saw; the `.http` file proves it. Without the raw transcript, the verifier cannot
+  reproduce, the adversary cannot challenge, and the client cannot verify.
+- Exception: temporal findings where the original state is no longer reproducible. In this
+  case, the "before" evidence may be narrative (recorded from memory), but the "after" capture
+  (showing current state) MUST be a `.http` file. Document the exception explicitly.
+
+### Gate 7b — Temporal finding integrity
+When an endpoint changes state mid-assessment (was 200 now 401, or was unprotected now fixed):
+- Both states MUST have their own evidence files: `evidence/<ID>-before.http` and
+  `evidence/<ID>-post-change.http`.
+- The finding MUST carry structured temporal fields:
+  `state_before: { status, captured_at, evidence_file }` and
+  `state_after: { status, captured_at, evidence_file }`.
+- Status codes in the finding text MUST match the evidence files exactly. "Says 404 but
+  evidence shows 401" is a factual error that damages the entire report's credibility.
+- Mark the finding's remediation status as `Partially Fixed` or `Remediated During Assessment`
+  with both timestamps visible.
+- **Validation check:** grep the cited evidence files for the claimed status codes before
+  promoting. A mismatch is a BLOCKING error.
 
 ### Gate 8 — Root cause identified
 Not the symptom. "The endpoint returns other users' data" is a symptom. "Authorization is applied per-route rather than by default-deny middleware, and this route was added without the decorator" is a root cause.

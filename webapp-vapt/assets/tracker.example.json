@@ -1,0 +1,71 @@
+{
+  "_doc": "Process tracker for engagement resume capability. Updated after every stage/phase/agent completion. Read this file FIRST on resume to know where to continue.",
+  "engagement_id": "",
+  "target": "",
+  "created": "",
+  "last_updated": "",
+  "last_updated_by": "",
+
+  "stages": {
+    "A_engage":    {"status": "pending", "started": null, "completed": null, "notes": ""},
+    "B_discover":  {"status": "pending", "started": null, "completed": null, "notes": ""},
+    "C_model":     {"status": "pending", "started": null, "completed": null, "notes": ""},
+    "D_test":      {"status": "pending", "started": null, "completed": null, "notes": ""},
+    "D2_coverage": {"status": "pending", "started": null, "completed": null, "notes": ""},
+    "D3_gate":     {"status": "pending", "started": null, "completed": null, "notes": ""},
+    "D4_chains":   {"status": "pending", "started": null, "completed": null, "notes": ""},
+    "E_validate":  {"status": "pending", "started": null, "completed": null, "notes": ""},
+    "E_agent_gate":{"status": "pending", "started": null, "completed": null, "notes": ""},
+    "F_report":    {"status": "pending", "started": null, "completed": null, "notes": ""}
+  },
+
+  "phases": {
+    "01_info_gathering":     {"status": "pending", "completed": null},
+    "02_config_management":  {"status": "pending", "completed": null},
+    "03_identity_management":{"status": "pending", "completed": null},
+    "04_authn":              {"status": "pending", "completed": null},
+    "05_authz":              {"status": "pending", "completed": null},
+    "06_session":            {"status": "pending", "completed": null},
+    "07_input_validation":   {"status": "pending", "completed": null},
+    "08_error_handling":     {"status": "pending", "completed": null},
+    "09_crypto":             {"status": "pending", "completed": null},
+    "10_business_logic":     {"status": "pending", "completed": null},
+    "11_client_side":        {"status": "pending", "completed": null},
+    "12_api":                {"status": "pending", "completed": null}
+  },
+
+  "agents": {
+    "vapt-recon":            {"dispatched": false, "completed": false, "attempts": 0, "last_error": null, "result_summary": ""},
+    "vapt-verifier":         {"dispatched": false, "completed": false, "attempts": 0, "last_error": null, "result_summary": "", "findings_verified": []},
+    "vapt-adversary":        {"dispatched": false, "completed": false, "attempts": 0, "last_error": null, "result_summary": "", "findings_reviewed": []},
+    "vapt-chain-researcher": {"dispatched": false, "completed": false, "attempts": 0, "last_error": null, "result_summary": ""},
+    "vapt-pipeline":         {"dispatched": false, "completed": false, "attempts": 0, "last_error": null, "result_summary": ""},
+    "vapt-auditor":          {"dispatched": false, "completed": false, "attempts": 0, "last_error": null, "result_summary": ""}
+  },
+
+  "data_artifacts": {
+    "engagement_json":    {"exists": false, "last_modified": null},
+    "findings_json":      {"exists": false, "last_modified": null, "finding_count": 0, "severity_counts": {}},
+    "candidates_json":    {"exists": false, "last_modified": null, "candidate_count": 0, "triaged": 0, "dismissed_count": 0},
+    "scope_allow":        {"exists": false, "hosts": []},
+    "state_md":           {"exists": false, "last_modified": null},
+    "report_html":        {"exists": false, "last_modified": null, "report_id": ""},
+    "attack_chains":      {"exists": false, "chain_count": 0},
+    "evidence_files":     {"count": 0, "last_added": null}
+  },
+
+  "validation": {
+    "validate_findings_run":  false,
+    "blocking_violations":    null,
+    "warning_violations":     null,
+    "validation_status":      "pending"
+  },
+
+  "poc_enrichment": {
+    "completed": false,
+    "findings_enriched": [],
+    "findings_pending": []
+  },
+
+  "resume_log": []
+}

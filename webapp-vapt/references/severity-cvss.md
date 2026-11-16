@@ -127,3 +127,79 @@ Score each finding on its **own** merit. Then score the chain separately in the 
 4. Never assign Critical without demonstrated or precisely-bounded full compromise.
 5. Never assign High to a missing header, a version banner, or a cookie attribute in isolation.
 6. When genuinely uncertain between two bands, choose the lower and explain the uncertainty. Under-calling is recoverable; over-calling costs the report its credibility.
+
+---
+
+## CVSS 4.0 (Optional — use when client requires it)
+
+CVSS 4.0 was released by FIRST in November 2023. It replaces the single base score with a
+nomenclature that reflects which metric groups were used:
+`CVSS-B` (base only), `CVSS-BE` (base + environmental), `CVSS-BT` (base + threat),
+`CVSS-BTE` (all three). Unless the client specifies otherwise, compute `CVSS-BT` — base
+metrics plus the Exploit Maturity (E) threat metric, which replaces the 3.1 Temporal group.
+
+**Default:** CVSS 3.1 remains the primary scoring system for this skill. Use 4.0 only when
+the client explicitly requests it, or when the report maps to a compliance framework that
+mandates 4.0. When both are reported, list the 3.1 vector first.
+
+### New and changed base metrics
+
+| Metric | 3.1 equivalent | Values | Web-app guidance |
+|--------|---------------|--------|------------------|
+| **AV** Attack Vector | Same | N / A / L / P | Unchanged |
+| **AC** Attack Complexity | Same | L / H | Unchanged |
+| **AT** Attack Requirements | *New* — splits prerequisites from AC | N / P | `N` = no special conditions. `P` = depends on deployment (specific config, race window, victim state). A self-registration requirement is still `AT:N`. |
+| **PR** Privileges Required | Same | N / L / H | Unchanged |
+| **UI** User Interaction | Same but three values | N / P / A | `N` = none. `P` = passive (victim visits a page). `A` = active (victim must take a deliberate action like approving a prompt). Reflected XSS = `P`; CSRF requiring form submit = `P`; social-engineering the victim to paste a payload = `A`. |
+| **S** Scope | Removed | — | Replaced by splitting C/I/A into Vulnerable and Subsequent system impacts. |
+| **VC / VI / VA** Vulnerable system | Replaces C/I/A when S=U | N / L / H | Impact on the component that contains the vulnerability. |
+| **SC / SI / SA** Subsequent system | Replaces C/I/A when S=C | N / L / H | Impact on systems beyond the vulnerable component. SSRF reading internal services: `VC:N/VI:N/VA:N/SC:H/SI:L/SA:N`. |
+
+### Supplemental metric group
+
+Optional metrics that do not change the score but enrich the advisory. Include them when the
+evidence supports it — they appear in the vector string after `/S:` prefix.
+
+| Metric | Values | When to set |
+|--------|--------|-------------|
+| **S** Safety | N / P | `P` (present) only when exploitation can cause physical safety harm (IoT, medical, industrial). Rare in web VAPT. |
+| **AU** Automatable | N / Y | `Y` when exploitation needs no human decision per target — wormable, scriptable mass exploitation. Most web vulns = `Y` for injection/auth bypass, `N` for targeted social engineering. |
+| **R** Recovery | A / U / I | `A` = automatic. `U` = user intervention. `I` = irrecoverable. Data deletion without backup = `I`. |
+| **V** Value Density | D / C | `D` = diffuse (each success yields limited value). `C` = concentrated (one success yields high value — e.g., admin ATO, database dump). |
+| **RE** Provider Urgency | L / M / H / C | How urgently the vendor should address it. Set only when advising the developer team. |
+| **U** User (consumer) Urgency | — | Removed in final 4.0 spec; `RE` replaces it. |
+
+### Threat metric
+
+| Metric | Values | Guidance |
+|--------|--------|---------|
+| **E** Exploit Maturity | X / A / P / U | `X` = not defined (default). `A` = attacked (in the wild). `P` = PoC exists. `U` = unreported. For custom application findings, leave `X` unless a public exploit exists for the underlying class on this stack. |
+
+### Common web patterns — CVSS 4.0 vectors
+
+| Finding | CVSS 4.0 vector | CVSS-BT |
+|---------|-----------------|---------|
+| Unauth password reset → ATO | `AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X` | 9.3 |
+| Unauth IDOR exposing all users' PII | `AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X` | 8.7 |
+| Auth IDOR, cross-tenant read+write | `AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X` | 8.4 |
+| Vertical privesc to admin | `AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X` | 8.7 |
+| SQLi, authenticated, data read | `AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N/E:X` | 7.1 |
+| Stored XSS hitting admins | `AV:N/AC:L/AT:N/PR:L/UI:P/VC:N/VI:N/VA:N/SC:H/SI:H/SA:N/E:X` | 8.2 |
+| Reflected XSS | `AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N/E:X` | 5.1 |
+| SSRF reaching internal services | `AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:N/SC:H/SI:L/SA:N/E:X` | 7.1 |
+| Username enumeration | `AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:X` | 6.9 |
+| No rate limiting on auth | `AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N/E:X` | 6.3 |
+| CORS reflection + credentials | `AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:N/SC:H/SI:N/SA:N/E:X` | 7.1 |
+
+### Key scoring differences from 3.1
+
+1. **Scope is gone.** Instead of `S:C`, model impact on the subsequent system with `SC/SI/SA`.
+   A finding that was `S:C` in 3.1 has non-None subsequent-system metrics in 4.0.
+2. **Attack Requirements split from Complexity.** A race condition is `AC:H/AT:N` (complex
+   technique, no deployment prereq). A config-dependent vuln is `AC:L/AT:P`.
+3. **User Interaction has three levels.** Reflected XSS moves from `UI:R` to `UI:P` (passive —
+   victim just visits). Social engineering requiring a deliberate action = `UI:A`.
+4. **Scores shift.** The same vulnerability often scores 0.5–1.5 points differently between
+   3.1 and 4.0. Do not adjust to match — report both vectors honestly when dual-scoring.
+5. **No Temporal group.** Exploit Maturity (E) is the only retained temporal-like metric,
+   now in the Threat group.

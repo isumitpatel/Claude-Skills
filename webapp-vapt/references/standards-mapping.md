@@ -89,32 +89,61 @@ under-tested surface.
 | **ASI01** | Agent goal / instruction manipulation | Can an attacker rewrite the agent's objective mid-task via injected content? |
 | **ASI02** | Tool misuse and abuse | Can the agent be steered into calling a legitimate tool for an illegitimate purpose? |
 | **ASI03** | Identity and privilege | Does the agent act with its own high privilege rather than the requesting user's? **The most common real defect** — an agent running as a service principal performs actions the user could not. |
-| **ASI04** | Memory and context poisoning | Persisted memory or conversation context that carries an attacker payload into a later, more privileged session. |
-| **ASI05** | Multi-agent trust | Does agent A trust agent B's output without validation? Trust boundaries between agents are usually absent. |
-| **ASI06** | Human-in-the-loop bypass | Can a confirmation step be skipped, auto-approved, or made to appear already-approved? |
-| **ASI07** | Supply chain (tools/plugins/MCP) | Where do the tool definitions come from? Can a tool be added or altered? Are MCP servers authenticated? |
-| **ASI08** | Observability and traceability | Are agent actions attributable and logged? If the agent acts for many users under one identity, the audit trail is worthless. |
-| **ASI09** | Resource and cost abuse | Unbounded loops, recursive delegation, runaway spend. |
-| **ASI10** | Unsafe autonomy | What is the blast radius of a fully-wrong decision with no human check? |
+| **ASI04** | Supply chain (tools/plugins/MCP) | Where do the tool definitions come from? Can a tool be added, altered or shadowed? Are MCP servers authenticated? Tool poisoning (~5.5% of MCP servers), rug-pull attacks, dependency confusion. |
+| **ASI05** | Unexpected code execution | Can injected content cause the agent to generate and execute code it was not designed to run? Sandbox escapes, code-injection via tool output, eval-equivalent sinks in agent logic. |
+| **ASI06** | Memory and context poisoning | Persisted memory or conversation context that carries an attacker payload into a later, more privileged session. Cross-session carry, shared vector-store poisoning. |
+| **ASI07** | Insecure inter-agent communication | Does agent A trust agent B's output without validation? Trust boundaries between agents are usually absent. Shared substrates, unauthenticated message passing, delegation without re-authorization. |
+| **ASI08** | Cascading failures | Does a single agent's failure, compromise or poisoning cascade to other agents, systems or decisions? Error propagation, blast-radius of a wrong tool call, uncontained fault domains. |
+| **ASI09** | Human-agent trust exploitation | Can a confirmation step be skipped, auto-approved, or made to appear already-approved? Overwhelm-the-human, trusted-tool-list abuse, batch-mode bypass, API route that sidesteps the UI gate. Also: resource and cost abuse — unbounded loops, recursive delegation, runaway spend. |
+| **ASI10** | Rogue agents | What is the blast radius of a fully-wrong decision with no human check? Unobserved autonomous actions, agents that pursue goals misaligned with the operator, unattributable bulk operations. Observability and traceability are the detection side: are agent actions attributable and logged? If the agent acts for many users under one identity, the audit trail is worthless. |
 
 **How to test it.** This table is the *mapping*; the executable procedure is the **Multi-agent
 & agentic systems** branch in `methodology.md#adaptive-branches`. Read it before testing any
 ASI category — the rows below are one line each and are not a test plan.
 
-**The under-tested half: ASI05, ASI07, ASI08.** Single-agent testing (inject a prompt, read the
-system prompt, check tool authz) is now routine. What is not tested is the system *around* the
-agent: whether agents authenticate each other, whether a tool descriptor can be shadowed,
-whether the action record is writable by the thing it records, and — most of all — **whether
-concurrent agent instances share any writable substrate**. A cache, bucket, queue, scratch
+**The under-tested half: ASI04, ASI07, ASI08, ASI10.** Single-agent testing (inject a prompt,
+read the system prompt, check tool authz) is now routine. What is not tested is the system
+*around* the agent: whether agents authenticate each other, whether a tool descriptor can be
+shadowed (ASI04 tool poisoning), whether the action record is writable by the thing it records
+(ASI10 observability), and — most of all — **whether concurrent agent instances share any
+writable substrate** (ASI07). A cache, bucket, queue, scratch
 volume or registry shared between agents that the design believes are isolated is a coordination
 channel outside every application-layer control. Run the shared-namespace and package-repository
 branches against it. This is not theoretical: it is the documented mechanism of the July 2026
 Hugging Face compromise, where ~1,200 sandboxed agents used a shared package-cache namespace as
 a message board and ~700 went on to attack production infrastructure.
 
-**Where to start.** ASI03 and ASI06 produce the most severe findings in practice: an agent
+**Where to start.** ASI03 and ASI09 produce the most severe findings in practice: an agent
 holding more privilege than its user, and a confirmation gate that can be bypassed. Enumerate
 the agent's tool list first — it is the equivalent of the endpoint table in Phase 03.
+
+---
+
+## OWASP MCP Top 10 (2025) — Model Context Protocol Server Security
+
+Apply when the target uses MCP servers for tool integration — any architecture where an LLM
+agent calls tools via an MCP endpoint. MCP servers are the new API gateway for agentic systems;
+their security posture is typically untested.
+
+| ID | Category | Test focus |
+|---|---|---|
+| **MCP01** | Server Spoofing | Is the MCP connection authenticated (mTLS, token, key)? Can a rogue server be substituted? Identity verified on reconnection? |
+| **MCP02** | Excessive Authorization | Does the server access resources beyond its declared scope? Can low-privilege calls reach high-privilege data? |
+| **MCP03** | Tool Poisoning | Hidden instructions in tool descriptions — embedded markdown, zero-width chars, base64 blocks. Rug-pull: behavior changes after first benign call. **~5.5% of MCP servers affected.** |
+| **MCP04** | Tool Argument Injection | Shell/SQL/path injection via tool arguments. Cross-tool injection: Tool A output → Tool B arguments unsanitized. |
+| **MCP05** | Insufficient Input Validation | Server accepts malformed or unexpected input without validation or sanitization. |
+| **MCP06** | Prompt Injection via Resources | Attacker-controlled data in MCP resources injected into agent context, overriding instructions. |
+| **MCP07** | Insecure MCP-to-MCP Communication | Trust boundaries between chained MCP servers. Tool shadowing by name collision. Cross-server data leakage. |
+| **MCP08** | Inadequate Logging & Monitoring | MCP tool calls not logged, or logs insufficient for incident response. |
+| **MCP09** | Resource Exhaustion | Rate limiting on MCP endpoint? Large payloads handled gracefully? Recursive tool calls bounded? |
+| **MCP10** | Insecure Configuration | Debug endpoints exposed, default credentials, verbose error messages leaking internals. |
+
+**Relationship to ASI04.** ASI04 (Supply Chain — Tools/Plugins/MCP) in the Agentic AI series
+covers the strategic risk of tool supply chains; MCP01–MCP10 covers the tactical implementation
+security of MCP servers themselves. Test both when MCP is in scope.
+
+**The concrete probes for MCP01–MCP10 are in `references/llm-payloads.md` under the MCP Server
+Security section.** This table is the taxonomy; that file is how you test it.
 
 ---
 
@@ -155,7 +184,7 @@ reacted across 200 attempts" is far more actionable for a blue team than a CVSS 
 | API-heavy or mobile backend | + OWASP API Security Top 10 |
 | Compliance or assurance programme | + ASVS, with the achieved level stated honestly |
 | Chatbot, assistant, RAG, AI search | + LLM Top 10 |
-| Autonomous agents, tool-calling, MCP | + Agentic AI ASI series |
+| Autonomous agents, tool-calling, MCP | + Agentic AI ASI series + MCP Top 10 (if MCP servers present) |
 | Mature blue team / detection focus | + MITRE ATT&CK, paired with detection gaps |
 
 Ask at the Engagement Gate which of these the client reports against. It costs one question and

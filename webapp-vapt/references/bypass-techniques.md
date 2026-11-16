@@ -1,5 +1,40 @@
 # Filter & WAF Bypass — do not give up on the first block
 
+## WAF product fingerprinting — identify before you bypass
+
+Before modelling the filter, identify which WAF product is in the path. Each product has known
+inspection gaps; knowing the product narrows your bypass search from "everything" to "what THIS
+product is known to miss."
+
+**Fingerprinting signals (check all, cross-reference):**
+
+| Signal | Products |
+|---|---|
+| `Server: BigIP` header, `TS*` cookies | F5 BigIP ASM / LTM |
+| `Server: cloudflare`, `cf-ray` header, `__cfduid`/`cf_clearance` cookies | Cloudflare WAF |
+| `X-CDN: Imperva`, `X-Iinfo` header, `visid_incap_*`/`incap_ses_*` cookies | Imperva SecureSphere / Cloud WAF |
+| `AWSALB*` cookies, `x-amzn-RequestId`, `x-amz-apigw-id` headers | AWS WAF / API Gateway |
+| `ak_bmsc`/`bm_sz` cookies, `Akamai-*` headers | Akamai Kona / App & API Protector |
+| `X-Sucuri-ID` header | Sucuri WAF |
+| `x-ms-*` headers, `ApplicationGateway` affinity cookie | Azure WAF / Front Door |
+
+**Known product weaknesses (starting points, not guaranteed bypasses):**
+- **F5 BigIP ASM**: JSON body often less inspected than query params; double URL-encode and Unicode
+  normalization; parameter pollution across content types; SQL comment injection in keywords
+- **AWS WAF**: rule groups are opt-in — missing rules common; body inspection limited to first 8KB;
+  payloads >8KB may not be inspected
+- **Cloudflare**: managed rules updated frequently but custom rules have gaps; Workers can bypass;
+  certain content-types uninspected
+- **Akamai**: sensitivity levels vary per policy; JSON key names often not inspected; multipart
+  body handling varies
+- **Imperva**: SecureSphere vs Cloud have different rule sets; certain HTTP methods uninspected;
+  chunked encoding handling varies
+
+**Then model the SPECIFIC rules** using the method below — the vendor weaknesses above are
+starting points for your probes, not substitutes for testing.
+
+---
+
 **The rule this file exists for:**
 
 > A class is not "Not Vulnerable" because your first payload was blocked. It is Not Vulnerable

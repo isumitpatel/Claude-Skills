@@ -27,6 +27,54 @@ _IMG_MIME = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
              ".gif": "image/gif", ".webp": "image/webp", ".svg": "image/svg+xml"}
 
 
+def embed_evidence_files(f):
+    """Render a finding's `evidence` field as collapsible blocks with full content.
+
+    Handles both formats:
+    - String: rendered as a paragraph (legacy/simple)
+    - List of file paths: each file loaded from disk and embedded in a collapsible
+      <details> block with copy button. Full content, no truncation.
+    """
+    ev = f.get("evidence")
+    if not ev:
+        return ""
+    if isinstance(ev, str):
+        return f"<p>{e(ev)}</p>"
+    if not isinstance(ev, list):
+        return f"<p>{e(str(ev))}</p>"
+    blocks = []
+    for ef in ev:
+        if not isinstance(ef, str):
+            continue
+        p = Path(ef)
+        if not p.is_absolute():
+            p = BASE_DIR / p
+        try:
+            raw = p.read_text(encoding="utf-8")
+        except Exception:
+            blocks.append(
+                f'<div style="font-size:12px;color:var(--muted);font-family:\'IBM Plex Mono\','
+                f'monospace;padding:3px 0">{e(ef)} (not found)</div>')
+            continue
+        # Pretty-print JSON if possible
+        try:
+            parsed = json.loads(raw)
+            display = json.dumps(parsed, indent=2, ensure_ascii=False)
+        except (json.JSONDecodeError, ValueError):
+            display = raw
+        blocks.append(
+            f'<details style="margin:4px 0;background:var(--cream);border:1px solid var(--stone);'
+            f'border-radius:5px">'
+            f'<summary style="cursor:pointer;padding:7px 11px;font-size:12.5px;color:var(--navy-mid);'
+            f"font-family:'IBM Plex Mono',monospace;font-weight:500\">"
+            f'{e(ef)}</summary>'
+            f'<div style="padding:0 11px 11px">'
+            f'<div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button>'
+            f'<pre><code>{e(display)}</code></pre></div>'
+            f'</div></details>')
+    return "\n".join(blocks)
+
+
 def embed_images(f):
     """Render a finding's `screenshots` as inline base64 <img> so a reader SEES the PoC.
 
@@ -929,7 +977,7 @@ def finding_card(f):
     {sec("Key Facts", f'<div class="kv-grid">{kv}</div>' if kv else "")}
     {sec("Steps to Reproduce", ol(f.get("steps_to_reproduce")))}
     {sec("Proof of Concept", f'<div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button><pre><code>{e(f.get("poc", ""))}</code></pre></div>')}
-    {sec("Evidence", f"<p>{e(f.get('evidence', ''))}</p>" if f.get("evidence") else "")}
+    {sec("Evidence", embed_evidence_files(f))}
     {sec("Screenshot Evidence", embed_images(f))}
     {sec("Impact", ul(f.get("impact_bullets")))}
     {sec("Attack Scenario", f"<p>{e(f.get('attack_scenario', ''))}</p>" if f.get("attack_scenario") else "")}

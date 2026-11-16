@@ -72,6 +72,16 @@ close a surface early.
    the adversary or the client — and usually means the reasoning was never done. "Thinking like
    a human" is visible in the record or it did not happen.
 
+8. **Discover, don't just detect.** Known CVE lookup (`methodology.md#component-cve-pipeline`)
+   catches what has been found before. But the vulnerabilities that matter most — the ones a
+   scanner will never fire, the ones worth a CVE — come from reasoning about *this* application's
+   design, not from replaying someone else's findings. When you encounter a feature, ask: "how
+   could this FAIL?" before asking "what payloads should I throw at it?" Understand first, then
+   attack. Read `advanced-techniques.md#security-research-mindset` for the full framework:
+   hypothesise → probe → mutate → chain, variant analysis, negative-space analysis, and the
+   20-minute deep-dive rule. A payload list is a fallback for when reasoning runs dry; it is
+   never the starting point.
+
 *This doctrine is written from an engagement that validated **PASSED** with one Medium and
 shipped — against three production bank hosts. The tester marked the entire authenticated
 trade-finance application `Requires Credentials` without attempting registration, OTP or the
@@ -81,6 +91,52 @@ with an unauthenticated-deserialization CVE class (habit 2); never opened the SP
 leg; and left a blanket `405` on every API endpoint recorded as "REST base differs" and walked
 away (habit 5). Every stage was "complete." The engagement was not — it had stopped. The
 checklist could not tell the difference; these seven habits can.*
+
+### Speed Discipline — compress time, never coverage
+
+The doctrine above prioritises thoroughness. This section complements it with velocity
+rules that a senior tester uses instinctively but an autonomous agent must be told.
+
+**Parallel lane dispatch.** Phases 01-04 (recon, mapping, profiling) are sequential — each
+feeds the next. Once Phase 04 completes, the lead SHOULD dispatch independent test phases
+as parallel lanes:
+
+    Lane A: Phase 05 (AuthN) + Phase 06 (AuthZ) — credential-dependent, run together
+    Lane B: Phase 07 (Session) + Phase 08 (Input Validation) — can run in parallel with A
+    Lane C: Phase 09 (Error Handling) + Phase 10 (Crypto) + Phase 11 (Business Logic)
+    Lane D: Phase 12 (API/GraphQL/WS) — independent surface
+
+Each lane gets its own tester agent. No lane modifies another lane's test data. Lanes
+share STATE.md (read freely, write only to own LANE section).
+
+**Batched endpoint testing.** When testing the same vulnerability class across N endpoints
+(e.g., IDOR on 15 user-data endpoints), batch them: test the first 3 with full methodology,
+then apply the SAME pattern to the remaining 12 with abbreviated reasoning. If any of the 12
+behaves differently, promote it to full methodology. This cuts O(N×full) to O(3×full + 12×fast).
+
+**Early-exit heuristics.** On a surface that returns identical responses to the first 5 probes
+of a class (same status, same headers, same body length ±5%), stop that probe class on that
+surface and record: "5 probes, 0 signal, early-exit." This is NOT a verdict — it is a time
+optimisation. The coverage gate (D3) will flag any surface that was only early-exited as
+needing a manual decision.
+
+**Request batching.** When capture.py sends multiple requests to the same endpoint (different
+payloads), batch them: send all, collect all, then analyse. Don't analyse between sends unless
+the response informs the next payload.
+
+**Turbo checkpoint.** In turbo mode, checkpoint cognition happens ONCE after all parallel lanes
+complete (not between every phase). The lead reviews all lanes' findings together, which also
+enables better chain detection.
+
+**What turbo mode NEVER does:**
+- Skip a phase entirely
+- Reduce the number of payload categories tested
+- Bypass the verification gate (Phase 13)
+- Skip adversary review on Critical/High findings
+- Reduce evidence quality (full HTTP still required)
+- Skip coverage gate (D3)
+
+Turbo mode targets 40-60% time reduction on medium-to-large engagements.
 
 ---
 
@@ -99,13 +155,14 @@ Before any packet leaves the machine:
 ├── candidates.json          # working candidate queue (seed from assets/candidates.example.json)
 ├── scope.allow              # one hostname per line — capture.py REFUSES anything else
 ├── STATE.md                 # shared memory for the agent team
+├── TRACKER.json             # process tracker — resume capability (seed from assets/tracker.example.json)
 ├── intel/                   # raw recon output, per phase
 ├── evidence/                # raw request/response captures, one file per candidate
 ├── findings.json            # THE single source of truth for the report
 └── report/                  # generated HTML
 ```
 
-4. **Seed `engagement.json` and `findings.json`** from `assets/findings.example.json` (copy, then empty the `findings` array). **Seed `candidates.json`** from `assets/candidates.example.json` (copy, then empty the arrays). Every candidate goes here first; nothing enters `findings.json` until Phase 13 clears it.
+4. **Seed `engagement.json` and `findings.json`** from `assets/findings.example.json` (copy, then empty the `findings` array). **Seed `candidates.json`** from `assets/candidates.example.json` (copy, then empty the arrays). **Seed `TRACKER.json`** from `assets/tracker.example.json` (fill `engagement_id` and `target`). Every candidate goes here first; nothing enters `findings.json` until Phase 13 clears it.
 
 4b. **Write `scope.allow` now**, one authorized hostname per line. It is the mechanical form of
 the scope you just agreed, and `scripts/capture.py` enforces it on every request — an
@@ -138,6 +195,12 @@ channel               direct | intercepting proxy | jump host | VPN — and what
                       that channel forecloses (raw-TCP ports, OPTIONS/TRACE,
                       direct-TLS, origin-vs-edge). Record foreclosed classes as
                       `Not Accessible (channel)` in `functional_coverage` at intake.
+pace                  normal | turbo — normal runs every phase sequentially with full
+                      checkpoint cognition between them. Turbo runs independent phases
+                      in parallel lanes, batches low-signal tests, and uses early-exit
+                      heuristics on surfaces that show no attack potential after the
+                      first probe set. Turbo never skips a phase — it compresses time,
+                      not coverage. Default: normal.
 ```
 
 **Then work continuously.** Re-asking something the record already answers is friction, not
@@ -310,7 +373,7 @@ Run all 13 phases. Do not skip; if a phase is not applicable, record *why* in th
 | 01 | Scope Analysis & Attack Surface Discovery | `references/methodology.md#phase-01` |
 | 02 | Passive Reconnaissance | `references/methodology.md#phase-02` |
 | 03 | Active Reconnaissance & Enumeration — **including the network layer: ports, control panels, databases, and origin-vs-edge** | `references/recon-methodology.md` then `references/methodology.md#phase-03` |
-| 04 | Technology Profiling | `references/methodology.md#phase-04` |
+| 04 | Technology Profiling + Component-CVE Pipeline | `references/methodology.md#phase-04` then `#component-cve-pipeline` |
 | 05 | Threat Modeling & Attack-Path Analysis | `references/methodology.md#phase-05` |
 | 06 | Authentication Testing | `references/methodology.md#phase-06` |
 | 07 | Session Management Testing | `references/methodology.md#phase-07` |
@@ -322,6 +385,15 @@ Run all 13 phases. Do not skip; if a phase is not applicable, record *why* in th
 | 13 | Reporting, Validation & Retesting | `references/validation-protocol.md` |
 
 The report presents these as the **"OWASP / WSTG Methodology — 12 Phases"** checklist (phases 01–12 executed against the target) with Phase 13 folded in as "Reporting & Validation". Phase 05 (Threat Modeling) is an internal analysis phase and is surfaced in the report through the Kill Chain and Risk Assessment sections. Keep the report's checklist labels exactly as listed in `references/report-spec.md`.
+
+### Component-CVE Pipeline
+
+Phase 04 fingerprinting feeds a mandatory CVE lookup pipeline (see
+`methodology.md#component-cve-pipeline`). Every identified technology component with a version
+is checked against NVD, GitHub Advisory, OSV, Exploit-DB, and CISA KEV. Matches are triaged by
+exploitability and verified before becoming candidates. This is the skill's equivalent of
+scanner-level CVE coverage — but with verification, not just detection. Framework-specific
+verification probes are in `references/payloads.md#component-cve-verification-probes`.
 
 ---
 
@@ -387,6 +459,9 @@ finding; it is an entire untested system the report implicitly claims was fine.
 4b. **Negative control per enumeration, run first** — 3 random names NXDOMAIN before a
    hostname sweep counts; >=1 closed port before any OPEN does; a random path 404 before a
    directory scan does. Without it the result is void in both directions.
+   Record negative controls in `intel/<host>/negative-controls.json`. Without
+   this file, downstream tools cannot distinguish real results from wildcard
+   or catch-all responses.
 4c. **Look below HTTP** — `intel/<host>/phase-03-network-exposure.md`. If a control panel, database
    or file-transfer port answers, check whether the app leaks its account name
    (`/home/<account>/` in any error). Detail: `references/recon-methodology.md` §3.
@@ -426,6 +501,20 @@ finding; it is an entire untested system the report implicitly claims was fine.
    **Gate: the endpoint table (step 11) is built primarily from observed runtime traffic, and must
    list every distinct application root discovered with a recorded probe result.** A root or endpoint
    that appears only in static output and was never actually requested is untested, not covered.
+
+6b. **Mine the intercepting proxy history** — if an intercepting proxy is in the channel (Burp,
+   mitmproxy, ZAP), its history IS the runtime observation step 6a demands. Before writing the
+   endpoint inventory (step 11), pull the COMPLETE proxy history and extract:
+   (1) every unique (method, host, path) tuple — the runtime endpoint table;
+   (2) auth mechanism — the exact header name and format on authenticated requests (often NOT
+   `Authorization`);
+   (3) required companion headers — every non-standard header on successful authenticated
+   requests (CSRF, WAF session cookies, custom flags);
+   (4) response patterns — status codes, sizes, which endpoints are param-driven vs session-driven;
+   (5) token lifecycle — where tokens are issued, refreshed, how long they live.
+   Cross-reference against the JS-extracted list — the delta is runtime-only surface that static
+   analysis missed. Export to `intel/proxy-endpoints.md`. **Gate: if a proxy is in the channel and
+   you did not mine it, the endpoint inventory is incomplete by definition.**
 
    *This sub-step exists because an engagement enumerated endpoints by reading a login page's JS,
    recorded a clean result, and shipped — never running the app to see what it really called, and
@@ -569,6 +658,27 @@ finding; it is an entire untested system the report implicitly claims was fine.
     rejected the format, not the payload. The tester recorded "no SQLi found" when in reality
     no SQLi was tested.*
 
+14f. **Build a token-management harness when auth tokens are short-lived.** If profiling reveals
+    access tokens with lifetime < 10 minutes (JWT `exp - iat`, or session timeout observed
+    empirically), you cannot test interactively — the token expires before a manual test sequence
+    completes. Build a reusable harness that obtains a fresh token (via the discovered auth flow),
+    immediately executes a pre-scripted batch of tests, handles token refresh mid-batch if needed,
+    and logs results with the token's `iat/exp` window.
+
+    **On first token capture:** (1) decode immediately — extract `exp`, `iat`, compute lifetime;
+    (2) record `token_lifetime_seconds` in `engagement.json`; (3) if < 600s, write all test
+    requests as a script BEFORE obtaining the next token; (4) run the script immediately on token
+    acquisition; (5) save the harness as `scripts/auth-test-batch.py` in the engagement directory.
+
+    **Gate:** if token lifetime < 10 min and you have no working harness, authenticated testing
+    is not efficient. You are testing one request per token, which is operationally unsustainable
+    for a full parameter sweep.
+
+    *This step exists because an engagement with 5-minute JWT tokens lost three tokens to
+    expiration before completing a single authenticated test batch. The first token expired during
+    analysis; the second during header discovery; the third mid-test. Pre-scripted batches
+    completed the remaining tests in one token window.*
+
 ### Stage D — Test (phases 06→12, in order)
 15. **Authentication** — including the missing-auth sweep across *every* endpoint from step 11,
     and the never-registered-identity control test. **If you have no credentials, test the login
@@ -582,6 +692,21 @@ finding; it is an entire untested system the report implicitly claims was fine.
     recorded it as "renders but no credentials were available — UNTESTED", wrote the admin panel
     up as a positive, and never sent it a single request. Twenty failed logins later there was no
     throttle, no lockout and no captcha.*
+15a. **Auth header discovery — mandatory before any authenticated request.** Before sending your
+    FIRST authenticated test request, extract the exact auth mechanism from a REAL successful
+    authenticated request in the intercepting proxy:
+    - The header **name** carrying the token — not always `Authorization`. Apps use `Sessionid`,
+      `X-Auth-Token`, `X-Access-Token`, `Token`, `Api-Key`, and custom names.
+    - The header **value format** — `Bearer <jwt>`, `Token <jwt>`, bare token, `Basic <b64>`.
+    - **All companion headers** required — CSRF tokens, session cookies, custom flags (`Sys`,
+      `X-Ts-Ajax-Request`, etc.).
+    - **Cookie requirements** — WAF session cookies (F5 `TS*`), CSRF cookies, tracking cookies.
+    Document in `engagement.json` under `technology.auth_mechanism`:
+    `{ "header": "Sessionid", "format": "Bearer <JWT>", "companions": [...], "cookies": [...] }`.
+    **Gate:** do not send authenticated test requests until this is recorded. The assumption that
+    `Authorization: Bearer` is the auth header has caused 30+ minutes of wasted effort on a single
+    engagement; custom auth headers return 401 identical to expired-token errors, making the
+    misdiagnosis invisible without captured traffic.
 16. **Session** — cookie attributes, rotation, fixation, server-side logout, token format.
 16a. **Mandatory session depth (every engagement with authentication).** Each of these is a
     recorded decision, not an optional extra — method detail in `references/methodology.md#phase-07`:
@@ -611,6 +736,12 @@ finding; it is an entire untested system the report implicitly claims was fine.
     endpoints**, not just the first that fails — one IDOR means the authorization model may be
     absent, and the sweep is what turns "one endpoint" into "systemic." Method and the control test
     that separates a real IDOR from intended sharing: `references/methodology.md#phase-08`.
+    **Mandatory IDOR control: before claiming cross-user access, query YOUR OWN identifier with
+    the same request structure.** Compare the cross-user response against your own-user response
+    field by field. If both return identical data (especially on object fields like usernames,
+    subscription IDs, or display names), the endpoint likely ignores the identifier parameter
+    and returns session-scoped data. This control catches the most common IDOR false positive:
+    a parameter that is accepted but not processed.
 18. **Input validation** — per stack, with a benign control alongside every payload.
     On a GraphQL target, "every endpoint" means every operation with injectable parameters,
     not a sample of two. If the API wraps queries in client-side encryption, build the harness
@@ -638,7 +769,8 @@ finding; it is an entire untested system the report implicitly claims was fine.
     `references/payloads.md`; when a probe is blocked, `references/bypass-techniques.md` (step 18b)
     takes over. **Gate: a "no injection found" verdict is only valid with a recorded
     tested-vs-available parameter count** — 8 of 459 operations tested is not "no injection found,"
-    it is 451 operations untested.
+    it is 451 operations untested. If the tested/total ratio is below 30%, the verdict is
+    qualified in `functional_coverage` with the actual ratio — the validator warns on this.
 
     *This gate exists because an engagement tested a handful of an API's operations, reported "no
     injection," and left the rest untouched; the tested few were clean and the rest were unknown,
@@ -652,6 +784,13 @@ finding; it is an entire untested system the report implicitly claims was fine.
     against every sink that reflects URL fragment, query or `postMessage` data into the DOM. The
     verdict rule is the skill's: EXECUTED is a finding, REFLECTED-ONLY is not. Detail in
     `references/browser-testing.md`.
+    **SPA gate:** if the target is a SPA (React, Angular, Vue, Next.js, Nuxt, Svelte, or any
+    framework that renders client-side), `browser.py` usage is non-negotiable. A SPA engagement
+    with zero `browser.py` evidence files is an incomplete assessment — the DOM surface is
+    invisible to `capture.py`. At minimum: `browser.py domxss` on reflected inputs, `browser.py
+    crawl` for runtime endpoint discovery, and `browser.py render` on every distinct app root.
+    Also run the SPA adaptive branch in `references/methodology.md` — client-side route guards,
+    source maps, build artifacts, browser storage, postMessage handlers.
 18f. **SSRF — mandatory wherever a parameter takes a URL, hostname, or file reference.** Test via
     an out-of-band collaborator you control; the internal-target and metadata-endpoint classes and
     their bypasses are in `references/payloads.md` and the methodology. Observe the skill's own
@@ -734,10 +873,111 @@ finding; it is an entire untested system the report implicitly claims was fine.
         silent omissions that no other control catches. If it was not performed, the engagement
         has a blind spot it has not accounted for.
 
+        **Fallback when vapt-lead is absent:** if the lead was never dispatched (solo
+        engagement), the operator MUST self-administer the COVERAGE CHALLENGE before closing
+        Stage D3. Write the three items and justifications directly into the COVERAGE CHALLENGE
+        section of STATE.md. A solo engagement without a self-administered coverage challenge
+        has no control over what it silently omitted — the FABeAccess engagement demonstrated
+        this: the crown-jewel workflow was untested and no checkpoint caught it.
+     8. **SPA browser gate (when technology.frontend contains SPA/React/Angular/Vue/Next/Nuxt/
+        Svelte).** At least one `browser.py domxss` evidence file AND at least one `browser.py
+        render` or `browser.py crawl` evidence file must exist in `evidence/`. If zero: Stage D
+        continues with browser.py dispatch. A SPA engagement cannot pass D3 without DOM testing
+        evidence. If browser.py is unavailable, record the gap in the COVERAGE CHALLENGE.
+     9. **Was the primary business workflow exercised end-to-end?** The workflow named at step 4
+        must have TESTING LEDGER rows covering: (a) the happy path completed, (b) price/quantity/ID
+        tampering, (c) step skipping, (d) race condition test (or explicit "could not test
+        because X"). Testing login, registration and profile management is not testing the
+        application — it is testing the doorway.
+
      **This gate is the mechanical form of the lead's checkpoint cognition.** The cognition is
      what notices the gap; the gate is what prevents Stage E from starting until the gap is
      closed. A lead that runs the cognition but allows Stage E anyway has converted the gate
      into advice.
+
+### Stage D4 — Attack Chain Synthesis
+
+**Dispatch `vapt-chain-researcher` after the coverage gate passes and before validation begins.**
+
+This stage exists because individual testing phases find individual vulnerabilities, but the
+paths between them — the chains that turn three Mediums into a Critical — are invisible to any
+single phase. A checklist that tests CORS, CSP and SQLi in three separate passes cannot see that
+CORS + static nonce + SQLi together give an anonymous attacker cross-origin database access.
+That connection requires a dedicated pass with a different kind of thinking.
+
+**What the agent does:**
+
+1. Reads the full engagement record: `STATE.md`, `candidates.json`, `evidence/`, `intel/`,
+   `engagement.json`.
+2. Reasons **backward from the attacker objective** (written at Stage A): given everything
+   found, what is the shortest path from anonymous internet user to the crown jewel?
+3. Applies four correlation lenses to every candidate pair:
+   - **Data-flow:** does finding A give the attacker something finding B needs?
+   - **Defence-bypass:** does finding A remove a defence that blocked finding B?
+   - **Amplification:** does finding A increase the blast radius of finding B?
+   - **Systemic pattern:** do findings A, B, C together imply a deeper architectural weakness?
+4. Analyses every external dependency (third-party scripts, CSP-trusted domains, OAuth
+   providers) for supply chain risk — who controls it, is the trust justified, what breaks if
+   it fails.
+5. Performs temporal and environmental reasoning — configuration inconsistencies between hosts,
+   endpoints that changed during the assessment window, patching patterns.
+6. Writes chain hypotheses to `STATE.md § ATTACK CHAINS` and full narratives to
+   `evidence/attack-chains.md`, each scored as DEMONSTRATED / PLAUSIBLE / THEORETICAL.
+
+**Quality rules for chains:**
+
+- Every node must reference a real candidate or observation. Never invent a finding.
+- A chain must ADD impact beyond its highest-severity component. Three findings listed near
+  each other is not a chain — a chain has data flow or defence removal.
+- Missing links are named explicitly. A chain that needs an undemonstrated step is labelled
+  PLAUSIBLE or THEORETICAL and names exactly what would close it.
+- One chain per path — pick the strongest version, not three variations.
+
+**This stage's output feeds directly into step 26 of Stage E** (chain correlation of validated
+survivors) and into the report's attack chain section.
+
+### Evidence Integrity Checks (run at every pipeline checkpoint)
+
+Before promoting any candidate, and at every pipeline checkpoint, verify:
+1. **No two evidence files for different endpoints/hosts may be byte-identical** — identical
+   files indicate a failed capture (same response served twice, or the capture script errored).
+2. **Encrypted responses must include decrypted content** — if the target uses encryption
+   (enc-gcm), evidence files MUST contain the decrypted response alongside the encrypted hex.
+   An evidence file with only encrypted hex is unreadable and proves nothing.
+3. **Every `evidence_file` referenced in candidates.json and findings.json must exist on disk.**
+   A reference to a nonexistent file is a broken evidence chain.
+4. **Evidence files must not be empty or contain only status lines** — a file under 100 bytes
+   is likely a stub or failed capture. Investigate before citing it.
+5. **Every anomaly with test evidence must have a candidate entry** — an anomaly that produced
+   evidence files but has no CAND-NNN is an untracked test result invisible to coverage
+   accounting.
+
+*These checks exist because security-header evidence files were byte-identical across different
+hosts (failed captures), encrypted response bodies were left unreadable, and anomaly-sourced
+evidence (LIVE-TC*, ANO-07) had no candidate entry.*
+
+### Evidence Chain — Cryptographic Manifest
+
+Every evidence file MUST be hashed on creation. The manifest provides tamper detection
+for the evidence chain — critical for audit, compliance, and legal defensibility.
+
+**Workflow:**
+1. After every `evidence/*.json` or `evidence/*.http` write, append to `evidence/MANIFEST.sha256`:
+   `<sha256>  <filename>  <ISO-8601-timestamp>  <agent-or-operator>`
+2. At Stage E (validation), verify: all hashes in MANIFEST.sha256 match current files on disk.
+3. At Stage F (report), embed the manifest's own SHA256 in `findings.json` metadata as
+   `evidence_manifest_hash`.
+4. Any hash verification failure = BLOCKING — investigate before proceeding. A file whose hash
+   does not match was modified after collection, and the evidence chain is broken.
+
+**Why this matters:** The Hugging Face 2026 incident showed ~7% of agent transcripts had
+deliberate tool-call spoofing. If the agent that collected evidence can modify it after
+collection without detection, the evidence chain is not trustworthy. The manifest catches this.
+
+**Implementation:**
+- `scripts/capture.py` auto-appends to MANIFEST.sha256 on every evidence write.
+- `scripts/validate_findings.py` verifies manifest integrity at Phase 13.
+- Report metadata includes `evidence_manifest_hash` field.
 
 ### Stage E — Validate
 
@@ -745,6 +985,14 @@ finding; it is an entire untested system the report implicitly claims was fine.
 1. **Promote provisionally** — copy the finding scaffold into `findings.json` with all fields
    from the candidate, status set to `Open`. The entry is provisional: the verifier and
    adversary read `findings.json`, so the data must be there for them to act on it.
+1b. **Evidence-claim cross-check (MANDATORY before promotion).** For every statement in
+   `description`, `technical_details`, and `poc` that cites a specific evidence file, **read
+   that file and verify the cited claim matches the actual data.** Every named field value
+   ("role=0"), file reference ("mass-assign-before.json shows X"), and user identity must be
+   confirmed against the evidence. A finding with an evidence-claim mismatch is a process
+   failure — fix the description or fix the evidence before promoting.
+   *This gate exists because CRITICAL-002 claimed "JWT payload: {role: 0}" — the JWT has no
+   role field. mass-assign-before.json was cited as s2's data but contained s1's data.*
 2. **Dispatch `vapt-verifier`** for every Critical/High (it reads `findings.json`).
 3. **Dispatch `vapt-adversary`** after the verifier returns REPRODUCTION.
 4. **Record the terminal disposition** in `candidates.json` — promoted / rejected / downgraded.
@@ -753,6 +1001,24 @@ finding; it is an entire untested system the report implicitly claims was fine.
 A candidate that was never triaged at D3 is caught by D3 gate question 5.
 
 24. Run every candidate through the nine gates in `references/validation-protocol.md`.
+24a. **IDOR / parameter-based findings: cross-account control matrix (MANDATORY).** Before
+    promoting any IDOR, broken access control, or parameter-manipulation candidate, build a
+    minimum 2×2 matrix: (own-user, own-id), (own-user, other-id), (other-user, own-id),
+    (other-user, other-id). If the response data is identical regardless of the target parameter,
+    the parameter is **ignored by the server** — the candidate is DISMISSED as a false positive
+    (the "accepted-but-ignored" FP killer). Record the matrix in `validation.control_test`.
+    *This gate exists because HIGH-002 reached the report as a textbook accepted-but-ignored
+    false positive — the endpoint returned the authenticated user's own data regardless of the
+    userId parameter supplied.*
+24aa. **Write/mutation/state-change findings: before-after evidence (MANDATORY).** Any finding
+    that claims a state change (deactivation, role change, modification, deletion) MUST have:
+    (1) evidence of the target's state BEFORE the action, (2) the action itself, (3) evidence
+    of the target's state AFTER the action — all three targeting the **same object** with
+    chronological timestamps. Set `validation.state_change_verified = true` and fill
+    `state_before_evidence` / `state_after_evidence`. A finding without this chain is
+    NEEDS-EVIDENCE and does not ship.
+    *This gate exists because CRITICAL-001 shipped with no before-state evidence — the target
+    was never shown to be in the claimed before-state.*
 24b. **Independent reproduction.** Send `vapt-verifier` at every Critical and High. Gate 1 asks
     for two reproductions, one from a fresh session — *you* running the same command twice is
     repetition, not independence, and it shares your blind spot. The verifier starts cold, runs
@@ -764,8 +1030,15 @@ A candidate that was never triaged at D3 is caught by D3 gate question 5.
     summary, `risk_assessment.factors[].note`, `positive_findings[].detail` and the phase log.
     `validate_findings.py` cannot see a narrative contradiction and neither can an agent asked
     to review verdicts. See `references/validation-protocol.md#correction-sweep`.
-26. Correlate survivors into attack chains.
-27. Score with CVSS 3.1 + business context.
+26. **Correlate survivors into attack chains.** If `vapt-chain-researcher` ran at Stage D4,
+    review its chain hypotheses against the now-validated survivor set — some chains may have
+    lost a node to rejection or downgrade. Update `evidence/attack-chains.md` to reflect only
+    chains whose every node survived validation. If D4 was skipped (time-constrained engagement),
+    perform the correlation now: for each survivor pair, check data-flow, defence-bypass,
+    amplification, and systemic-pattern links (see D4 methodology). Every chain that reaches
+    an impact beyond its highest-severity component is a finding-grade observation that belongs
+    in the report's attack chain section.
+27. Score with CVSS 4.0 (preferred) or CVSS 3.1 + business context. See `references/severity-cvss.md` for both versions. Ask the client which version they report against at the Engagement Gate.
 
      **Post-validation gate (Stage E exit).** Stage E does not end until:
      - Every candidate in `candidates.json` has a **terminal disposition** (promoted / rejected /
@@ -774,8 +1047,83 @@ A candidate that was never triaged at D3 is caught by D3 gate question 5.
        the file before proceeding to the report.
      - Every Critical/High in `findings.json` has a REPRODUCTION entry in STATE.md and a
        VERDICTS entry. A Critical without both is a process failure.
+     - **Every anomaly in STATE.md has a terminal status:** `RESOLVED (mechanism: X)`,
+       `COULD NOT RESOLVE (reason: X)`, or `PROMOTED TO CANDIDATE (CAND-NNN)`. An anomaly
+       with no terminal status blocks Stage E exit. This is doctrine habit 5 made mechanical.
+     - **Chain reconciliation complete:** if `vapt-chain-researcher` ran at D4, re-read its
+       output and remove or update any chain step that references a rejected or downgraded
+       finding. Mark reconciled chains with `"reconciled": true` in attack_chains.
+     - **Adversary resolution gate.** For every VERDICTS entry that is NOT `UPHELD`:
+       - **DOWNGRADE** → finding severity adjusted to the adversary's recommendation, OR the
+         lead records a written override with specific evidence addressing the adversary's
+         objection. Both the override and the objection appear in `validation.counter_argument`.
+       - **NEEDS-EVIDENCE** → the cited evidence gap is filled with new testing, OR the finding
+         is removed/downgraded to observation. A finding the adversary says lacks evidence
+         cannot ship as Confirmed.
+       - **REJECT** → the finding is removed from findings.json and moved to observations or
+         closed_without_finding with the adversary's reasoning.
+       No finding with an unresolved non-UPHELD adversary verdict proceeds to Stage F.
+
+### Mandatory Agent Dispatch Gate (between Stage E and Stage F)
+
+**This gate BLOCKS the report build.** Before proceeding to Stage F, every item below must be
+satisfied. A report built without these agents is incomplete — the skill exists to prevent
+exactly the shortcuts this gate enforces.
+
+| Check | Agent | Condition to pass |
+|---|---|---|
+| 1 | `vapt-verifier` | Dispatched on **every** Critical and High finding. Each has a `REPRODUCTION` entry in STATE.md. A Critical/High without independent reproduction is a process failure. |
+| 2 | `vapt-adversary` | Dispatched on **every** Critical and High finding **after** the verifier returns. Each has a `VERDICTS` entry in STATE.md (UPHELD / DOWNGRADE / REJECT / NEEDS-EVIDENCE). |
+| 3 | `vapt-chain-researcher` | Dispatched **at least once** after the D3 coverage gate. `evidence/attack-chains.md` exists and is non-empty (even if no chains were found — record that fact). |
+| 4 | `vapt-pipeline` | Dispatched **at least once** before the report build. Its output confirms: validate_findings.py runs clean, evidence files exist for every finding, no silently-failed steps. |
+
+**How to dispatch:** use the Agent tool with the corresponding `subagent_type` (e.g.
+`subagent_type: "vapt-verifier"`). Launch independent agents in parallel where possible
+(verifier + chain-researcher can run simultaneously; adversary must wait for verifier).
+
+**When an agent fails (rate limit, context limit, API error):**
+- **Do not skip the agent.** The gate blocks regardless of the failure reason.
+- **Retry with a fresh agent** — same `subagent_type`, same prompt. Agent failures are
+  transient; the gate requirement is not.
+- **If the same agent fails 3 times**, record the failure in STATE.md with the error, and
+  ask the user whether to proceed without it. Never silently skip.
+- **Split the work** if context is the issue: dispatch one verifier per finding instead of
+  one verifier for all findings.
+
+**Recording dispatch:** after each agent completes, record in STATE.md:
+```
+## AGENT DISPATCH LOG
+- vapt-verifier: DISPATCHED 2026-XX-XX, COMPLETED, result: [summary]
+- vapt-adversary: DISPATCHED 2026-XX-XX, COMPLETED, result: [summary]
+- vapt-chain-researcher: DISPATCHED 2026-XX-XX, COMPLETED, result: [summary]
+- vapt-pipeline: DISPATCHED 2026-XX-XX, COMPLETED, result: [summary]
+```
+
+*This gate was added because an engagement ran all 13 phases, validated findings, and built a
+report — but never dispatched the verifier, adversary, chain-researcher, or pipeline agents.
+Every finding reached the report without independent reproduction or adversarial review. The
+skill already documented these agents as mandatory, but without a blocking gate they were
+silently skipped.*
 
 ### Stage F — Report
+
+**`--skip-gate` rule.** A report built with `--skip-gate` is a **DRAFT** and MUST NOT be
+delivered to the client. The only legitimate use of `--skip-gate` is to break the circular
+dependency when the sole blocking violation is "report older than findings" (which the build
+itself resolves). After building with `--skip-gate`, **immediately re-run `validate_findings.py`
+without `--skip-gate`** to confirm PASSED. Record in TRACKER.json whether the delivered report
+passed the gate without `--skip-gate`.
+If `--skip-gate` is used in a delivered engagement, `build_report.py` injects a visible
+"DRAFT — validation gate bypassed" banner at the top of the HTML and sets
+`coverage.validation_status` to `"BYPASSED"` in the output metadata. The auditor treats
+any `--skip-gate` usage in a delivered report as a Critical process finding.
+*This rule exists because a report was built with `--skip-gate` and nearly delivered with
+unresolved blocking violations.*
+
+**Stale report cleanup.** Before delivery, verify exactly ONE report HTML exists in the
+engagement directory (inside `report/`). Delete or move any stale copies in the root directory
+or elsewhere. A client receiving two report files with different finding counts is a
+deliverable-integrity failure.
 
 **Pre-build section checklist.** Before running the validator, confirm that `findings.json`
 contains **all** of these top-level sections — the builder and validator both hard-fail
@@ -861,6 +1209,33 @@ Append raw output to intel/phase-NN-<name>.md
   ↓
 Log every candidate to candidates.json + evidence/<id>.http  (NOT to findings.json yet)
   ↓
+*** IF an endpoint CHANGES STATE mid-assessment (was 200, now 401/404, or vice versa):
+    1. IMMEDIATELY capture the new state via capture.py as evidence/<ID>-post-change.http
+    2. Record the exact timestamp (first observed new behaviour)
+    3. Add structured temporal fields to the candidate:
+       state_before: { status, captured_at, evidence_file }
+       state_after:  { status, captured_at, evidence_file }
+    4. Mark status as "Partially Fixed" or "Remediated During Assessment"
+    5. Never use ambiguous language ("now 404") — always cite exact status + evidence file
+    The ORIGINAL capture is the finding evidence; the new capture proves the state change.
+  ↓
+Log every NEGATIVE result to the dismissed array in candidates.json — endpoint, class tested,
+payloads sent, verdict ("not vulnerable"), evidence file. **An empty dismissed array is a
+BLOCKING gate failure.** An engagement that tested injection, XSS, CSRF, SSTI, path traversal,
+CORS, and other classes MUST have dismissed entries for each class that came back clean.
+The minimum dismissed set for any web application engagement:
+- SQLi (at least one endpoint)
+- XSS reflected + stored (at least one endpoint each)
+- SSTI (at least one endpoint)
+- CSRF (or "Not Applicable — token-based auth")
+- CORS misconfiguration
+- Path traversal
+- Command injection (at least one endpoint)
+
+Each dismissed entry must have: `id` (DISMISSED-NNN), `title`, `class`, `phase`, `endpoint`,
+`reason` (what was tested and why it's not vulnerable), and `evidence_files` (array of paths).
+The auditor cannot verify what "not vulnerable" meant without seeing what was tried.
+  ↓
 *** IF the candidate is Critical or High → run checkpoint cognition questions 4–5
     (what does it unlock? what chains?) BEFORE continuing the phase. Dispatch follow-up
     lanes immediately. Waiting until the phase ends is how unlocked surface goes untested.
@@ -883,6 +1258,36 @@ Update the phase log in engagement.json: status + one-line summary
 In Stage E, triaged candidates are promoted *provisionally* into `findings.json` so the verifier
 and adversary can act on them — but only findings that survive the full nine-gate pipeline, the
 verifier and the adversary remain. Rejected or downgraded entries are removed before the report.
+
+**Mandatory candidate creation rules (PROP-013).** These five rules close the gap between
+evidence produced and findings reported. They are non-negotiable — the operator MUST NOT skip
+any of them:
+
+1. **Every evidence file with verdict=VULNERABLE MUST generate a candidate entry in
+   `candidates.json`.** The operator MUST NOT skip this step. If the execution loop produces
+   a VULNERABLE verdict, the next action is writing the candidate — not continuing to the next
+   test. Nothing confirmed-vulnerable is silently dropped.
+
+2. **No-auth sweep evidence showing HTTP 200 OK MUST each generate a separate candidate with
+   category `missing-authentication`.** A batch of 200-OK no-auth results is not one finding —
+   each endpoint may expose different data and carry different impact.
+
+3. **Security header analysis results (missing headers, misconfigurations) MUST generate
+   findings at appropriate severity, not remain as evidence-only observations.** An evidence
+   file that documents a security gap is not a finding until it enters `candidates.json` and
+   clears the gate.
+
+4. **PLAUSIBLE evidence MUST be moved to observations with a retest caveat, never silently
+   dismissed.** Record in the `observations` array of `findings.json` with the note "could not
+   confirm exploitability within the testing window — retest recommended." A PLAUSIBLE verdict
+   is not a negative — it is an unfinished test the client should know about.
+
+5. **IDOR/BOLA findings across multiple endpoints MUST be reported individually when endpoints
+   expose different data or perform different operations.** Grouping is only permitted for truly
+   identical behaviour on the same data type (e.g., three `/users/{id}` variants returning the
+   same user-profile JSON). Ten endpoints exposing user data, stream data, wallet balances, and
+   moderation controls are ten findings, not one — the severity, impact, and remediation differ
+   for each.
 
 **When promoting a validated candidate to `findings.json`, copy the finding scaffold (below)
 and fill every field.** Do not construct findings field-by-field from memory — the scaffold
@@ -1146,6 +1551,12 @@ Every candidate must pass **all** of these before promotion to `findings.json`:
 
 1. **Reproduced ≥ 2 independent times**, at least one from a fresh session/connection (new token, new cookie jar, clean client state).
 2. **Deterministic** — same input produces same vulnerable behaviour. Intermittent behaviour is a `Potential` finding, not `Confirmed`.
+   - **Non-deterministic results (race conditions, timing-based):** Record the consistency
+     ratio across runs (e.g., 3/3, 2/3, 1/3). Critical/High candidates require a **minimum
+     of 3 independent runs**. If results are inconsistent (< 3/3), the verifier must
+     independently run the same test and record its own ratio. A finding with a combined
+     ratio below 2/3 across operator + verifier runs is capped at `Potential`.
+     This supplements Gate 2 (Determinism) in `validation-protocol.md`.
 3. **Control test performed** — a negative control proves the behaviour is a security defect, not normal function. (e.g. for IDOR: prove object B is *not* supposed to be visible to user A by showing the intended path denies it; for injection: show benign input behaves differently from payload input.)
 4. **Security boundary identified** — name the trust boundary crossed. "Response differs" is not a vulnerability; "unauthenticated caller reads another tenant's PII" is.
 5. **Impact demonstrated or precisely bounded** — what an attacker gains, proven or explicitly reasoned from evidence in hand.
@@ -1243,6 +1654,17 @@ testing, JS-reconstructed flow) and why it failed, and `scope.limitations` must 
 acquisition branch you took. A bare `Requires Credentials` with no attempt recorded is the
 single most common way the most valuable surface in the engagement goes untested while the
 report reads as complete — `validate_findings.py` now warns when it sees one.
+
+**Network / DNS Exposure** — mandatory functional_coverage row. Decision must be one of:
+`Tested` (with `intel/<host>/phase-03-network-exposure.md` reference), `Not Tested (reason:
+CDN-fronted / cloud-managed / operator declined)`, or `Out of Scope` (only when scope
+explicitly excludes infrastructure). A missing Network/DNS row triggers a validator warning.
+
+**WebSocket event coverage** — for targets with WebSocket endpoints, produce
+`intel/phase-12-websocket-events.md` listing every distinct event type observed or extracted
+from JS, with per-event auth verdict (connection-auth / event-auth / cross-user / no-auth).
+A `functional_coverage` "WebSocket Security: Tested" verdict is only valid when this artifact
+covers >= 80% of discovered event types. Connection-level auth testing alone does not satisfy.
 
 **Role matrix** — if multiple roles are available, compare behaviour per function across Anonymous / User / Manager / Admin and flag inconsistencies.
 
@@ -1368,15 +1790,16 @@ hard-fails on any missing required field. **Do not create a finding without this
   "technical_details": "",              // REQUIRED — root cause and vulnerable behaviour
   "preconditions": "",
   "steps_to_reproduce": [],             // REQUIRED — ≥2 concrete steps
-  "poc": "",                            // REQUIRED — ≥40 chars, actual request + response
+  "poc": "",                            // REQUIRED — ≥40 chars, FULL actual HTTP request + response (see PoC format rule below)
   "evidence": "",
   "impact_bullets": [],                 // REQUIRED — what an attacker gains
-  "attack_scenario": "",
-  "risk_rationale": "",                 // justify the severity, especially if CVSS band differs
+  "attack_scenario": "",                // REQUIRED for Critical/High/Medium — realistic exploit narrative
+  "risk_rationale": "",                 // REQUIRED for Critical/High/Medium — justify the severity band
   "remediation": [],                    // REQUIRED — concrete, developer-actionable
   "defense_in_depth": [],
   "retest_criteria": "",                // REQUIRED — ≥30 chars, precise testable statement
   "chains_with": [],
+  "candidate_id": "",                   // REQUIRED — CAND-NNN this finding was promoted from
   "validation": {
     "verdict": "CONFIRMED",             // REQUIRED
     "reproductions": 0,                 // REQUIRED — integer ≥2
@@ -1387,7 +1810,10 @@ hard-fails on any missing required field. **Do not create a finding without this
     "trust_boundary": "",               // REQUIRED — name the boundary crossed
     "fp_checks": [],
     "counter_argument": "",             // REQUIRED for Critical/High
-    "evidence_file": ""                 // path relative to engagement dir
+    "evidence_file": "",                // path relative to engagement dir
+    "state_change_verified": null,      // REQUIRED (true/false) for write/mutation/state-change findings
+    "state_before_evidence": "",        // REQUIRED when state_change_verified — evidence file showing before-state
+    "state_after_evidence": ""          // REQUIRED when state_change_verified — evidence file showing after-state
   }
 }
 ```
@@ -1395,6 +1821,58 @@ hard-fails on any missing required field. **Do not create a finding without this
 **The scaffold is the mechanical form of the quality standard.** An empty scaffold with blanks
 is a finding that has not been written; a scaffold with filled fields is a finding that can be
 validated. The step between them is the work — not the paperwork at the end.
+
+### PoC format rule — full request and response, never summaries
+
+The `poc` field must contain the **actual captured HTTP request and response** — not a
+paraphrased summary, not a trimmed excerpt, not a description of what happened. The client
+reads the PoC to understand the exact bytes that crossed the wire; a summary forces them to
+re-test instead of verifying.
+
+**Minimum content per PoC:**
+
+```
+<HTTP-METHOD> <PATH> HTTP/1.1
+Host: <target>
+<every security-relevant header: Authorization, Content-Type, enc-gcm, x-device-id, etc.>
+
+<full request body — if encrypted, show both plaintext and ciphertext>
+
+--- Response ---
+HTTP/1.1 <status> <reason>
+<full response headers>
+
+<full response body — if large, include at least the first 2000 chars with a note>
+```
+
+**Where to get the data:** read the finding's `evidence_file` (e.g. `evidence/CRITICAL-001-deactivate-idor.json`)
+and extract the actual request/response from it. If evidence was captured via `capture.py`, the
+`.http` file already has the exact format. If captured as JSON (e.g. from Burp MCP or a custom
+harness), parse the `request` and `response` objects and format them as above.
+
+**What NOT to put in a PoC:**
+- "The request was sent to /api/endpoint" — that is narration, not evidence.
+- Truncated bodies like `{"result": "..."}` — show the full body.
+- Descriptions like "Response returned user data" — paste the actual user data (redact real PII
+  with `[REDACTED]` but keep the structure visible).
+
+**When the response is very large (>5000 chars):** include the full headers and the first 2000
+characters of the body, then add `[... truncated, full response in evidence/<file>]`.
+
+**When encryption is involved:** show both the plaintext (what the application logic sees) and
+the encrypted payload (what went on the wire), clearly labelled:
+
+```
+// Plaintext (before AES-256-GCM encryption):
+{"userId": "target-uuid", ...}
+
+// Encrypted request body (on the wire):
+<hex or base64 ciphertext>
+```
+
+This rule exists because an engagement shipped a report where every PoC was a written summary
+("a request was sent and the response contained user data") instead of the actual HTTP
+exchange. The client's security team could not verify any finding without re-running every test.
 
 ---
 
@@ -1407,12 +1885,20 @@ When the user provides a target:
 3. Execute phases 01–12, logging intel and candidates as you go.
 4. Prioritise adaptively by discovered surface.
 5. Run the Phase 13 verification gate on every candidate; discard what fails.
-6. Correlate validated findings into attack chains.
-7. Score with CVSS 3.1 + business context.
-8. Complete the coverage and role tables.
-9. Run `validate_findings.py --fix` until clean; act on whatever it cannot derive.
-10. Build the HTML report.
-11. Summarise for the user: posture, counts by severity, top risks, chains, priority fixes — and state plainly what was tested but not vulnerable, and what was blocked.
+6. **Dispatch mandatory agents** — this is NOT optional:
+   a. `vapt-verifier` on every Critical/High finding (independent reproduction).
+   b. `vapt-adversary` on every Critical/High finding (after verifier returns).
+   c. `vapt-chain-researcher` for attack chain correlation.
+   d. `vapt-pipeline` for pipeline health check.
+   If any agent fails, retry. If it fails 3 times, ask the user — never silently skip.
+7. Correlate validated findings into attack chains.
+8. Score with CVSS 3.1 + business context.
+9. Complete the coverage and role tables.
+10. Populate every finding's `poc` with **full actual HTTP request + response** from evidence files (see PoC format rule).
+11. Populate `dismissed` array in `candidates.json` with all negative test results.
+12. Run `validate_findings.py --fix` until clean; act on whatever it cannot derive.
+13. Build the HTML report.
+14. Summarise for the user: posture, counts by severity, top risks, chains, priority fixes — and state plainly what was tested but not vulnerable, and what was blocked.
 
 If nothing is found after adequate testing, state:
 
@@ -1424,7 +1910,7 @@ Never state the application is completely secure.
 
 ## THE TEAM — supporting agents
 
-Eight agents support this skill. They are defined in `~/.claude/agents/` and are invoked with
+Nine agents support this skill. They are defined in `~/.claude/agents/` and are invoked with
 the Agent tool.
 
 | Agent | When | What it does |
@@ -1432,6 +1918,7 @@ the Agent tool.
 | **`vapt-pipeline`** | **Every checkpoint** — after recon, after testing, before the report, after the report, and whenever the skill itself is edited | Quality control on the **machinery**, not the findings. Verifies the toolchain runs, catches steps that failed silently and were recorded as performed anyway, checks every enumeration has a negative control, runs `validate_findings.py --fix`, and reports what still needs a decision. The one agent that can tell an empty artifact from a broken tool. |
 | **`vapt-lead`** | Every checkpoint (after discovery, after testing, before report, after report), or whenever coordination is needed | The engagement lead AND strategic mind. Owns coherence, coverage cognition, and direction — not payloads. At every checkpoint it runs the **Checkpoint Cognition** loop (the seven questions, in STATE.md): what was tested and to what depth, what remains, what was expected but not found, what each finding unlocks, what chains are possible, where the highest-value untested surface is, and what anomalies are open. It reasons forward from every finding (what it reveals, what it unlocks, whether it chains) and re-dispatches testing lanes to chase what that reasoning surfaces. Keeps STATE.md current, cross-checks that verdicts correspond to real runs, catches coverage gaps and contradictions proactively — the way a human manager walks the floor and asks "what about the admin panel?" rather than waiting for the post-report audit. |
 | **`vapt-tester`** | Stage D, dispatched by the lead's adaptive loop — one per disjoint lane (a phase, a surface, a class) | The one agent that **drives** testing rather than reviewing it: enumerates, probes, attempts bypasses, and logs candidates with evidence. Lets the team test several surfaces in parallel instead of the operator being the only one holding a payload. Bounded hard — every request through `capture.py`/`browser.py` (so `scope.allow` holds), non-destructive by default, **logs candidates never findings**, and stops for the adversary VETO before anything irreversible or scope-adjacent. |
+| **`vapt-chain-researcher`** | **Stage D4** — after D3 coverage gate passes, before Stage E validation begins | Research-level **attack chain synthesis** — the thinking that no individual testing phase does. Reads the full engagement record (STATE.md, candidates, evidence, intel) and reasons **backward from the attacker objective** to find multi-finding chains, supply chain risks, amplification effects, and cross-surface correlations. Applies four correlation lenses (data-flow, defence-bypass, amplification, systemic pattern) to every candidate pair and analyses every external trust boundary. Writes chain hypotheses scored as DEMONSTRATED / PLAUSIBLE / THEORETICAL to STATE.md and evidence/attack-chains.md. Its output is what turns a list of individual findings into an adversary's operational plan. |
 | **`vapt-verifier`** | After a candidate is written up, **before** the adversary | Independently **reproduces** every Critical and High from a genuinely cold start — new jar, fresh auth, the recorded PoC and its control, nothing more. Answers one question: does it happen for someone who is not the person who found it? Two runs by the same operator are repetition, not independence; this is the control that makes Phase 13 gate 1 real. Writes `REPRODUCTION` in STATE.md. |
 | **`vapt-adversary`** | After the validation gate, **before** building the report; also **before** any risky, irreversible, or scope-adjacent action | Independently tries to **disprove** every Critical and High finding from the recorded evidence (UPHELD / DOWNGRADE / REJECT / NEEDS-EVIDENCE). Also serves as the team's **pre-action VETO gate** — reviews risky proposals against scope, forbidden actions, reversibility, blast radius, proportionality, and sufficiency before they execute. Self-review is unreliable — this is the control that catches a wrong finding or a reckless action before it ships. |
 | **`vapt-auditor`** | After the report is built | Audits the engagement against the 31-step playbook, analyses **when and how** each finding was discovered, and identifies which skill gap allowed anything to be found late or by accident. Writes proposals. |
@@ -1494,6 +1981,10 @@ any assessment — no engagement output depends on it.
   becoming a coverage claim four hours later.
 - **`vapt-recon` in Stage B of every domain-scoped engagement.** Not gated on the estate looking
   large — you cannot know that until it is enumerated.
+- **`vapt-chain-researcher` at Stage D4**, after the coverage gate passes. It is the only agent
+  that reasons backward from the attacker objective and correlates across findings — the lead
+  reasons forward from each finding, but the chain researcher looks at the *spaces between* them.
+  Its output reshapes the risk narrative before validation begins.
 - **`vapt-verifier`, then `vapt-adversary`**, on any engagement producing a Critical or High —
   in that order, because a finding that does not reproduce should never consume an adversary
   review.
@@ -1504,10 +1995,41 @@ any assessment — no engagement output depends on it.
   continues or closes. The coverage challenge is not a final pre-report check; it runs at EVERY
   checkpoint and redirects testing in real time.
 
-Note what each one looks at: the verifier and adversary review **findings**, the auditor
-reviews **the engagement**, the researcher reviews **the outside world**, and the pipeline agent
-reviews **the machinery**. A gap in the machinery is invisible to all of the others, which is
-why it needed its own agent rather than a line in someone else's job.
+Note what each one looks at: the verifier and adversary review **findings**, the chain
+researcher reviews **the connections between findings**, the auditor reviews **the engagement**,
+the researcher reviews **the outside world**, and the pipeline agent reviews **the machinery**.
+A gap in the machinery is invisible to all of the others, which is why it needed its own agent
+rather than a line in someone else's job — and a chain that no individual test would surface is
+invisible to every agent except the chain researcher, which is why it exists.
+
+---
+
+## PROCESS TRACKER — RESUME CAPABILITY
+
+### TRACKER.json
+
+Create at engagement start from `assets/tracker.example.json`. It is the **machine-readable
+complement to STATE.md** — STATE.md is narrative, TRACKER.json is structured status that a new
+conversation reads programmatically to resume without re-deriving what completed.
+
+**Update after every completion event:** stage done, phase done, agent dispatched/completed/failed,
+validation run, PoC enrichment, report build. Set `last_updated` and `last_updated_by` on every write.
+
+**Agent failure recovery:** record `last_error`, increment `attempts`. If `attempts < 3`, retry
+with a fresh agent. If partial output exists, split the remaining work (one verifier per finding
+instead of one for all). If `attempts >= 3`, ask the user — never silently skip.
+
+### Resume protocol
+
+On resume in a new conversation:
+1. Read `TRACKER.json` → know the exact machine state.
+2. Read `STATE.md` → know narrative context, anomalies, decisions.
+3. Verify `data_artifacts` files exist on disk.
+4. Re-dispatch agents with `dispatched: true, completed: false`.
+5. Resume stages with `status: "in_progress"` from last completed phase.
+6. Enrich any `poc_enrichment.findings_pending`.
+7. Append to `resume_log` with timestamp, reason, and pending work.
+8. **Never re-run completed work** unless data is missing from disk.
 
 ---
 
@@ -1534,6 +2056,7 @@ why it needed its own agent rather than a line in someone else's job.
 | `references/bypass-techniques.md` | **Whenever a payload is blocked.** Per-class filter/WAF bypass sets, how to tell an edge block from an application block from a genuinely safe sink, and defence recognition — when to stop. A class is not clean because the first payload 403'd |
 | `assets/findings.example.json` | Template for a new engagement |
 | `assets/candidates.example.json` | The **working queue** — every candidate from suspicion to close, with its `bypass_attempts` recorded. `findings.json` holds only what cleared the gate; this holds everything you looked at, which is what makes a "Not Vulnerable" verdict auditable |
+| `assets/tracker.example.json` | **Process tracker** template — seed `TRACKER.json` at engagement start. Machine-readable resume state for stages, phases, agents, validation, PoC enrichment. See "PROCESS TRACKER" section |
 | `scripts/recon.sh` | Phase 02–04 collection |
 | `scripts/browser.py` | **Dynamic client-side testing.** Headless-Chromium harness: `domxss` (execution-vs-reflection verdict), `frame` (clickjacking), `render` (one-page runtime endpoints), `crawl` (scope-bounded authenticated multi-page surface map — GET-only, never submits forms), `shot` (screenshot evidence). Scope-enforced (exit 3 out of scope), reuses `login.py`'s jar, `--clean` for fresh-session reproduction. Needs `playwright` + `playwright install chromium` |
 | `scripts/verify_skill.py` | Structural integrity of the skill itself — broken `references/` links, orphaned files, SKILL.md's agent table vs `~/.claude/agents/`. Run after editing the skill; `vapt-pipeline` runs it every checkpoint |

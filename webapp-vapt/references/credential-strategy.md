@@ -25,6 +25,42 @@ limitation of it.
 
 ---
 
+## Auth mechanism discovery — before any authenticated request
+
+Once you have any form of credential (token, session, cookie), your next job is to discover
+the exact auth mechanism BEFORE sending test requests. **Do not assume `Authorization: Bearer`.**
+
+**Procedure:**
+1. Examine a REAL successful authenticated request from the intercepting proxy (Burp history,
+   mitmproxy log, ZAP history). Find one that returned 200 with data.
+2. Extract:
+   - **Header name** carrying the token — look for anything JWT-shaped or session-shaped.
+     Common non-standard names: `Sessionid`, `X-Auth-Token`, `X-Access-Token`, `Token`,
+     `Api-Key`, `X-Session`, `Session-Token`, `Auth-Token`.
+   - **Header value format** — `Bearer <jwt>`, `Token <jwt>`, bare token, `Basic <b64>`,
+     or a completely custom format.
+   - **Companion headers** — every non-standard header on the same request. Common:
+     CSRF tokens (`X-Security-Csrf-Token`, `X-CSRF-Token`, `X-XSRF-TOKEN`),
+     system flags (`Sys`, `X-Ts-Ajax-Request`), request IDs.
+   - **Cookies required** — WAF session cookies (F5 `TS*`, Akamai `ak_*`), CSRF cookies,
+     application session cookies, tracking cookies (ADRUM, AppDynamics).
+3. Record in `engagement.json` under `technology.auth_mechanism`:
+   ```json
+   {
+     "header": "Sessionid",
+     "format": "Bearer <JWT>",
+     "companions": ["Sys: BROWSER", "X-Ts-Ajax-Request: true", "X-Security-Csrf-Token: <value>"],
+     "cookies": ["TS0135a2b5", "TS0135a2b5028"]
+   }
+   ```
+4. Test: send a request with ALL headers → 200. Remove the auth header → 401. This confirms
+   the mechanism is correctly identified.
+
+**Gate:** do not send authenticated test requests until this is recorded. Custom auth headers
+return 401 identical to expired-token errors, making misdiagnosis invisible.
+
+---
+
 ## Branch by what you were given
 
 ### No credentials at all
